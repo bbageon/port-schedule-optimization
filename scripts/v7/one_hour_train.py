@@ -490,7 +490,12 @@ def compare_first_wave():
         rows.append(dict(month=k, identical=mine["month"] == theirs["month"],
                          decisions=[mine["decisions"], theirs["decisions"]],
                          truck_minutes=[mine["month"]["truck_minutes"], theirs["month"]["truck_minutes"]]))
-    save(OUT / f"first-wave-vs-{name}.json", dict(identical=all(r["identical"] for r in rows), months=rows))
+    identical = all(r["identical"] for r in rows)
+    save(OUT / f"first-wave-vs-{name}.json", dict(identical=identical, months=rows))
+    if NO_PROMOTION and not identical:
+        # Same model, seeds and dispatch must reproduce the reference months; otherwise the code or inputs differ
+        # and the comparison would not isolate the learning target. Stop before the first update.
+        raise RuntimeError("First wave differs from the no-promotion reference run")
 
 
 def campaign():
