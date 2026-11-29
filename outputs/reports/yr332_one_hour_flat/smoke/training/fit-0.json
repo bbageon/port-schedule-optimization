@@ -1,0 +1,57 @@
+{
+  "update": 0,
+  "tags": [
+    "smoke-0",
+    "smoke-1"
+  ],
+  "anchors": 2048,
+  "update_threads": 16,
+  "device": "cuda",
+  "value_fit": {
+    "samples": 2048,
+    "epochs": 30,
+    "optimizer_steps": 240,
+    "learning_rate": 0.001,
+    "normalized_rmse_before": 5.689587593078613,
+    "normalized_rmse_after": 0.9295789003372192,
+    "normalization": {
+      "count": 2048,
+      "mean": -3.9703525713286822,
+      "scale": 0.7644821685015302,
+      "scale_floor_hit": false,
+      "old_mean": 0.0,
+      "old_scale": 1.0,
+      "adam_moments": "retained unchanged; no optimizer invariance claim"
+    }
+  },
+  "noise_weighted_minutes": 501.94762591103125,
+  "time_share": 0.055068370886843465,
+  "value_error_weighted_minutes": 710.6464448877377,
+  "without_successor": 15,
+  "fit": {
+    "available": 2048,
+    "selected": 2048,
+    "optimizer_steps": 128,
+    "epochs": 4,
+    "replay_logp_max_error": 9.5367431640625e-07,
+    "normalization": {
+      "count": 4096,
+      "mean": -3.9695453132032306,
+      "scale": 0.6787399288332686,
+      "scale_floor_hit": false,
+      "old_mean": -3.9703525713286822,
+      "old_scale": 0.7644821685015302,
+      "adam_moments": "retained unchanged; no optimizer invariance claim",
+      "value_preservation_max_error": 9.5367431640625e-07,
+      "logit_preservation_max_error": 0.0
+    },
+    "means": {
+      "loss": 0.09497605682554422,
+      "critic_loss": 0.21675979647261556,
+      "entropy": 1.327690632082522,
+      "approx_kl": 2.690040138522698e-05,
+      "clip_fraction": 0.0003662109375
+    }
+  },
+  "checkpoint_sha256": "6e9e92dcba3fed7f88817f821fab840bc5f59be24f698bb81be77c839113f67c"
+}

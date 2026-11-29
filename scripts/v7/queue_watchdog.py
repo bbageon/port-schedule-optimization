@@ -33,11 +33,15 @@ def bt_process(cmd):
 
 
 def br_process(cmd):
-    return "one_hour_train.py" in cmd
+    return "one_hour_train.py" in cmd and "--no-promotion" not in cmd
 
 
 def flat_process(cmd):
     return "short_window_train.py" in cmd and "--gate-age flat" in cmd
+
+
+def brflat_process(cmd):
+    return "one_hour_train.py" in cmd and "--no-promotion" in cmd
 
 
 JOBS = (
@@ -57,6 +61,13 @@ JOBS = (
          log=r"build\yr332_joint_turnaround\gate-age\flat\train-campaign.log",
          status=None, done="outputs/reports/yr332_gate_age_curve/flat/evaluation/retrained/result.json",
          owns=flat_process),
+    # 2026-11-29 user instruction: the one-hour learning (br) again, without the 24-minute promotion.
+    dict(name="brflat", folder=BASE / "yr332-brflat-47742ff8", python=BASE / "yr332-cuda" / "Scripts" / "python.exe",
+         args="-X utf8 -u scripts/v7/one_hour_train.py campaign --no-promotion "
+              "--train-device cuda --inference-device cpu",
+         log=r"build\yr332_joint_turnaround\one-hour-flat\campaign.log",
+         status="outputs/reports/yr332_one_hour_flat/queue-status.json", owns=brflat_process,
+         final_errors=("First wave differs",)),
 )
 
 
@@ -124,6 +135,10 @@ def main():
             action = decide(alive, stage, len(recent))
             if action in ("restart", "gave_up") and (HOME / f"hold-{job['name']}").exists():
                 action = "held"
+            elif action == "restart" and any(e in str(status.get("error", "")) for e in job.get("final_errors", ())):
+                action = "stopped"   # a deterministic check failed; restarting cannot change it
+            elif action == "restart" and stage is None and not (job["folder"] / job["log"]).exists():
+                action = "not_started"   # registered job whose campaign has not been launched yet
             detail = f"stage={stage} arm={status.get('arm', status.get('bt_arm'))}"
             if action == "complete":
                 done += 1
@@ -163,6 +178,9 @@ if __name__ == "__main__":
         assert flat_process("python -X utf8 scripts/v7/short_window_train.py rollout --tag wave-0-0 --gate-age flat")
         assert not flat_process("python -X utf8 scripts/v7/short_window_train.py rollout --planned-times etw")
         assert not bt_process("python -X utf8 scripts/v7/short_window_train.py rollout --tag wave-0-0 --gate-age flat")
+        assert brflat_process("python -X utf8 scripts/v7/one_hour_train.py rollout --tag wave-0-0 --no-promotion")
+        assert not br_process("python -X utf8 scripts/v7/one_hour_train.py campaign --no-promotion")
+        assert br_process("python -X utf8 -u scripts\\v7\\one_hour_train.py wait-bt")
         print("self-test passed")
     else:
         main()
