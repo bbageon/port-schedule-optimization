@@ -8,7 +8,6 @@
 
 | ID | Epic | Title | Priority | 착수 | Note |
 |---|---|---|---|---|---|
-| YR-332-cc | RL | **학습 정책이 확신 없이 고르는 원인 진단 A~D 진행 (갱신별 궤적·신호 방향·표현력·갱신 폭)** | 🔴 | 2026-11-30 | 사용자 지시(11/30) "1,2번 두 개 다 진행". 저장 기록·모델만 읽는 진단 4가지를 사전등록했다. 앞선 첫 배차 짝비교 11건 중 6건은 30분과 최종 비용의 승자가 달랐다. [짝비교](../../outputs/reports/yr332_gate_age_curve/flat/dispatch-pairs/README.md) · [spec](../docs/dashboard-task-specs/YR-332-cc-flat-policy-vs-rule.md) |
 | YR-332-cb | RL | **규칙 위 한 단계 미리보기 개선폭 측정 진행** | 🟠 | 2026-11-30 | 사용자 지시(11/30). 고전 규칙(승격 없음)으로 운영하다 결정 하나만 다른 후보로 바꿔 끝까지 처리하고 비용을 비교한다. 3일 개발 입력 3개(하루 3,500·7,500·12,500건) × 36개 시점 × 최대 4개 후보. 규칙 해결기가 기존 고전 규칙 원장을 재현해야 진행. [spec](../docs/dashboard-task-specs/YR-332-cb-rule-headroom.md) |
 | YR-332-bx | RL | **24분 승격 해제 후 본선은 6.5시간 단축, 반출 블록 대기는 14.9분 증가** | 🟠 | 2026-11-27 | 월 가중합은 기존 모델 대비 −3.86%, 고전 규칙 대비 +5.52%. 학습 전에도 같은 방향이었고, 트럭만 경쟁한 2,082개 혼합 상황에서 새 모델은 모두 반입을 골랐다. 장기 체류 가중치 보류. [결과](../../outputs/reports/yr332_gate_age_curve/flat/README.md) · [원인 대조](../../outputs/reports/yr332_gate_age_curve/flat/cause-audit.json) · [spec](../docs/dashboard-task-specs/YR-332-bx-gate-age-curve.md) |
 | YR-332-bh | Sim | **30일 비교 완료·규격별 빈자리 대기 분리 남음** | 🔴 | 2026-11-23 | 세 방식 각각 트럭 176,500건·본선 98척 완료. 월 총비용은 짧은 작업 261.10억·학습 314.35억·장기대기 349.39억원. 늦은 화물 반출 2,034건 모두 검산. [결과](../../outputs/reports/yr332_month_cranes/README.md) · [spec](../docs/dashboard-task-specs/YR-332-bh-month-cargo-replay.md) |
