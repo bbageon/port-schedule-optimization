@@ -235,6 +235,7 @@ def run_all(workers):
 
 
 def summarize():
+    """Pre-registered headroom statistics per load, plus descriptive extras (alternative spread, 30-minute/3-hour windows)."""
     report = {}
     for load in INPUTS:
         folder = OUT / str(load)
@@ -253,28 +254,59 @@ def summarize():
                 continue
             ref = ledger_costs(ROOT / str(load) / "control", e["t"])
             best = min(costs, key=lambda a: costs[a]["weighted"])
+            final = [ref["weighted"]] + [costs[a]["weighted"] for a in sorted(costs)]
+            final_best = min(range(len(final)), key=final.__getitem__)     # 0 = the rule's own choice
+            windows = {}
+            for h in WINDOWS_H:
+                key = f"window_{h:g}h"
+                win = [ref[key]] + [costs[a][key] for a in sorted(costs)]
+                windows[f"{h:g}h"] = dict(rule_best=min(range(len(win)), key=win.__getitem__) == 0,
+                                          same_best_as_final=min(range(len(win)), key=win.__getitem__) == final_best,
+                                          alt_minus_rule=[x - win[0] for x in win[1:]])
             rows.append(dict(slot=int(s), t=e["t"], block=e["block"], options=e["serve_options"],
                              rule_is_shortest=e["chosen_is_shortest"], rule_vessel=e.get("chosen_vessel"),
                              gain_final=ref["weighted"] - costs[best]["weighted"],
                              gain_window={f"{h:g}h": ref[f"window_{h:g}h"] - min(c[f"window_{h:g}h"] for c in costs.values())
                                           for h in WINDOWS_H},
                              best_alt_vessel=e["alternatives"][best]["vessel"],
-                             alt_minus_rule=[c["weighted"] - ref["weighted"] for c in costs.values()]))
+                             alt_minus_rule=[c["weighted"] - ref["weighted"] for c in costs.values()],
+                             alt_ship_changed=sum(abs(c["ship_minutes"] - base["ship_minutes"]) > 1e-6 for c in costs.values()),
+                             windows=windows))
         gains = sorted(r["gain_final"] for r in rows)
-        n = len(gains)
+        diffs = sorted(d for r in rows for d in r["alt_minus_rule"])
+        n, m = len(gains), len(diffs)
         report[str(load)] = dict(
             points=n, control_weighted=base["weighted"], control_truck_minutes=base["truck_minutes"],
-            control_ship_minutes=base["ship_minutes"],
+            control_ship_minutes=base["ship_minutes"], control_trucks=base["trucks"], control_ships=base["ships"],
             rule_best_share=sum(g <= 1e-6 for g in gains) / n if n else None,
+            # If one decision's alternatives were interchangeable draws, the rule would be best with chance 1/(options).
+            rule_best_share_if_interchangeable=sum(1 / (1 + len(r["alt_minus_rule"])) for r in rows) / n if n else None,
             gain_median=gains[n // 2] if n else None, gain_mean=sum(gains) / n if n else None,
             gain_p90=gains[min(n - 1, int(.9 * n))] if n else None,
             gain_mean_percent_of_total=100 * (sum(gains) / n) / base["weighted"] if n else None,
+            realizable_gain_mean=sum(max(0., g) for g in gains) / n if n else None,
+            realizable_gain_percent_of_total=100 * sum(max(0., g) for g in gains) / n / base["weighted"] if n else None,
+            alternatives=dict(
+                count=m, better_share=sum(d < -1e-6 for d in diffs) / m if m else None,
+                median=diffs[m // 2] if m else None, mean=sum(diffs) / m if m else None,
+                abs_median=sorted(abs(d) for d in diffs)[m // 2] if m else None,
+                ship_changed_share=sum(r["alt_ship_changed"] for r in rows) / m if m else None),
+            windows={f"{h:g}h": dict(
+                rule_best_share=sum(r["windows"][f"{h:g}h"]["rule_best"] for r in rows) / n if n else None,
+                same_best_as_final_share=sum(r["windows"][f"{h:g}h"]["same_best_as_final"] for r in rows) / n if n else None,
+                alt_better_share=(sum(d < -1e-6 for r in rows for d in r["windows"][f"{h:g}h"]["alt_minus_rule"]) / m) if m else None,
+                alt_minus_rule_median=(sorted(d for r in rows for d in r["windows"][f"{h:g}h"]["alt_minus_rule"])[m // 2]) if m else None)
+                for h in WINDOWS_H},
             rows=rows)
     save(OUT / "summary.json", report)
     for load, r in report.items():
         if r["points"]:
-            print(f"{load}: points {r['points']}, rule best {100*r['rule_best_share']:.1f}%, gain median {r['gain_median']:.1f} "
-                  f"mean {r['gain_mean']:.1f} p90 {r['gain_p90']:.1f} weighted minutes ({r['gain_mean_percent_of_total']:.4f}% of total)")
+            print(f"{load}: points {r['points']}, rule best {100*r['rule_best_share']:.1f}% "
+                  f"(interchangeable {100*r['rule_best_share_if_interchangeable']:.1f}%), gain median {r['gain_median']:.1f} "
+                  f"mean {r['gain_mean']:.1f} p90 {r['gain_p90']:.1f} weighted minutes ({r['gain_mean_percent_of_total']:.4f}% of total), "
+                  f"alternatives better {100*r['alternatives']['better_share']:.1f}%, |alt-rule| median {r['alternatives']['abs_median']:.1f}, "
+                  + ", ".join(f"{h}: rule best {100*w['rule_best_share']:.1f}% same-as-final {100*w['same_best_as_final_share']:.1f}%"
+                              for h, w in r["windows"].items()))
 
 
 if __name__ == "__main__":
