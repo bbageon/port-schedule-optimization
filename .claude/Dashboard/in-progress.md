@@ -8,6 +8,7 @@
 
 | ID | Epic | Title | Priority | 착수 | Note |
 |---|---|---|---|---|---|
+| YR-332-bz | Exp | **다음 배차 1·5·10건으로 첫 선택을 채점하는 방법 검토 — 1단계(실제 비용만) 진행** | 🟠 | 2026-11-30 | 사용자 지시(11/30) "건마다 검토하는걸로 한번 진행해볼래?". 앞선 미리보기 실험의 갈래 246개를 다시 재생해 결정 블록의 다음 배차 시각을 기록하고, 30분·1·5·10건 점수가 끝 승자를 맞히는 비율을 비교한다(사전등록). [spec](../docs/dashboard-task-specs/YR-332-bz-dispatch-count-horizon.md) |
 | YR-332-bx | RL | **24분 승격 해제 후 본선은 6.5시간 단축, 반출 블록 대기는 14.9분 증가** | 🟠 | 2026-11-27 | 월 가중합은 기존 모델 대비 −3.86%, 고전 규칙 대비 +5.52%. 학습 전에도 같은 방향이었고, 트럭만 경쟁한 2,082개 혼합 상황에서 새 모델은 모두 반입을 골랐다. 장기 체류 가중치 보류. [결과](../../outputs/reports/yr332_gate_age_curve/flat/README.md) · [원인 대조](../../outputs/reports/yr332_gate_age_curve/flat/cause-audit.json) · [spec](../docs/dashboard-task-specs/YR-332-bx-gate-age-curve.md) |
 | YR-332-bh | Sim | **30일 비교 완료·규격별 빈자리 대기 분리 남음** | 🔴 | 2026-11-23 | 세 방식 각각 트럭 176,500건·본선 98척 완료. 월 총비용은 짧은 작업 261.10억·학습 314.35억·장기대기 349.39억원. 늦은 화물 반출 2,034건 모두 검산. [결과](../../outputs/reports/yr332_month_cranes/README.md) · [spec](../docs/dashboard-task-specs/YR-332-bh-month-cargo-replay.md) |
 | YR-332-bi | Sim | **최단 작업 규칙의 트럭·본선 대기 교환 확인, 현장 자료 대기** | 🔴 | 2026-11-22 | ⏸ 외부 대기. 144회 하루 대조와 30일 원장 점검. 승격 방식 평균 대기 −7.75분, 54.0%의 트럭 작업은 더 기다림. 한 블록 동시 대기 최대 358건의 현장 대응 확인 필요. [하루](../../outputs/reports/yr332_short_job_audit/README.md) · [한 달](../../outputs/reports/yr332_short_job_audit/month-rule-waits.md) · [spec](../docs/dashboard-task-specs/YR-332-bi-short-job-rule-advantage-audit.md) |
