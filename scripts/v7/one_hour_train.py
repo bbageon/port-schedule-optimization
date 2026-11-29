@@ -12,6 +12,11 @@ month. Update steps use 16 CPU threads (YR-332-bu). Files that YR-332-bt froze a
   register   fingerprint every project file and input the smoke used; the campaign refuses to run if one changes
   campaign   four updates on the training month, then the unseen month
   wait-bt    wait until YR-332-bt has finished, then run `campaign`
+
+--no-promotion (2026-11-27 user decision, the 24-minute block-wait promotion is removed): rollouts, samples and the
+evaluation dispatch without the promotion, as YR-332-bx condition 2 did. Its own folders and registration; the first
+wave must equal that run's first wave (same start model and seeds), so the comparison differs in the learning target only.
+--train-device / --inference-device choose the neural device (defaults keep the registered CPU behaviour).
 """
 import argparse
 from bisect import bisect_left
@@ -33,6 +38,7 @@ import numpy as np
 import torch
 
 import month_crane_replay
+from crane_devices import device_for
 from joint_turnaround_preflight import CACHE, read
 from joint_turnaround_train import MODEL_SEED, START, decode, encode, setting
 from local_return_scope import time_share
@@ -54,8 +60,30 @@ BP = Path("outputs/reports/yr332_short_window")
 BQ = Path("outputs/reports/yr332_value_horizon/summary.json")
 BT_STATUS = Path("outputs/reports/yr332_planned_times/queue-status.json")
 REGISTRATION = OUT / "registration.json"
+FLAT = Path("outputs/reports/yr332_gate_age_curve/flat")   # YR-332-bx condition 2: BP without the promotion
+NO_PROMOTION = False
+ARM_NAME = "one_hour"
 HOURS, WINDOW_S, SCALE = 1, 1800, 1e3
 MONTHS, UPDATES = 4, 4
+
+
+def configure_no_promotion():
+    global OUT, ROOT, REGISTRATION, NO_PROMOTION, ARM_NAME
+    NO_PROMOTION, ARM_NAME = True, "one_hour_no_promotion"
+    OUT = Path("outputs/reports/yr332_one_hour_flat")
+    ROOT = CACHE / "one-hour-flat"
+    REGISTRATION = OUT / "registration.json"
+
+
+def dispatch_options():
+    if NO_PROMOTION:
+        from yard_rl.v7.crane.no_wait_promotion import NoWaitPromotionResolver
+        return {"resolver_factory": NoWaitPromotionResolver}
+    return {}
+
+
+def devices():
+    return {phase: os.environ.get(f"YARD_{phase.upper()}_DEVICE", "cpu") for phase in ("train", "inference")}
 
 
 def note(text):
@@ -87,7 +115,7 @@ def checkpoint(path, net, optimizer, update):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     torch.save(dict(model_config=net.config, state_dict=net.state_dict(), optimizer=optimizer.state_dict(),
-                    torch_rng=torch.get_rng_state(), arm="one_hour", seed=MODEL_SEED, iteration=update,
+                    torch_rng=torch.get_rng_state(), arm=ARM_NAME, seed=MODEL_SEED, iteration=update,
                     return_scale=SCALE, discount_hours=HOURS, successor_after_s=WINDOW_S,
                     return_unit=f"discounted block truck minutes + {VESSEL_TIME_WEIGHT} x port-call minutes"), tmp)
     tmp.replace(path)
@@ -132,7 +160,7 @@ def rollout(tag, checkpoint_path, seed, keep, smoke=False):
     folder = ROOT / tag
     out = month_crane_replay.run("trained", False, info_path=cfg["train"], manifest_dir=cfg["manifests"],
                                  checkpoint=checkpoint_path, folder=folder, stochastic=True, sample_seed=seed,
-                                 horizon=cfg["horizon"], target_scale=SCALE)
+                                 horizon=cfg["horizon"], target_scale=SCALE, **dispatch_options())
     if not out["complete"]:
         raise RuntimeError("A training month left work unfinished; its decisions cannot be scored")
     samples = out["resolver"].samples
@@ -187,6 +215,8 @@ def rollout(tag, checkpoint_path, seed, keep, smoke=False):
                   anchors_sha256=file_sha256(folder / "anchors.jsonl.gz"),
                   successors_sha256=file_sha256(folder / "successors.jsonl.gz"),
                   month=out["windows"]["all"], seconds=time.monotonic() - started)
+    if NO_PROMOTION:
+        record.update(wait_promotion=False)
     save((OUT / "smoke" if smoke else OUT) / "runs" / f"{tag}.json", record)
     return record
 
@@ -233,8 +263,9 @@ def update(u, tags, needed, smoke=False):
     loaded = {tag: load(tag, smoke) for tag in tags}
     anchors = [s for tag in tags for s in loaded[tag][0]]
     note(f"update {u}: {len(anchors):,} decisions loaded")
-    net, optimizer, _ = restore(model_path(u, smoke))
-    report = dict(update=u, tags=list(tags), anchors=len(anchors), update_threads=UPDATE_THREADS)
+    device = device_for("train")
+    net, optimizer, _ = restore(model_path(u, smoke), device=device)
+    report = dict(update=u, tags=list(tags), anchors=len(anchors), update_threads=UPDATE_THREADS, device=device)
     with update_threads():
         if u == 0:
             # As in bp: the start model's value head predicted another quantity. Start it again on the discounted
@@ -281,7 +312,7 @@ def evaluate(checkpoint_path, smoke=False):
     cfg = setting(smoke)
     folder = (ROOT / "smoke-evaluation") if smoke else (OUT / "evaluation" / "retrained")
     month_crane_replay.run("trained", False, info_path=cfg["test"], manifest_dir=cfg["manifests"],
-                           checkpoint=checkpoint_path, folder=folder, horizon=cfg["horizon"])
+                           checkpoint=checkpoint_path, folder=folder, horizon=cfg["horizon"], **dispatch_options())
     return read(folder / "result.json")
 
 
@@ -335,7 +366,8 @@ def smoke():
         archived_replay_reproduced=reproduced, stored_value_max_gap=stored_value_gap, rollouts=records, update=fit,
         evaluation=dict(complete=complete, windows=evaluated["windows"]),
         decisions_per_update=decisions_per_update(), imported_sources=imported, commit=git("rev-parse", "HEAD"),
-        sources_committed=not git("status", "--porcelain", "--", *imported)))
+        sources_committed=not git("status", "--porcelain", "--", *imported),
+        wait_promotion=not NO_PROMOTION, devices=devices()))
     if fit["value_fit"]["normalized_rmse_after"] >= 1:
         raise RuntimeError("The value head did not learn the one-hour targets")
     if not complete:
@@ -359,10 +391,25 @@ def register():
     cfg = setting(False)
     inputs = [cfg["train"], cfg["test"], cfg["manifests"] / read(cfg["train"])["path"],
               cfg["manifests"] / read(cfg["test"])["path"], START, BQ, BP / "train-campaign.json"]
+    if NO_PROMOTION:
+        flat = read(FLAT / "train-campaign.json")
+        if (flat.get("gate_age_arm") != "flat" or flat.get("wait_promotion") is not False
+                or flat["start_model"] != file_sha256(START) or flat["decisions_per_update"] != decisions_per_update()):
+            raise ValueError("The no-promotion reference run differs in arm, start model or decisions per update")
+        if checked.get("wait_promotion") is not False or checked.get("devices") != devices():
+            raise RuntimeError("Run the three-day check with --no-promotion and the same devices first")
+        inputs += [FLAT / "train-campaign.json"] + [FLAT / "runs" / f"wave-0-{k}.json" for k in range(MONTHS)]
     files = sorted(set(checked["imported_sources"]) | {Path(p).as_posix() for p in inputs})
     needed = decisions_per_update()
+    variant = dict(
+        variant="without the 24-minute promotion", wait_promotion=False, devices=devices(),
+        same_as_reference="YR-332-bx condition 2 (BP without the promotion): start model, sampling and anchor seeds, "
+                          "decisions per update, four updates, PPO, test month, dispatch without the promotion",
+        changed_from_reference="learning target only: one-hour discount, the value estimate at the block's first "
+                               "decision 30 minutes later carries the rest, bn's time-consistent block scope",
+        reference=FLAT.as_posix()) if NO_PROMOTION else {}
     save(REGISTRATION, dict(
-        task="YR-332-br", commit=head, sources={p: file_sha256(p) for p in files},
+        task="YR-332-br", commit=head, sources={p: file_sha256(p) for p in files}, **variant,
         settings=dict(discount_hours=HOURS, successor_after_s=WINDOW_S, learning_unit_minutes=SCALE,
                       block_scope="block trucks + 67 x port calls with a part at the block, until the whole call finishes",
                       decisions_per_update=needed, anchors_per_month=needed // MONTHS, updates=UPDATES,
@@ -418,6 +465,7 @@ def parallel(jobs):
         if done.exists():
             continue
         log = (logs / f"{name}.log").open("w", encoding="utf8")
+        arguments = [*arguments, "--no-promotion"] if NO_PROMOTION else arguments
         running[name] = (subprocess.Popen([sys.executable, "-X", "utf8", "scripts/v7/one_hour_train.py", *arguments],
                                           stdout=log, stderr=subprocess.STDOUT,
                                           env={**os.environ, "PYTHONPATH": "src"}), log)
@@ -433,14 +481,16 @@ def parallel(jobs):
 
 
 def compare_first_wave():
-    """bp's first wave used the same model and seeds, so each month should come out identical."""
+    """The reference's first wave (bp, or bx condition 2 without the promotion) used the same model and seeds,
+    so each month should come out identical."""
+    reference, name = (FLAT, "flat") if NO_PROMOTION else (BP, "bp")
     rows = []
     for k in range(MONTHS):
-        mine, theirs = read(OUT / "runs" / f"wave-0-{k}.json"), read(BP / "runs" / f"wave-0-{k}.json")
+        mine, theirs = read(OUT / "runs" / f"wave-0-{k}.json"), read(reference / "runs" / f"wave-0-{k}.json")
         rows.append(dict(month=k, identical=mine["month"] == theirs["month"],
                          decisions=[mine["decisions"], theirs["decisions"]],
                          truck_minutes=[mine["month"]["truck_minutes"], theirs["month"]["truck_minutes"]]))
-    save(OUT / "first-wave-vs-bp.json", dict(identical=all(r["identical"] for r in rows), months=rows))
+    save(OUT / f"first-wave-vs-{name}.json", dict(identical=all(r["identical"] for r in rows), months=rows))
 
 
 def campaign():
@@ -449,7 +499,10 @@ def campaign():
     first = OUT / "campaign.json"
     save(first if not first.exists() else OUT / f"campaign-resumed-{time.strftime('%m%d-%H%M')}.json", dict(
         commit=git("rev-parse", "HEAD"), registration_sha256=file_sha256(REGISTRATION), pid=os.getpid(),
-        started=time.strftime("%Y-%m-%d %H:%M:%S %z"), update_threads=UPDATE_THREADS))
+        started=time.strftime("%Y-%m-%d %H:%M:%S %z"), update_threads=UPDATE_THREADS,
+        wait_promotion=not NO_PROMOTION, devices=devices()))
+    if NO_PROMOTION and registration.get("devices") != devices():
+        raise RuntimeError("Registered devices differ from this run")
     for u in range(UPDATES):
         tags = [f"wave-{u}-{k}" for k in range(MONTHS)]
         verify()
@@ -520,12 +573,27 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--keep", type=int)
+    parser.add_argument("--no-promotion", action="store_true")
+    parser.add_argument("--train-device", choices=("cpu", "cuda"))
+    parser.add_argument("--inference-device", choices=("cpu", "cuda"))
     args = parser.parse_args()
+    for phase in ("train", "inference"):
+        if getattr(args, phase + "_device"):
+            os.environ[f"YARD_{phase.upper()}_DEVICE"] = getattr(args, phase + "_device")
+    if args.no_promotion:
+        if args.action == "wait-bt":
+            parser.error("--no-promotion runs its campaign directly")
+        configure_no_promotion()
     torch.set_num_threads(1)
     if args.action == "rollout":
         rollout(args.tag, Path(args.checkpoint), args.seed, args.keep)
     elif args.action == "campaign":
         with single_runner():
-            campaign()
+            try:
+                campaign()
+                status("complete")
+            except BaseException as exc:
+                status("failed", error=repr(exc))
+                raise
     else:
         {"smoke": smoke, "register": register, "wait-bt": wait_bt}[args.action]()
