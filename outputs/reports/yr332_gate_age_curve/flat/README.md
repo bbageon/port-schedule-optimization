@@ -74,4 +74,6 @@
 
 ## 파일
 
+반출이 더 짧았던 824건에서 실제 30분 학습 점수와 마지막 갱신 전후의 선택 확률을 복원했다. 같은 조건의 나머지 15,476건까지 확인해도 30분 이득의 방향은 불확실했고, 두 표본 모두 최고점 후보는 계속 반입이었다. [학습 신호 점검](learning-signal.md)
+
 - [시험 달 결과](evaluation/retrained/result.json) · 트럭·본선 원장(`evaluation/retrained/`) · [갱신 기록](training/) · [물결 기록](runs/) · [학습 설정](train-campaign.json)
