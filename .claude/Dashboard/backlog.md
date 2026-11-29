@@ -10,7 +10,7 @@
 
 | ID | Epic | Title | Priority | Note |
 |---|---|---|---|---|
-| YR-332-cc | RL | **반출이 더 짧았던 824건에서 30분 이득은 불확실하고 최고점은 계속 반입** | 🔴 | 마지막 갱신에서 반출 확률은 53.13%→51.77%. 반출 먼저의 이득은 +18.3점, 같은 조건의 나머지 15,476건은 −5.3점으로 두 범위 모두 0을 포함한다. 다음은 같은 상태의 첫 배차를 바꾼 비용 짝비교. [근거](../../outputs/reports/yr332_gate_age_curve/flat/learning-signal.md) · [spec](../docs/dashboard-task-specs/YR-332-cc-flat-policy-vs-rule.md) |
+| YR-332-cc | RL | **반출이 더 짧았던 824건에서 30분 이득은 불확실하고 최고점은 계속 반입** | 🔴 | 30분 추정은 +18.3점, 추가 15,476건은 −5.3점이다. 두 개발 입력에서 한 번만 배차를 바꾸는 짝비교의 사례 선정과 30분·최종 비용 산식을 고정했다. [학습 신호](../../outputs/reports/yr332_gate_age_curve/flat/learning-signal.md) · [spec](../docs/dashboard-task-specs/YR-332-cc-flat-policy-vs-rule.md) |
 | YR-332-cb | RL | **한 달 무대에서 규칙보다 나아질 여지(상한) 측정** | 🟠 | 사용자 질문(11/26) '규칙을 못 이긴 게 보상 탓인가'. 원인을 보상·학습량·여지 셋으로 나누면, 여지는 v7에서 잰 적이 없다(예전 단일 블록 환경에서는 완벽정보 이득 0). 결정마다 후보를 시뮬레이터로 미리 굴려 고르는 정책으로 규칙 대비 하한을 물량별로 잰다. 사용자 확인 뒤 사전등록. [spec](../docs/dashboard-task-specs/YR-332-cb-rule-headroom.md) |
 | YR-332-ca | Sim | **한 달 학습 데이터 점검 — 관측 범위 밖 물량·보정 누락·예정 시각 정확도** | 🔴 | 사용자 요청(11/26) 검토. 학습 표본의 42%가 하루 12,500~15,000건 날(관측 최대의 약 4배 몰림). 한 달 입력은 하루 단위 보정(여러 컨테이너 방문·시간 안 몰림·반출 비율·실제 예약 오차)을 받지 않는다. 트럭 예정 시각 오차는 ±20분 안(실제 자료는 절반 이상 1시간 넘게 어긋남), 본선은 예정 시각에 정확히 시작한다. 학습 달 1개, 시험 달 8회 재사용. [spec](../docs/dashboard-task-specs/YR-332-ca-month-training-data-audit.md) |
 | YR-332-by | Exp | **예정시각 실험 종료 후 트럭·본선 우선 선택의 이득 대조** | 🟠 | 고정한 네 날짜의 첫 불일치를 재현해 30분 안과 최종 완료의 차이를 확인한다. 종료 후 자동 검토 대기. [3일 작동 검산](../../outputs/reports/yr332_port_decision_review/check/review.json) · [검토 기준](../docs/dashboard-task-specs/YR-332-by-port-decision-review.md) |
