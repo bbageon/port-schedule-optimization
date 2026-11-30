@@ -1,0 +1,3691 @@
+{
+ "task": "YR-332-ca step 1",
+ "code": "ee0333b0d1e277a53805ebc1f61c4de038b6e8f5",
+ "tracked_files_dirty": false,
+ "script_sha256": "14f08758c3e1fd7b34f09a11ea67bff3f8a8bc03d5a1b10b71e6734244b23515",
+ "input": "outputs/reports/yr332_joint_turnaround/test-input.json",
+ "input_sha256": "9669319d8e81b87c4f7c51e53ebe1eb0ffc76609f8f277ed3fe55b7073ee6fe3",
+ "seed": 12204201,
+ "day_rule": {
+  "quiet_max": 5000,
+  "busy_min": 7500,
+  "connecting": [
+   0,
+   29
+  ],
+  "observed_load": 3500,
+  "vessel_time_weight": 67,
+  "truck_day": "gate entry",
+  "ship_day": "start"
+ },
+ "days": {
+  "0": {
+   "load": 15000,
+   "day_class": "connecting"
+  },
+  "1": {
+   "load": 5000,
+   "day_class": "after_busy"
+  },
+  "2": {
+   "load": 7500,
+   "day_class": "busy"
+  },
+  "3": {
+   "load": 12500,
+   "day_class": "busy"
+  },
+  "4": {
+   "load": 3500,
+   "day_class": "after_busy"
+  },
+  "5": {
+   "load": 5000,
+   "day_class": "quiet"
+  },
+  "6": {
+   "load": 15000,
+   "day_class": "busy"
+  },
+  "7": {
+   "load": 15000,
+   "day_class": "busy"
+  },
+  "8": {
+   "load": 3500,
+   "day_class": "after_busy"
+  },
+  "9": {
+   "load": 5000,
+   "day_class": "quiet"
+  },
+  "10": {
+   "load": 12500,
+   "day_class": "busy"
+  },
+  "11": {
+   "load": 5000,
+   "day_class": "after_busy"
+  },
+  "12": {
+   "load": 7500,
+   "day_class": "busy"
+  },
+  "13": {
+   "load": 5000,
+   "day_class": "after_busy"
+  },
+  "14": {
+   "load": 3500,
+   "day_class": "quiet"
+  },
+  "15": {
+   "load": 3500,
+   "day_class": "quiet"
+  },
+  "16": {
+   "load": 3500,
+   "day_class": "quiet"
+  },
+  "17": {
+   "load": 3500,
+   "day_class": "quiet"
+  },
+  "18": {
+   "load": 3500,
+   "day_class": "quiet"
+  },
+  "19": {
+   "load": 12500,
+   "day_class": "busy"
+  },
+  "20": {
+   "load": 7500,
+   "day_class": "busy"
+  },
+  "21": {
+   "load": 3500,
+   "day_class": "after_busy"
+  },
+  "22": {
+   "load": 5000,
+   "day_class": "quiet"
+  },
+  "23": {
+   "load": 5000,
+   "day_class": "quiet"
+  },
+  "24": {
+   "load": 7500,
+   "day_class": "busy"
+  },
+  "25": {
+   "load": 5000,
+   "day_class": "after_busy"
+  },
+  "26": {
+   "load": 5000,
+   "day_class": "quiet"
+  },
+  "27": {
+   "load": 3500,
+   "day_class": "quiet"
+  },
+  "28": {
+   "load": 12500,
+   "day_class": "busy"
+  },
+  "29": {
+   "load": 5000,
+   "day_class": "connecting"
+  }
+ },
+ "quiet_observed_load_days": [
+  14,
+  15,
+  16,
+  17,
+  18,
+  27
+ ],
+ "trucks_off_planned_day": 0,
+ "arms": {
+  "rule": {
+   "label": "고전 최단 작업 우선",
+   "learned": false,
+   "wait_promotion": false,
+   "code": "53e59172bbf3c1ac59ef3831eb4a4c1afa67fe52",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 43.638796665402346,
+    "ship_hours": 31.907646935398535,
+    "truck_total_minutes": 2007384.646608508,
+    "ship_total_minutes": 72749.43501270867,
+    "weighted_total_minutes": 6881596.792459989
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 42.07602647416246,
+    "ship_hours": 28.87613993378791,
+    "truck_total_minutes": 1283318.8074619551,
+    "ship_total_minutes": 38116.50471260004,
+    "weighted_total_minutes": 3837124.623206158
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 135.44796769409174,
+    "ship_hours": 33.60354822535281,
+    "truck_total_minutes": 14899276.446350092,
+    "ship_total_minutes": 62502.59969915623,
+    "weighted_total_minutes": 19086950.62619356
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 142.39163383577116,
+    "ship_hours": 24.649337089024954,
+    "truck_total_minutes": 2847832.6767154234,
+    "ship_total_minutes": 8873.761352048983,
+    "weighted_total_minutes": 3442374.6873027054
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 43.67968952713817,
+    "ship_hours": 31.16712698652291,
+    "truck_total_minutes": 917273.4800699017,
+    "ship_total_minutes": 39270.58000301886,
+    "weighted_total_minutes": 3548402.3402721654
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 101.87802700792243,
+    "ship_hours": 31.313110099057372,
+    "truck_total_minutes": 21037812.57713598,
+    "ship_total_minutes": 182242.3007765139,
+    "weighted_total_minutes": 33248046.72916241
+   }
+  },
+  "rule_promoted": {
+   "label": "짧은 작업 우선(24분 승격)",
+   "learned": false,
+   "wait_promotion": true,
+   "code": "0cfddd0dcb9c1f300a37984223a35fc23e9aec86",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 36.26227208200035,
+    "ship_hours": 35.35121138616037,
+    "truck_total_minutes": 1668064.5157720163,
+    "ship_total_minutes": 80600.76196044566,
+    "weighted_total_minutes": 7068315.567121875
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 45.559801106956314,
+    "ship_hours": 32.06724437236437,
+    "truck_total_minutes": 1389573.9337621676,
+    "ship_total_minutes": 42328.76257152097,
+    "weighted_total_minutes": 4225601.026054073
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 125.11673406219131,
+    "ship_hours": 43.19984826251989,
+    "truck_total_minutes": 13762840.746841045,
+    "ship_total_minutes": 80351.717768287,
+    "weighted_total_minutes": 19146405.837316275
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 131.51879655778947,
+    "ship_hours": 41.43687117285075,
+    "truck_total_minutes": 2630375.931155789,
+    "ship_total_minutes": 14917.27362222627,
+    "weighted_total_minutes": 3629833.263844949
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 37.88505031580758,
+    "ship_hours": 33.6218686600235,
+    "truck_total_minutes": 795586.0566319592,
+    "ship_total_minutes": 42363.55451162961,
+    "weighted_total_minutes": 3633944.2089111432
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 94.19300303889113,
+    "ship_hours": 37.49115393857042,
+    "truck_total_minutes": 19450855.127531018,
+    "ship_total_minutes": 218198.51592247986,
+    "weighted_total_minutes": 34070155.69433717
+   }
+  },
+  "longest_wait": {
+   "label": "오래 기다린 작업 우선",
+   "learned": false,
+   "wait_promotion": true,
+   "code": "a4537a9494adad0ada527d60a905675ce2f6e51b",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 54.351825726672914,
+    "ship_hours": 45.503211694817935,
+    "truck_total_minutes": 2500183.983426954,
+    "ship_total_minutes": 103747.3226641849,
+    "weighted_total_minutes": 9451254.601927342
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 78.30008409058668,
+    "ship_hours": 47.1799392394807,
+    "truck_total_minutes": 2388152.5647628936,
+    "ship_total_minutes": 62277.519796114524,
+    "weighted_total_minutes": 6560746.391102567
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 202.42150789109255,
+    "ship_hours": 52.42995997253911,
+    "truck_total_minutes": 22266365.86802018,
+    "ship_total_minutes": 97519.72554892274,
+    "weighted_total_minutes": 28800187.479798004
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 195.90308062677147,
+    "ship_hours": 44.98051860480467,
+    "truck_total_minutes": 3918061.612535429,
+    "ship_total_minutes": 16192.98669772968,
+    "weighted_total_minutes": 5002991.721283318
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 50.88747057722127,
+    "ship_hours": 41.253114019644116,
+    "truck_total_minutes": 1068636.8821216468,
+    "ship_total_minutes": 51978.923664751586,
+    "weighted_total_minutes": 4551224.767660003
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 150.47343355324676,
+    "ship_hours": 48.06487194277523,
+    "truck_total_minutes": 31072764.028745458,
+    "ship_total_minutes": 279737.55470695184,
+    "weighted_total_minutes": 49815180.19411123
+   }
+  },
+  "bl_previous": {
+   "label": "기존 모델",
+   "learned": true,
+   "wait_promotion": true,
+   "code": "a4537a9494adad0ada527d60a905675ce2f6e51b",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 45.132722657039764,
+    "ship_hours": 42.25177861527551,
+    "truck_total_minutes": 2076105.2422238293,
+    "ship_total_minutes": 96334.05524282817,
+    "weighted_total_minutes": 8530486.943493316
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 59.101880821269866,
+    "ship_hours": 37.50198503788504,
+    "truck_total_minutes": 1802607.365048731,
+    "ship_total_minutes": 49502.62025000825,
+    "weighted_total_minutes": 5119282.9217992835
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 161.45345570268017,
+    "ship_hours": 48.847996183975575,
+    "truck_total_minutes": 17759880.12729482,
+    "ship_total_minutes": 90857.27290219457,
+    "weighted_total_minutes": 23847317.411741856
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 167.47849928584512,
+    "ship_hours": 45.65920994484244,
+    "truck_total_minutes": 3349569.985716902,
+    "ship_total_minutes": 16437.315580143277,
+    "weighted_total_minutes": 4450870.129586502
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 45.13269685606745,
+    "ship_hours": 38.20057984569388,
+    "truck_total_minutes": 947786.6339774163,
+    "ship_total_minutes": 48132.730605574296,
+    "weighted_total_minutes": 4172679.5845508943
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 121.00805191420959,
+    "ship_hours": 43.49334432563131,
+    "truck_total_minutes": 24988162.72028428,
+    "ship_total_minutes": 253131.26397517425,
+    "weighted_total_minutes": 41947957.40662095
+   }
+  },
+  "bl": {
+   "label": "bl 재학습",
+   "learned": true,
+   "wait_promotion": true,
+   "code": "a4537a9494adad0ada527d60a905675ce2f6e51b",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 59.0737204274264,
+    "ship_hours": 47.644453592215754,
+    "truck_total_minutes": 2717391.1396616143,
+    "ship_total_minutes": 108629.35419025192,
+    "weighted_total_minutes": 9995557.870408492
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 74.30670238814348,
+    "ship_hours": 44.16224928172694,
+    "truck_total_minutes": 2266354.422838376,
+    "ship_total_minutes": 58294.169051879566,
+    "weighted_total_minutes": 6172063.749314306
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 210.99749543701427,
+    "ship_hours": 59.33710567749586,
+    "truck_total_minutes": 23209724.49807157,
+    "ship_total_minutes": 110367.0165601423,
+    "weighted_total_minutes": 30604314.607601106
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 187.6119433147402,
+    "ship_hours": 45.59729051375356,
+    "truck_total_minutes": 3752238.866294804,
+    "ship_total_minutes": 16415.024584951283,
+    "weighted_total_minutes": 4852045.51348654
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 54.29904456290912,
+    "ship_hours": 42.961589161379436,
+    "truck_total_minutes": 1140279.9358210915,
+    "ship_total_minutes": 54131.60234333809,
+    "weighted_total_minutes": 4767097.292824743
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 154.7007696216289,
+    "ship_hours": 50.46487360605241,
+    "truck_total_minutes": 31945708.926866364,
+    "ship_total_minutes": 293705.564387225,
+    "weighted_total_minutes": 51623981.74081044
+   }
+  },
+  "bp": {
+   "label": "bp 30분 학습",
+   "learned": true,
+   "wait_promotion": true,
+   "code": "c2260974b6ffbe8ab9bdeacb83cae961d11d03b8",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 40.076897233130445,
+    "ship_hours": 38.08864181459698,
+    "truck_total_minutes": 1843537.2727240005,
+    "ship_total_minutes": 86842.10333728112,
+    "weighted_total_minutes": 7661958.196321836
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 49.56650811437147,
+    "ship_hours": 34.46024531438266,
+    "truck_total_minutes": 1511778.49748833,
+    "ship_total_minutes": 45487.523814985114,
+    "weighted_total_minutes": 4559442.593092333
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 135.37230473647858,
+    "ship_hours": 44.345470065842235,
+    "truck_total_minutes": 14890953.521012645,
+    "ship_total_minutes": 82482.57432246656,
+    "weighted_total_minutes": 20417286.000617906
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 140.8492762162976,
+    "ship_hours": 43.06099164593072,
+    "truck_total_minutes": 2816985.524325952,
+    "ship_total_minutes": 15501.956992535057,
+    "weighted_total_minutes": 3855616.642825801
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 41.69920110740859,
+    "ship_hours": 35.78510948729524,
+    "truck_total_minutes": 875683.2232555804,
+    "ship_total_minutes": 45089.237953992,
+    "weighted_total_minutes": 3896662.166173044
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 102.00123397361224,
+    "ship_hours": 39.57287946172987,
+    "truck_total_minutes": 21063254.815550927,
+    "ship_total_minutes": 230314.15846726784,
+    "weighted_total_minutes": 36494303.43285787
+   }
+  },
+  "bt_eta": {
+   "label": "bt 트럭 예정 시각",
+   "learned": true,
+   "wait_promotion": true,
+   "code": "9afa8b702177c4d8f3cd2737cf87c9f6b24ae3f7",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 39.105543998466835,
+    "ship_hours": 39.23453751756937,
+    "truck_total_minutes": 1798855.0239294744,
+    "ship_total_minutes": 89454.74554005817,
+    "weighted_total_minutes": 7792322.975113371
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 50.279991244391574,
+    "ship_hours": 34.65945308879012,
+    "truck_total_minutes": 1533539.732953943,
+    "ship_total_minutes": 45750.47807720296,
+    "weighted_total_minutes": 4598821.764126542
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 137.5112342863906,
+    "ship_hours": 45.251271566261806,
+    "truck_total_minutes": 15126235.771502966,
+    "ship_total_minutes": 84167.36511324697,
+    "weighted_total_minutes": 20765449.234090514
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 145.7318667469152,
+    "ship_hours": 42.77901217894395,
+    "truck_total_minutes": 2914637.334938304,
+    "ship_total_minutes": 15400.444384419821,
+    "weighted_total_minutes": 3946467.1086944323
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 40.45284522551212,
+    "ship_hours": 36.32692217782175,
+    "truck_total_minutes": 849509.7497357546,
+    "ship_total_minutes": 45771.92194405541,
+    "weighted_total_minutes": 3916228.5199874667
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 103.50250781271035,
+    "ship_hours": 40.339009126276274,
+    "truck_total_minutes": 21373267.863324687,
+    "ship_total_minutes": 234773.0331149279,
+    "weighted_total_minutes": 37103061.08202486
+   }
+  },
+  "bt_etw": {
+   "label": "bt 본선 예정 시각",
+   "learned": true,
+   "wait_promotion": true,
+   "code": "9afa8b702177c4d8f3cd2737cf87c9f6b24ae3f7",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 39.81745737705477,
+    "ship_hours": 38.46634148334226,
+    "truck_total_minutes": 1831603.0393445196,
+    "ship_total_minutes": 87703.25858202035,
+    "weighted_total_minutes": 7707721.364339883
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 49.41837815508441,
+    "ship_hours": 33.45692983853605,
+    "truck_total_minutes": 1507260.5337300745,
+    "ship_total_minutes": 44163.14738686758,
+    "weighted_total_minutes": 4466191.408650203
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 129.4654469466091,
+    "ship_hours": 44.71957737344211,
+    "truck_total_minutes": 14241199.164127,
+    "ship_total_minutes": 83178.41391460232,
+    "weighted_total_minutes": 19814152.896405354
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 137.69216973474235,
+    "ship_hours": 43.00018208468044,
+    "truck_total_minutes": 2753843.394694847,
+    "ship_total_minutes": 15480.06555048496,
+    "weighted_total_minutes": 3791007.7865773393
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 41.32910920282722,
+    "ship_hours": 36.255640951901235,
+    "truck_total_minutes": 867911.2932593717,
+    "ship_total_minutes": 45682.10759939555,
+    "weighted_total_minutes": 3928612.5024188734
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 98.46927908908688,
+    "ship_hours": 39.60908684432564,
+    "truck_total_minutes": 20333906.13189644,
+    "ship_total_minutes": 230524.88543397523,
+    "weighted_total_minutes": 35779073.455972776
+   }
+  },
+  "bt_both": {
+   "label": "bt 둘 다",
+   "learned": true,
+   "wait_promotion": true,
+   "code": "9afa8b702177c4d8f3cd2737cf87c9f6b24ae3f7",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 41.0583457713901,
+    "ship_hours": 39.05741742532937,
+    "truck_total_minutes": 1888683.9054839448,
+    "ship_total_minutes": 89050.91172975097,
+    "weighted_total_minutes": 7855094.991377259
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 50.76901949784771,
+    "ship_hours": 34.86461827977263,
+    "truck_total_minutes": 1548455.0946843552,
+    "ship_total_minutes": 46021.296129299866,
+    "weighted_total_minutes": 4631881.935347446
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 134.05404074979415,
+    "ship_hours": 45.53727592280519,
+    "truck_total_minutes": 14745944.482477358,
+    "ship_total_minutes": 84699.33321641765,
+    "weighted_total_minutes": 20420799.80797734
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 141.68418712602443,
+    "ship_hours": 43.6476426472027,
+    "truck_total_minutes": 2833683.742520489,
+    "ship_total_minutes": 15713.151352992973,
+    "weighted_total_minutes": 3886464.883171018
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 41.60234447696782,
+    "ship_hours": 36.45674929765229,
+    "truck_total_minutes": 873649.2340163243,
+    "ship_total_minutes": 45935.50411504188,
+    "weighted_total_minutes": 3951328.00972413
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 101.77611247053824,
+    "ship_hours": 40.46128735884218,
+    "truck_total_minutes": 21016767.225166146,
+    "ship_total_minutes": 235484.69242846145,
+    "weighted_total_minutes": 36794241.617873065
+   }
+  },
+  "bt_both_need": {
+   "label": "bt 둘 다 + 필요 시각",
+   "learned": true,
+   "wait_promotion": true,
+   "code": "9afa8b702177c4d8f3cd2737cf87c9f6b24ae3f7",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 40.48377523496029,
+    "ship_hours": 38.040617140122954,
+    "truck_total_minutes": 1862253.6608081732,
+    "ship_total_minutes": 86732.60707948034,
+    "weighted_total_minutes": 7673338.335133356
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 50.962932554995035,
+    "ship_hours": 34.94310803496972,
+    "truck_total_minutes": 1554369.4429273487,
+    "ship_total_minutes": 46124.90260616003,
+    "weighted_total_minutes": 4644737.917540071
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 135.83168553058744,
+    "ship_hours": 45.64288905136647,
+    "truck_total_minutes": 14941485.408364618,
+    "ship_total_minutes": 84895.77363554163,
+    "weighted_total_minutes": 20629502.241945907
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 142.74003316122872,
+    "ship_hours": 43.57431834106882,
+    "truck_total_minutes": 2854800.6632245746,
+    "ship_total_minutes": 15686.754602784773,
+    "weighted_total_minutes": 3905813.2216111543
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 41.989296208096846,
+    "ship_hours": 36.30839938126476,
+    "truck_total_minutes": 881775.2203700338,
+    "ship_total_minutes": 45748.5832203936,
+    "weighted_total_minutes": 3946930.296136405
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 102.72595242287998,
+    "ship_hours": 40.10997215188433,
+    "truck_total_minutes": 21212909.175324716,
+    "ship_total_minutes": 233440.0379239668,
+    "weighted_total_minutes": 36853391.71623049
+   }
+  },
+  "bx_flat": {
+   "label": "bx ② 승격 없음",
+   "learned": true,
+   "wait_promotion": false,
+   "code": "fa00b1f9eb422fecd26c87f877aa087ede8ea4fa",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 40.78602696657632,
+    "ship_hours": 33.176011273680025,
+    "truck_total_minutes": 1876157.2404625108,
+    "ship_total_minutes": 75641.30570399047,
+    "weighted_total_minutes": 6944124.722629872
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 42.79051770566364,
+    "ship_hours": 29.974587133847024,
+    "truck_total_minutes": 1305110.790022741,
+    "ship_total_minutes": 39566.45501667807,
+    "weighted_total_minutes": 3956063.2761401716
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 146.5644583167973,
+    "ship_hours": 36.03566477642251,
+    "truck_total_minutes": 16122090.414847704,
+    "ship_total_minutes": 67026.33648414587,
+    "weighted_total_minutes": 20612854.959285475
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 143.65322310519332,
+    "ship_hours": 28.935393232289176,
+    "truck_total_minutes": 2873064.4621038665,
+    "ship_total_minutes": 10416.741563624104,
+    "weighted_total_minutes": 3570986.1468666815
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 39.62333781249723,
+    "ship_hours": 32.38256254638692,
+    "truck_total_minutes": 832090.0940624418,
+    "ship_total_minutes": 40802.02880844752,
+    "weighted_total_minutes": 3565826.0242284257
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 107.39187848637685,
+    "ship_hours": 33.10151868873514,
+    "truck_total_minutes": 22176422.90743682,
+    "ship_total_minutes": 192650.8387684385,
+    "weighted_total_minutes": 35084029.104922205
+   }
+  },
+  "br_flat": {
+   "label": "br 1시간 승격 없음",
+   "learned": true,
+   "wait_promotion": false,
+   "code": "47742ff81198559ef809a726e3dbd42d1c050c8e",
+   "quiet": {
+    "days": 11,
+    "trucks": 46000,
+    "ships": 38,
+    "truck_minutes": 62.210773861479296,
+    "ship_hours": 33.321206446700295,
+    "truck_total_minutes": 2861695.5976280477,
+    "ship_total_minutes": 75972.35069847667,
+    "weighted_total_minutes": 7951843.094425985
+   },
+   "after_busy": {
+    "days": 7,
+    "trucks": 30500,
+    "ships": 22,
+    "truck_minutes": 52.01458619514726,
+    "ship_hours": 30.804258079507942,
+    "truck_total_minutes": 1586444.8789519914,
+    "ship_total_minutes": 40661.62066495048,
+    "weighted_total_minutes": 4310773.463503674
+   },
+   "busy": {
+    "days": 10,
+    "trucks": 110000,
+    "ships": 31,
+    "truck_minutes": 151.72807666492022,
+    "ship_hours": 36.21493618647007,
+    "truck_total_minutes": 16690088.433141224,
+    "ship_total_minutes": 67359.78130683432,
+    "weighted_total_minutes": 21203193.780699123
+   },
+   "connecting": {
+    "days": 2,
+    "trucks": 20000,
+    "ships": 6,
+    "truck_minutes": 152.6467129728281,
+    "ship_hours": 29.095564529997475,
+    "truck_total_minutes": 3052934.2594565623,
+    "ship_total_minutes": 10474.403230799091,
+    "weighted_total_minutes": 3754719.2759201014
+   },
+   "quiet_observed_load": {
+    "days": 6,
+    "trucks": 21000,
+    "ships": 21,
+    "truck_minutes": 61.70889518021296,
+    "ship_hours": 32.39923549854124,
+    "truck_total_minutes": 1295886.7987844723,
+    "ship_total_minutes": 40823.036728161955,
+    "weighted_total_minutes": 4031030.259571323
+   },
+   "month": {
+    "days": 30,
+    "trucks": 206500,
+    "ships": 97,
+    "truck_minutes": 117.1484899233793,
+    "ship_hours": 33.41377249159116,
+    "truck_total_minutes": 24191163.169177826,
+    "ship_total_minutes": 194468.15590106056,
+    "weighted_total_minutes": 37220529.614548884
+   }
+  }
+ },
+ "comparisons": {
+  "rule_promoted": {
+   "label": "짧은 작업 우선(24분 승격)",
+   "learned": false,
+   "difference": {
+    "quiet": {
+     "truck_minutes": -7.376524583401995,
+     "ship_hours": 3.443564450761837,
+     "weighted_total_minutes": 186718.77466188557
+    },
+    "after_busy": {
+     "truck_minutes": 3.4837746327938532,
+     "ship_hours": 3.1911044385764598,
+     "weighted_total_minutes": 388476.40284791496
+    },
+    "busy": {
+     "truck_minutes": -10.331233631900432,
+     "ship_hours": 9.596300037167083,
+     "weighted_total_minutes": 59455.21112271398
+    },
+    "connecting": {
+     "truck_minutes": -10.872837277981688,
+     "ship_hours": 16.787534083825797,
+     "weighted_total_minutes": 187458.57654224383
+    },
+    "quiet_observed_load": {
+     "truck_minutes": -5.7946392113305905,
+     "ship_hours": 2.4547416735005925,
+     "weighted_total_minutes": 85541.86863897787
+    },
+    "month": {
+     "truck_minutes": -7.685023969031292,
+     "ship_hours": 6.178043839513048,
+     "weighted_total_minutes": 822108.965174757
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.22712168650562578,
+    "after_busy": 0.47253639031333994,
+    "busy": 0.07232035367729568,
+    "connecting": 0.22802156950374028
+   },
+   "quiet_days_truck_shorter": 9,
+   "quiet_days": 11,
+   "reading": null
+  },
+  "longest_wait": {
+   "label": "오래 기다린 작업 우선",
+   "learned": false,
+   "difference": {
+    "quiet": {
+     "truck_minutes": 10.713029061270568,
+     "ship_hours": 13.5955647594194,
+     "weighted_total_minutes": 2569657.809467353
+    },
+    "after_busy": {
+     "truck_minutes": 36.22405761642422,
+     "ship_hours": 18.30379930569279,
+     "weighted_total_minutes": 2723621.767896409
+    },
+    "busy": {
+     "truck_minutes": 66.9735401970008,
+     "ship_hours": 18.8264117471863,
+     "weighted_total_minutes": 9713236.853604443
+    },
+    "connecting": {
+     "truck_minutes": 53.51144679100031,
+     "ship_hours": 20.33118151577972,
+     "weighted_total_minutes": 1560617.0339806122
+    },
+    "quiet_observed_load": {
+     "truck_minutes": 7.207781050083099,
+     "ship_hours": 10.085987033121206,
+     "weighted_total_minutes": 1002822.4273878378
+    },
+    "month": {
+     "truck_minutes": 48.59540654532434,
+     "ship_hours": 16.751761843717855,
+     "weighted_total_minutes": 16567133.464948818
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.15510575893554507,
+    "after_busy": 0.16439909617791104,
+    "busy": 0.586295563692705,
+    "connecting": 0.09419958119383892
+   },
+   "quiet_days_truck_shorter": 3,
+   "quiet_days": 11,
+   "reading": null
+  },
+  "bl_previous": {
+   "label": "기존 모델",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": 1.4939259916374183,
+     "ship_hours": 10.344131679876977,
+     "weighted_total_minutes": 1648890.151033327
+    },
+    "after_busy": {
+     "truck_minutes": 17.025854347107405,
+     "ship_hours": 8.625845104097131,
+     "weighted_total_minutes": 1282158.2985931253
+    },
+    "busy": {
+     "truck_minutes": 26.00548800858843,
+     "ship_hours": 15.244447958622764,
+     "weighted_total_minutes": 4760366.785548296
+    },
+    "connecting": {
+     "truck_minutes": 25.086865450073958,
+     "ship_hours": 21.009872855817484,
+     "weighted_total_minutes": 1008495.4422837966
+    },
+    "quiet_observed_load": {
+     "truck_minutes": 1.4530073289292744,
+     "ship_hours": 7.033452859170971,
+     "weighted_total_minutes": 624277.244278729
+    },
+    "month": {
+     "truck_minutes": 19.13002490628716,
+     "ship_hours": 12.18023422657394,
+     "weighted_total_minutes": 8699910.67745854
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.1895295494591226,
+    "after_busy": 0.1473760301832979,
+    "busy": 0.5471742138551378,
+    "connecting": 0.11592020650244231
+   },
+   "quiet_days_truck_shorter": 6,
+   "quiet_days": 11,
+   "reading": "가: 한가한 날에도 트럭·본선 둘 다 규칙보다 길다"
+  },
+  "bl": {
+   "label": "bl 재학습",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": 15.434923762024056,
+     "ship_hours": 15.736806656817219,
+     "weighted_total_minutes": 3113961.077948503
+    },
+    "after_busy": {
+     "truck_minutes": 32.23067591398102,
+     "ship_hours": 15.286109347939032,
+     "weighted_total_minutes": 2334939.126108148
+    },
+    "busy": {
+     "truck_minutes": 75.54952774292252,
+     "ship_hours": 25.733557452143053,
+     "weighted_total_minutes": 11517363.981407546
+    },
+    "connecting": {
+     "truck_minutes": 45.22030947896903,
+     "ship_hours": 20.94795342472861,
+     "weighted_total_minutes": 1409670.8261838346
+    },
+    "quiet_observed_load": {
+     "truck_minutes": 10.619355035770944,
+     "ship_hours": 11.794462174856527,
+     "weighted_total_minutes": 1218694.952552578
+    },
+    "month": {
+     "truck_minutes": 52.82274261370647,
+     "ship_hours": 19.151763506995035,
+     "weighted_total_minutes": 18375935.01164803
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.1694586466470764,
+    "after_busy": 0.127065051363541,
+    "busy": 0.6267634258668735,
+    "connecting": 0.07671287612250918
+   },
+   "quiet_days_truck_shorter": 0,
+   "quiet_days": 11,
+   "reading": "가: 한가한 날에도 트럭·본선 둘 다 규칙보다 길다"
+  },
+  "bp": {
+   "label": "bp 30분 학습",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": -3.5618994322719004,
+     "ship_hours": 6.1809948791984475,
+     "weighted_total_minutes": 780361.4038618468
+    },
+    "after_busy": {
+     "truck_minutes": 7.490481640209012,
+     "ship_hours": 5.58410538059475,
+     "weighted_total_minutes": 722317.9698861744
+    },
+    "busy": {
+     "truck_minutes": -0.07566295761316155,
+     "ship_hours": 10.741921840489425,
+     "weighted_total_minutes": 1330335.3744243458
+    },
+    "connecting": {
+     "truck_minutes": -1.542357619473563,
+     "ship_hours": 18.411654556905766,
+     "weighted_total_minutes": 413241.95552309556
+    },
+    "quiet_observed_load": {
+     "truck_minutes": -1.980488419729582,
+     "ship_hours": 4.617982500772328,
+     "weighted_total_minutes": 348259.82590087876
+    },
+    "month": {
+     "truck_minutes": 0.1232069656898176,
+     "ship_hours": 8.259769362672497,
+     "weighted_total_minutes": 3246256.703695461
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.240388076202816,
+    "after_busy": 0.22250796403867412,
+    "busy": 0.4098059691058701,
+    "connecting": 0.12729799065264025
+   },
+   "quiet_days_truck_shorter": 8,
+   "quiet_days": 11,
+   "reading": "다: 트럭·본선 방향이 갈림 — 한가한 날 가중 합계 규칙보다 큼"
+  },
+  "bt_eta": {
+   "label": "bt 트럭 예정 시각",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": -4.53325266693551,
+     "ship_hours": 7.3268905821708366,
+     "weighted_total_minutes": 910726.1826533824
+    },
+    "after_busy": {
+     "truck_minutes": 8.203964770229113,
+     "ship_hours": 5.783313155002212,
+     "weighted_total_minutes": 761697.1409203839
+    },
+    "busy": {
+     "truck_minutes": 2.063266592298845,
+     "ship_hours": 11.647723340908996,
+     "weighted_total_minutes": 1678498.6078969538
+    },
+    "connecting": {
+     "truck_minutes": 3.340232911144028,
+     "ship_hours": 18.129675089918997,
+     "weighted_total_minutes": 504092.42139172694
+    },
+    "quiet_observed_load": {
+     "truck_minutes": -3.226844301626052,
+     "ship_hours": 5.159795191298841,
+     "weighted_total_minutes": 367826.1797153014
+    },
+    "month": {
+     "truck_minutes": 1.6244808047879218,
+     "ship_hours": 9.025899027218902,
+     "weighted_total_minutes": 3855014.3528624475
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.2362445633897951,
+    "after_busy": 0.19758607133454745,
+    "busy": 0.43540657809759525,
+    "connecting": 0.13076278717806208
+   },
+   "quiet_days_truck_shorter": 8,
+   "quiet_days": 11,
+   "reading": "다: 트럭·본선 방향이 갈림 — 한가한 날 가중 합계 규칙보다 큼"
+  },
+  "bt_etw": {
+   "label": "bt 본선 예정 시각",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": -3.8213392883475734,
+     "ship_hours": 6.558694547943727,
+     "weighted_total_minutes": 826124.5718798945
+    },
+    "after_busy": {
+     "truck_minutes": 7.342351680921951,
+     "ship_hours": 4.580789904748137,
+     "weighted_total_minutes": 629066.7854440445
+    },
+    "busy": {
+     "truck_minutes": -5.982520747482653,
+     "ship_hours": 11.116029148089297,
+     "weighted_total_minutes": 727202.2702117935
+    },
+    "connecting": {
+     "truck_minutes": -4.699464101028809,
+     "ship_hours": 18.350844995655486,
+     "weighted_total_minutes": 348633.0992746339
+    },
+    "quiet_observed_load": {
+     "truck_minutes": -2.350580324310954,
+     "ship_hours": 5.088513965378326,
+     "weighted_total_minutes": 380210.162146708
+    },
+    "month": {
+     "truck_minutes": -3.4087479188355445,
+     "ship_hours": 8.295976745268266,
+     "weighted_total_minutes": 2531026.726810366
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.326398991811907,
+    "after_busy": 0.2485421346130165,
+    "busy": 0.2873151288798217,
+    "connecting": 0.137743744695255
+   },
+   "quiet_days_truck_shorter": 8,
+   "quiet_days": 11,
+   "reading": "다: 트럭·본선 방향이 갈림 — 한가한 날 가중 합계 규칙보다 큼"
+  },
+  "bt_both": {
+   "label": "bt 둘 다",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": -2.5804508940122446,
+     "ship_hours": 7.149770489930834,
+     "weighted_total_minutes": 973498.1989172697
+    },
+    "after_busy": {
+     "truck_minutes": 8.692993023685247,
+     "ship_hours": 5.988478345984717,
+     "weighted_total_minutes": 794757.3121412881
+    },
+    "busy": {
+     "truck_minutes": -1.39392694429759,
+     "ship_hours": 11.933727697452383,
+     "weighted_total_minutes": 1333849.1817837805
+    },
+    "connecting": {
+     "truck_minutes": -0.7074467097467334,
+     "ship_hours": 18.998305558177748,
+     "weighted_total_minutes": 444090.19586831285
+    },
+    "quiet_observed_load": {
+     "truck_minutes": -2.0773450501703508,
+     "ship_hours": 5.289622311129378,
+     "weighted_total_minutes": 402925.66945196455
+    },
+    "month": {
+     "truck_minutes": -0.10191453738418943,
+     "ship_hours": 9.148177259784806,
+     "weighted_total_minutes": 3546194.8887106553
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.27451909143978814,
+    "after_busy": 0.22411552017950437,
+    "busy": 0.37613532917497056,
+    "connecting": 0.12523005920573574
+   },
+   "quiet_days_truck_shorter": 8,
+   "quiet_days": 11,
+   "reading": "다: 트럭·본선 방향이 갈림 — 한가한 날 가중 합계 규칙보다 큼"
+  },
+  "bt_both_need": {
+   "label": "bt 둘 다 + 필요 시각",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": -3.155021430442055,
+     "ship_hours": 6.132970204724419,
+     "weighted_total_minutes": 791741.5426733671
+    },
+    "after_busy": {
+     "truck_minutes": 8.886906080832574,
+     "ship_hours": 6.066968101181807,
+     "weighted_total_minutes": 807613.2943339124
+    },
+    "busy": {
+     "truck_minutes": 0.38371783649569124,
+     "ship_hours": 12.039340826013657,
+     "weighted_total_minutes": 1542551.6157523468
+    },
+    "connecting": {
+     "truck_minutes": 0.3483993254575637,
+     "ship_hours": 18.924981252043864,
+     "weighted_total_minutes": 463438.5343084489
+    },
+    "quiet_observed_load": {
+     "truck_minutes": -1.690393319041327,
+     "ship_hours": 5.141272394741854,
+     "weighted_total_minutes": 398527.9558642395
+    },
+    "month": {
+     "truck_minutes": 0.8479254149575581,
+     "ship_hours": 8.796862052826956,
+     "weighted_total_minutes": 3605344.9870680794
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.21960215888167284,
+    "after_busy": 0.22400444263467714,
+    "busy": 0.42785132110388496,
+    "connecting": 0.1285420773797639
+   },
+   "quiet_days_truck_shorter": 8,
+   "quiet_days": 11,
+   "reading": "다: 트럭·본선 방향이 갈림 — 한가한 날 가중 합계 규칙보다 큼"
+  },
+  "bx_flat": {
+   "label": "bx ② 승격 없음",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": -2.852769698826023,
+     "ship_hours": 1.26836433828149,
+     "weighted_total_minutes": 62527.930169883184
+    },
+    "after_busy": {
+     "truck_minutes": 0.714491231501178,
+     "ship_hours": 1.0984472000591126,
+     "weighted_total_minutes": 118938.6529340134
+    },
+    "busy": {
+     "truck_minutes": 11.116490622705555,
+     "ship_hours": 2.432116551069697,
+     "weighted_total_minutes": 1525904.3330919147
+    },
+    "connecting": {
+     "truck_minutes": 1.26158926942216,
+     "ship_hours": 4.286056143264222,
+     "weighted_total_minutes": 128611.45956397615
+    },
+    "quiet_observed_load": {
+     "truck_minutes": -4.05635171464094,
+     "ship_hours": 1.2154355598640123,
+     "weighted_total_minutes": 17423.683956260327
+    },
+    "month": {
+     "truck_minutes": 5.513851478454427,
+     "ship_hours": 1.7884085896777684,
+     "weighted_total_minutes": 1835982.3757597953
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.034056933767682214,
+    "after_busy": 0.06478202323962523,
+    "busy": 0.8311105559825653,
+    "connecting": 0.07005048701012291
+   },
+   "quiet_days_truck_shorter": 9,
+   "quiet_days": 11,
+   "reading": "다: 트럭·본선 방향이 갈림 — 한가한 날 가중 합계 규칙보다 큼"
+  },
+  "br_flat": {
+   "label": "br 1시간 승격 없음",
+   "learned": true,
+   "difference": {
+    "quiet": {
+     "truck_minutes": 18.57197719607695,
+     "ship_hours": 1.4135595113017594,
+     "weighted_total_minutes": 1070246.3019659957
+    },
+    "after_busy": {
+     "truck_minutes": 9.938559720984799,
+     "ship_hours": 1.9281181457200312,
+     "weighted_total_minutes": 473648.8402975155
+    },
+    "busy": {
+     "truck_minutes": 16.28010897082848,
+     "ship_hours": 2.6113879611172592,
+     "weighted_total_minutes": 2116243.154505562
+    },
+    "connecting": {
+     "truck_minutes": 10.255079137056953,
+     "ship_hours": 4.446227440972521,
+     "weighted_total_minutes": 312344.5886173961
+    },
+    "quiet_observed_load": {
+     "truck_minutes": 18.02920565307479,
+     "ship_hours": 1.2321085120183284,
+     "weighted_total_minutes": 482627.9192991578
+    },
+    "month": {
+     "truck_minutes": 15.270462915456875,
+     "ship_hours": 2.1006623925337884,
+     "weighted_total_minutes": 3972482.8853864744
+    }
+   },
+   "share_of_month_excess": {
+    "quiet": 0.26941495604753846,
+    "after_busy": 0.11923244327619935,
+    "busy": 0.5327255561730827,
+    "connecting": 0.0786270445031782
+   },
+   "quiet_days_truck_shorter": 0,
+   "quiet_days": 11,
+   "reading": "가: 한가한 날에도 트럭·본선 둘 다 규칙보다 길다"
+  }
+ },
+ "per_day": {
+  "rule": {
+   "0": {
+    "truck_minutes": 179.50476558498292,
+    "ships": 3,
+    "ship_hours": 23.323653242937795,
+    "weighted_total_minutes": 2973854.741884574
+   },
+   "1": {
+    "truck_minutes": 46.83544325661013,
+    "ships": 3,
+    "ship_hours": 24.086897175566396,
+    "weighted_total_minutes": 524665.1962203814
+   },
+   "2": {
+    "truck_minutes": 41.955841110824466,
+    "ships": 3,
+    "ship_hours": 32.259855375623054,
+    "weighted_total_minutes": 703722.6641611976
+   },
+   "3": {
+    "truck_minutes": 115.97701646811961,
+    "ships": 3,
+    "ship_hours": 28.797452895195736,
+    "weighted_total_minutes": 1797009.9877675558
+   },
+   "4": {
+    "truck_minutes": 33.119351313457166,
+    "ships": 4,
+    "ship_hours": 31.044679877772857,
+    "weighted_total_minutes": 615116.1820316876
+   },
+   "5": {
+    "truck_minutes": 42.90232335543118,
+    "ships": 3,
+    "ship_hours": 33.051577303516616,
+    "weighted_total_minutes": 613113.6390575662
+   },
+   "6": {
+    "truck_minutes": 226.7176146469595,
+    "ships": 3,
+    "ship_hours": 49.34247610684236,
+    "weighted_total_minutes": 3995834.4815529115
+   },
+   "7": {
+    "truck_minutes": 212.7473708874005,
+    "ships": 3,
+    "ship_hours": 31.55423145221735,
+    "weighted_total_minutes": 3571754.594624749
+   },
+   "8": {
+    "truck_minutes": 41.49538567932016,
+    "ships": 3,
+    "ship_hours": 31.27289256174457,
+    "weighted_total_minutes": 522384.93417226005
+   },
+   "9": {
+    "truck_minutes": 34.80433916992609,
+    "ships": 3,
+    "ship_hours": 31.571326955832514,
+    "weighted_total_minutes": 554771.8989369705
+   },
+   "10": {
+    "truck_minutes": 127.36684572306899,
+    "ships": 3,
+    "ship_hours": 34.28810107961927,
+    "weighted_total_minutes": 2005600.0705585708
+   },
+   "11": {
+    "truck_minutes": 39.66059413480676,
+    "ships": 3,
+    "ship_hours": 34.47893224761791,
+    "weighted_total_minutes": 614118.8935803059
+   },
+   "12": {
+    "truck_minutes": 86.48650848660847,
+    "ships": 4,
+    "ship_hours": 35.54297640734868,
+    "weighted_total_minutes": 1220179.8742797305
+   },
+   "13": {
+    "truck_minutes": 72.14748989387023,
+    "ships": 3,
+    "ship_hours": 34.65042644626502,
+    "weighted_total_minutes": 778621.5924113073
+   },
+   "14": {
+    "truck_minutes": 50.33455860266071,
+    "ships": 4,
+    "ship_hours": 29.3567362141642,
+    "weighted_total_minutes": 648227.2734330728
+   },
+   "15": {
+    "truck_minutes": 33.55439947381857,
+    "ships": 3,
+    "ship_hours": 30.45847425607182,
+    "weighted_total_minutes": 484769.59768659115
+   },
+   "16": {
+    "truck_minutes": 50.56915972747597,
+    "ships": 4,
+    "ship_hours": 31.55048653950999,
+    "weighted_total_minutes": 684323.8826014865
+   },
+   "17": {
+    "truck_minutes": 53.892159578048144,
+    "ships": 3,
+    "ship_hours": 32.25894922354968,
+    "weighted_total_minutes": 577665.4861591776
+   },
+   "18": {
+    "truck_minutes": 31.848768441923532,
+    "ships": 3,
+    "ship_hours": 32.739971663503546,
+    "weighted_total_minutes": 506314.7478085851
+   },
+   "19": {
+    "truck_minutes": 130.77358656684214,
+    "ships": 3,
+    "ship_hours": 33.22274472672395,
+    "weighted_total_minutes": 2035336.1334898176
+   },
+   "20": {
+    "truck_minutes": 64.12683318402479,
+    "ships": 3,
+    "ship_hours": 30.829822763405826,
+    "weighted_total_minutes": 852758.9114068601
+   },
+   "21": {
+    "truck_minutes": 25.823032054537833,
+    "ships": 3,
+    "ship_hours": 24.738529629624313,
+    "weighted_total_minutes": 388727.27952415164
+   },
+   "22": {
+    "truck_minutes": 45.242322671165326,
+    "ships": 4,
+    "ship_hours": 35.42026090591423,
+    "weighted_total_minutes": 795769.4087229274
+   },
+   "23": {
+    "truck_minutes": 72.11677619897984,
+    "ships": 4,
+    "ship_hours": 34.43998565557395,
+    "weighted_total_minutes": 914378.8503365283
+   },
+   "24": {
+    "truck_minutes": 64.15528459661765,
+    "ships": 3,
+    "ship_hours": 27.679371002877488,
+    "weighted_total_minutes": 814977.848769335
+   },
+   "25": {
+    "truck_minutes": 27.713795873983305,
+    "ships": 3,
+    "ship_hours": 21.137774949929316,
+    "weighted_total_minutes": 393490.54526606406
+   },
+   "26": {
+    "truck_minutes": 22.95647191221879,
+    "ships": 3,
+    "ship_hours": 28.223739268054487,
+    "weighted_total_minutes": 455160.6551338311
+   },
+   "27": {
+    "truck_minutes": 41.879091338902136,
+    "ships": 4,
+    "ship_hours": 31.127147568227276,
+    "weighted_total_minutes": 647101.3525832521
+   },
+   "28": {
+    "truck_minutes": 136.43200388189933,
+    "ships": 3,
+    "ship_hours": 31.871974383009107,
+    "weighted_total_minutes": 2089776.0595828316
+   },
+   "29": {
+    "truck_minutes": 31.052238588135836,
+    "ships": 3,
+    "ship_hours": 25.97502093511211,
+    "weighted_total_minutes": 468519.94541813125
+   }
+  },
+  "rule_promoted": {
+   "0": {
+    "truck_minutes": 161.56991948505976,
+    "ships": 3,
+    "ship_hours": 51.53821744947322,
+    "weighted_total_minutes": 3045099.694716543
+   },
+   "1": {
+    "truck_minutes": 37.93192971793938,
+    "ships": 3,
+    "ship_hours": 28.407405674511622,
+    "weighted_total_minutes": 532252.9610243071
+   },
+   "2": {
+    "truck_minutes": 30.872670452115056,
+    "ships": 3,
+    "ship_hours": 35.934220207996184,
+    "weighted_total_minutes": 664911.7240992968
+   },
+   "3": {
+    "truck_minutes": 118.53865546357896,
+    "ships": 3,
+    "ship_hours": 40.69114223480475,
+    "weighted_total_minutes": 1972468.3686464822
+   },
+   "4": {
+    "truck_minutes": 49.992407519471726,
+    "ships": 4,
+    "ship_hours": 35.474581885352706,
+    "weighted_total_minutes": 745404.7030346226
+   },
+   "5": {
+    "truck_minutes": 34.28179393109472,
+    "ships": 3,
+    "ship_hours": 41.01909610932406,
+    "weighted_total_minutes": 666099.2687339218
+   },
+   "6": {
+    "truck_minutes": 191.2727824737272,
+    "ships": 3,
+    "ship_hours": 65.56915257225431,
+    "weighted_total_minutes": 3659855.7171272947
+   },
+   "7": {
+    "truck_minutes": 213.24373116017765,
+    "ships": 3,
+    "ship_hours": 47.936244618664745,
+    "weighted_total_minutes": 3776767.0775037613
+   },
+   "8": {
+    "truck_minutes": 60.483107688480665,
+    "ships": 3,
+    "ship_hours": 36.23012033390881,
+    "weighted_total_minutes": 648626.1281366225
+   },
+   "9": {
+    "truck_minutes": 32.07867354227055,
+    "ships": 3,
+    "ship_hours": 42.15540996313091,
+    "weighted_total_minutes": 668787.6118667115
+   },
+   "10": {
+    "truck_minutes": 123.63912670065645,
+    "ships": 3,
+    "ship_hours": 43.00888898015899,
+    "weighted_total_minutes": 2064176.2848589232
+   },
+   "11": {
+    "truck_minutes": 52.90699995805539,
+    "ships": 3,
+    "ship_hours": 40.39727209260534,
+    "weighted_total_minutes": 751726.1012270973
+   },
+   "12": {
+    "truck_minutes": 60.47706738324229,
+    "ships": 4,
+    "ship_hours": 39.051761952674475,
+    "weighted_total_minutes": 1081530.3375733227
+   },
+   "13": {
+    "truck_minutes": 66.46737809142172,
+    "ships": 3,
+    "ship_hours": 35.95511996184907,
+    "weighted_total_minutes": 765955.6371970084
+   },
+   "14": {
+    "truck_minutes": 53.64206248066399,
+    "ships": 4,
+    "ship_hours": 30.784496716545416,
+    "weighted_total_minutes": 682761.9258843742
+   },
+   "15": {
+    "truck_minutes": 35.595927207187565,
+    "ships": 3,
+    "ship_hours": 30.479378129350263,
+    "weighted_total_minutes": 492167.0454651207
+   },
+   "16": {
+    "truck_minutes": 42.16630320055536,
+    "ships": 4,
+    "ship_hours": 31.348569415873886,
+    "weighted_total_minutes": 651667.0574091958
+   },
+   "17": {
+    "truck_minutes": 38.72569559214599,
+    "ships": 3,
+    "ship_hours": 32.25759737384305,
+    "weighted_total_minutes": 524566.5589010582
+   },
+   "18": {
+    "truck_minutes": 22.818865198573278,
+    "ships": 3,
+    "ship_hours": 38.805275310606554,
+    "weighted_total_minutes": 547857.6484409214
+   },
+   "19": {
+    "truck_minutes": 121.72334879271311,
+    "ships": 3,
+    "ship_hours": 55.325755137672935,
+    "weighted_total_minutes": 2188770.4668692495
+   },
+   "20": {
+    "truck_minutes": 65.20291722748864,
+    "ships": 3,
+    "ship_hours": 35.365439101021515,
+    "weighted_total_minutes": 915529.0747644842
+   },
+   "21": {
+    "truck_minutes": 26.84411618767352,
+    "ships": 3,
+    "ship_hours": 24.10115359832442,
+    "weighted_total_minutes": 384614.31905264984
+   },
+   "22": {
+    "truck_minutes": 36.20166725567921,
+    "ships": 4,
+    "ship_hours": 36.4796691281938,
+    "weighted_total_minutes": 767601.4158597525
+   },
+   "23": {
+    "truck_minutes": 51.539190318968316,
+    "ships": 4,
+    "ship_hours": 39.23838973838142,
+    "weighted_total_minutes": 888649.2585880149
+   },
+   "24": {
+    "truck_minutes": 50.58521566683403,
+    "ships": 3,
+    "ship_hours": 31.35467896239498,
+    "weighted_total_minutes": 757526.5457877388
+   },
+   "25": {
+    "truck_minutes": 24.4847370080789,
+    "ships": 3,
+    "ship_hours": 22.769277889002506,
+    "weighted_total_minutes": 397021.1763817647
+   },
+   "26": {
+    "truck_minutes": 20.39436677999864,
+    "ships": 3,
+    "ship_hours": 28.297012376644933,
+    "weighted_total_minutes": 443233.80316233105
+   },
+   "27": {
+    "truck_minutes": 34.361448215719285,
+    "ships": 4,
+    "ship_hours": 38.225056222354176,
+    "weighted_total_minutes": 734923.9728104727
+   },
+   "28": {
+    "truck_minutes": 127.42358999184131,
+    "ships": 3,
+    "ship_hours": 39.14389429417111,
+    "weighted_total_minutes": 2064870.24008572
+   },
+   "29": {
+    "truck_minutes": 41.36542777597863,
+    "ships": 3,
+    "ship_hours": 31.33552489622828,
+    "weighted_total_minutes": 584733.5691284061
+   }
+  },
+  "longest_wait": {
+   "0": {
+    "truck_minutes": 239.1834062256702,
+    "ships": 3,
+    "ship_hours": 53.1996987542152,
+    "weighted_total_minutes": 4229339.460360888
+   },
+   "1": {
+    "truck_minutes": 54.8314904561267,
+    "ships": 3,
+    "ship_hours": 38.18608332823659,
+    "weighted_total_minutes": 734681.6172191668
+   },
+   "2": {
+    "truck_minutes": 41.77060796090785,
+    "ships": 3,
+    "ship_hours": 49.22774321030065,
+    "weighted_total_minutes": 906966.1428230348
+   },
+   "3": {
+    "truck_minutes": 171.3650474992264,
+    "ships": 3,
+    "ship_hours": 51.49973012886827,
+    "weighted_total_minutes": 2763149.8390944814
+   },
+   "4": {
+    "truck_minutes": 85.03318570620264,
+    "ships": 4,
+    "ship_hours": 67.38834824971639,
+    "weighted_total_minutes": 1381220.7898271487
+   },
+   "5": {
+    "truck_minutes": 66.25014802561238,
+    "ships": 3,
+    "ship_hours": 68.41588929700053,
+    "weighted_total_minutes": 1156346.3650498881
+   },
+   "6": {
+    "truck_minutes": 316.14160690069974,
+    "ships": 3,
+    "ship_hours": 75.40125005825165,
+    "weighted_total_minutes": 5651463.179213012
+   },
+   "7": {
+    "truck_minutes": 411.09261353370084,
+    "ships": 3,
+    "ship_hours": 63.15725574463405,
+    "weighted_total_minutes": 6928065.7072858
+   },
+   "8": {
+    "truck_minutes": 148.04651482377096,
+    "ships": 3,
+    "ship_hours": 58.79649254959202,
+    "weighted_total_minutes": 1227248.502031278
+   },
+   "9": {
+    "truck_minutes": 82.43523349614782,
+    "ships": 3,
+    "ship_hours": 67.08475796333425,
+    "weighted_total_minutes": 1221218.3485185504
+   },
+   "10": {
+    "truck_minutes": 191.12942150198654,
+    "ships": 3,
+    "ship_hours": 55.519420995639926,
+    "weighted_total_minutes": 3058681.985982249
+   },
+   "11": {
+    "truck_minutes": 86.16127737425323,
+    "ships": 3,
+    "ship_hours": 54.0872131405628,
+    "weighted_total_minutes": 1083098.1773464535
+   },
+   "12": {
+    "truck_minutes": 87.83248081566911,
+    "ships": 4,
+    "ship_hours": 45.26617554585131,
+    "weighted_total_minutes": 1386623.7088948076
+   },
+   "13": {
+    "truck_minutes": 94.73504292377963,
+    "ships": 3,
+    "ship_hours": 43.68527116511242,
+    "weighted_total_minutes": 1000519.5848701539
+   },
+   "14": {
+    "truck_minutes": 73.32866028689311,
+    "ships": 4,
+    "ship_hours": 35.31208872602155,
+    "weighted_total_minutes": 824468.6977185522
+   },
+   "15": {
+    "truck_minutes": 49.61604683217124,
+    "ships": 3,
+    "ship_hours": 32.97793095987874,
+    "weighted_total_minutes": 571370.0112887371
+   },
+   "16": {
+    "truck_minutes": 51.735570372505805,
+    "ships": 4,
+    "ship_hours": 33.52793145702279,
+    "weighted_total_minutes": 720203.6341326967
+   },
+   "17": {
+    "truck_minutes": 43.756307497505816,
+    "ships": 3,
+    "ship_hours": 33.37475087112189,
+    "weighted_total_minutes": 555646.5717470002
+   },
+   "18": {
+    "truck_minutes": 33.98732690948606,
+    "ships": 3,
+    "ship_hours": 51.916861515280935,
+    "weighted_total_minutes": 745072.9940574892
+   },
+   "19": {
+    "truck_minutes": 176.17565057906964,
+    "ships": 3,
+    "ship_hours": 57.05419921175283,
+    "weighted_total_minutes": 2890269.27473211
+   },
+   "20": {
+    "truck_minutes": 97.54110338949519,
+    "ships": 3,
+    "ship_hours": 48.17793670774959,
+    "weighted_total_minutes": 1312584.192116674
+   },
+   "21": {
+    "truck_minutes": 47.65183986372258,
+    "ships": 3,
+    "ship_hours": 28.600549131780152,
+    "weighted_total_minutes": 511704.06205229764
+   },
+   "22": {
+    "truck_minutes": 44.862524646265605,
+    "ships": 4,
+    "ship_hours": 38.475515180835714,
+    "weighted_total_minutes": 842998.9073391663
+   },
+   "23": {
+    "truck_minutes": 66.20137276962916,
+    "ships": 4,
+    "ship_hours": 46.88183807083074,
+    "weighted_total_minutes": 1084866.820027104
+   },
+   "24": {
+    "truck_minutes": 78.7878899555207,
+    "ships": 3,
+    "ship_hours": 39.01927540053279,
+    "weighted_total_minutes": 1061481.6359968306
+   },
+   "25": {
+    "truck_minutes": 45.39062392283192,
+    "ships": 3,
+    "ship_hours": 32.77948077461932,
+    "weighted_total_minutes": 622273.6577560686
+   },
+   "26": {
+    "truck_minutes": 26.560141323406516,
+    "ships": 3,
+    "ship_hours": 38.29176506762828,
+    "weighted_total_minutes": 594599.3933326297
+   },
+   "27": {
+    "truck_minutes": 52.90091156476562,
+    "ships": 4,
+    "ship_hours": 59.036670910376124,
+    "weighted_total_minutes": 1134462.8587155277
+   },
+   "28": {
+    "truck_minutes": 186.3988360670955,
+    "ships": 3,
+    "ship_hours": 42.36454086403928,
+    "weighted_total_minutes": 2840901.813659007
+   },
+   "29": {
+    "truck_minutes": 66.06210383007516,
+    "ships": 3,
+    "ship_hours": 36.761338455394146,
+    "weighted_total_minutes": 773652.2609224293
+   }
+  },
+  "bl_previous": {
+   "0": {
+    "truck_minutes": 207.10584049961085,
+    "ships": 3,
+    "ship_hours": 58.898225571247885,
+    "weighted_total_minutes": 3816900.2078834125
+   },
+   "1": {
+    "truck_minutes": 51.18179970555469,
+    "ships": 3,
+    "ship_hours": 34.95985143719121,
+    "weighted_total_minutes": 677524.8068602995
+   },
+   "2": {
+    "truck_minutes": 38.30655964478545,
+    "ships": 3,
+    "ship_hours": 42.16186582225381,
+    "weighted_total_minutes": 795771.2991522719
+   },
+   "3": {
+    "truck_minutes": 144.09641193350632,
+    "ships": 3,
+    "ship_hours": 43.86653495588909,
+    "weighted_total_minutes": 2330235.5607368513
+   },
+   "4": {
+    "truck_minutes": 62.54965223011827,
+    "ships": 4,
+    "ship_hours": 43.02401567732695,
+    "weighted_total_minutes": 910749.9548968313
+   },
+   "5": {
+    "truck_minutes": 46.03025893661993,
+    "ships": 3,
+    "ship_hours": 60.13530124677192,
+    "weighted_total_minutes": 955383.027719169
+   },
+   "6": {
+    "truck_minutes": 275.6227147011519,
+    "ships": 3,
+    "ship_hours": 71.65630303084045,
+    "weighted_total_minutes": 4998515.735069214
+   },
+   "7": {
+    "truck_minutes": 276.3179331027276,
+    "ships": 3,
+    "ship_hours": 53.30960477881677,
+    "weighted_total_minutes": 4787682.830173445
+   },
+   "8": {
+    "truck_minutes": 81.39323169671289,
+    "ships": 3,
+    "ship_hours": 45.2168803032289,
+    "weighted_total_minutes": 830191.8873954356
+   },
+   "9": {
+    "truck_minutes": 48.04336730524806,
+    "ships": 3,
+    "ship_hours": 55.992375079822814,
+    "weighted_total_minutes": 915484.8799889034
+   },
+   "10": {
+    "truck_minutes": 150.9180872822954,
+    "ships": 3,
+    "ship_hours": 56.037797389919604,
+    "weighted_total_minutes": 2562291.927551123
+   },
+   "11": {
+    "truck_minutes": 71.16525534760251,
+    "ships": 3,
+    "ship_hours": 43.533252557948686,
+    "weighted_total_minutes": 880837.3025868738
+   },
+   "12": {
+    "truck_minutes": 71.87988518307215,
+    "ships": 4,
+    "ship_hours": 46.67274585239219,
+    "weighted_total_minutes": 1289596.8921795075
+   },
+   "13": {
+    "truck_minutes": 77.14390649574801,
+    "ships": 3,
+    "ship_hours": 38.68957280941172,
+    "weighted_total_minutes": 852315.7805602454
+   },
+   "14": {
+    "truck_minutes": 62.54291794299596,
+    "ships": 4,
+    "ship_hours": 33.35665136566489,
+    "weighted_total_minutes": 755275.1667603774
+   },
+   "15": {
+    "truck_minutes": 42.49844034643949,
+    "ships": 3,
+    "ship_hours": 31.537034927711314,
+    "weighted_total_minutes": 529081.1824407367
+   },
+   "16": {
+    "truck_minutes": 49.319571264419864,
+    "ships": 4,
+    "ship_hours": 33.77001705118875,
+    "weighted_total_minutes": 715640.3736085847
+   },
+   "17": {
+    "truck_minutes": 44.37759427510966,
+    "ships": 3,
+    "ship_hours": 33.13838133515363,
+    "weighted_total_minutes": 554970.4588648366
+   },
+   "18": {
+    "truck_minutes": 29.40300570159147,
+    "ships": 3,
+    "ship_hours": 44.37004279542622,
+    "weighted_total_minutes": 638013.2360684103
+   },
+   "19": {
+    "truck_minutes": 147.6628538435134,
+    "ships": 3,
+    "ship_hours": 59.033235734904196,
+    "weighted_total_minutes": 2557726.496006862
+   },
+   "20": {
+    "truck_minutes": 79.6258994482918,
+    "ships": 3,
+    "ship_hours": 40.44057958716587,
+    "weighted_total_minutes": 1084907.635683409
+   },
+   "21": {
+    "truck_minutes": 33.37315361297687,
+    "ships": 3,
+    "ship_hours": 28.740047685777707,
+    "weighted_total_minutes": 463411.0127358982
+   },
+   "22": {
+    "truck_minutes": 43.070380856764615,
+    "ships": 4,
+    "ship_hours": 41.37604955037246,
+    "weighted_total_minutes": 880678.7810538121
+   },
+   "23": {
+    "truck_minutes": 65.79364111721601,
+    "ships": 4,
+    "ship_hours": 46.81053170774842,
+    "weighted_total_minutes": 1081681.5554466746
+   },
+   "24": {
+    "truck_minutes": 69.91073895718417,
+    "ships": 3,
+    "ship_hours": 35.52689788880756,
+    "weighted_total_minutes": 952784.9307179004
+   },
+   "25": {
+    "truck_minutes": 36.90928518297534,
+    "ships": 3,
+    "ship_hours": 26.5095979144961,
+    "weighted_total_minutes": 504252.1767636997
+   },
+   "26": {
+    "truck_minutes": 22.72607343343398,
+    "ships": 3,
+    "ship_hours": 34.07535220287671,
+    "weighted_total_minutes": 524579.114733863
+   },
+   "27": {
+    "truck_minutes": 42.65465160584821,
+    "ships": 4,
+    "ship_hours": 51.64228147932089,
+    "weighted_total_minutes": 979699.1668079485
+   },
+   "28": {
+    "truck_minutes": 159.95042981961487,
+    "ships": 3,
+    "ship_hours": 40.4994802426273,
+    "weighted_total_minutes": 2487804.1044712714
+   },
+   "29": {
+    "truck_minutes": 48.596475644547844,
+    "ships": 3,
+    "ship_hours": 32.420194318436984,
+    "weighted_total_minutes": 633969.9217030893
+   }
+  },
+  "bl": {
+   "0": {
+    "truck_minutes": 228.96551110687344,
+    "ships": 3,
+    "ship_hours": 54.44868578524649,
+    "weighted_total_minutes": 4091133.817173174
+   },
+   "1": {
+    "truck_minutes": 47.77421282452395,
+    "ships": 3,
+    "ship_hours": 39.890525689866,
+    "weighted_total_minutes": 719950.8039424036
+   },
+   "2": {
+    "truck_minutes": 47.864493923754814,
+    "ships": 3,
+    "ship_hours": 54.46200169742209,
+    "weighted_total_minutes": 1015795.4448990714
+   },
+   "3": {
+    "truck_minutes": 148.13412388312145,
+    "ships": 3,
+    "ship_hours": 46.73358285696177,
+    "weighted_total_minutes": 2415283.5577939767
+   },
+   "4": {
+    "truck_minutes": 68.98690650213881,
+    "ships": 4,
+    "ship_hours": 43.15633596952918,
+    "weighted_total_minutes": 935408.055147515
+   },
+   "5": {
+    "truck_minutes": 64.01293922934117,
+    "ships": 3,
+    "ship_hours": 80.43355341444972,
+    "weighted_total_minutes": 1290093.3503249695
+   },
+   "6": {
+    "truck_minutes": 417.3225373209162,
+    "ships": 3,
+    "ship_hours": 105.06515140154222,
+    "weighted_total_minutes": 7526923.785716342
+   },
+   "7": {
+    "truck_minutes": 399.7943935317931,
+    "ships": 3,
+    "ship_hours": 63.35354508881081,
+    "weighted_total_minutes": 6760959.656747955
+   },
+   "8": {
+    "truck_minutes": 138.12574946815383,
+    "ships": 3,
+    "ship_hours": 66.36253295078932,
+    "weighted_total_minutes": 1283772.2705250573
+   },
+   "9": {
+    "truck_minutes": 99.97017023710721,
+    "ships": 3,
+    "ship_hours": 67.98976859954566,
+    "weighted_total_minutes": 1319807.4604960566
+   },
+   "10": {
+    "truck_minutes": 196.76825768743575,
+    "ships": 3,
+    "ship_hours": 65.96551102261115,
+    "weighted_total_minutes": 3255147.2840256374
+   },
+   "11": {
+    "truck_minutes": 104.02766980042682,
+    "ships": 3,
+    "ship_hours": 55.93156358969969,
+    "weighted_total_minutes": 1194673.0058939124
+   },
+   "12": {
+    "truck_minutes": 96.15920263107654,
+    "ships": 4,
+    "ship_hours": 59.17445036800195,
+    "weighted_total_minutes": 1672719.1816505454
+   },
+   "13": {
+    "truck_minutes": 84.53642062384861,
+    "ships": 3,
+    "ship_hours": 43.926081093915144,
+    "weighted_total_minutes": 952430.6411118597
+   },
+   "14": {
+    "truck_minutes": 70.05726956243609,
+    "ships": 4,
+    "ship_hours": 35.20445765365838,
+    "weighted_total_minutes": 811288.1225393531
+   },
+   "15": {
+    "truck_minutes": 50.41290404996445,
+    "ships": 3,
+    "ship_hours": 32.384208440317956,
+    "weighted_total_minutes": 566998.7179651101
+   },
+   "16": {
+    "truck_minutes": 56.48165004709401,
+    "ships": 4,
+    "ship_hours": 34.684074145466695,
+    "weighted_total_minutes": 755405.6874239335
+   },
+   "17": {
+    "truck_minutes": 53.96245809489314,
+    "ships": 3,
+    "ship_hours": 38.95205048315572,
+    "weighted_total_minutes": 658630.332158984
+   },
+   "18": {
+    "truck_minutes": 44.100962780688846,
+    "ships": 3,
+    "ship_hours": 60.08051074915298,
+    "weighted_total_minutes": 878924.329367196
+   },
+   "19": {
+    "truck_minutes": 164.53578113476888,
+    "ships": 3,
+    "ship_hours": 63.181021760086644,
+    "weighted_total_minutes": 2818660.386611256
+   },
+   "20": {
+    "truck_minutes": 86.27247023788611,
+    "ships": 3,
+    "ship_hours": 43.72760197948406,
+    "weighted_total_minutes": 1174398.4066567237
+   },
+   "21": {
+    "truck_minutes": 38.801621635356085,
+    "ships": 3,
+    "ship_hours": 28.520518996086945,
+    "weighted_total_minutes": 479763.1348165549
+   },
+   "22": {
+    "truck_minutes": 48.979463348625096,
+    "ships": 4,
+    "ship_hours": 39.82938686411805,
+    "weighted_total_minutes": 885353.8575181437
+   },
+   "23": {
+    "truck_minutes": 75.80568937083956,
+    "ships": 4,
+    "ship_hours": 52.19230219251212,
+    "weighted_total_minutes": 1218280.666109793
+   },
+   "24": {
+    "truck_minutes": 83.96470729779874,
+    "ships": 3,
+    "ship_hours": 46.04070740195778,
+    "weighted_total_minutes": 1184986.2360011013
+   },
+   "25": {
+    "truck_minutes": 44.792586994921656,
+    "ships": 3,
+    "ship_hours": 31.683491119601573,
+    "weighted_total_minutes": 606065.8378770032
+   },
+   "26": {
+    "truck_minutes": 26.65397858219145,
+    "ships": 3,
+    "ship_hours": 31.646380615574525,
+    "weighted_total_minutes": 514925.24313478597
+   },
+   "27": {
+    "truck_minutes": 50.77902284237823,
+    "ships": 4,
+    "ship_hours": 57.09723404364696,
+    "weighted_total_minutes": 1095850.1033701668
+   },
+   "28": {
+    "truck_minutes": 178.24295566283877,
+    "ships": 3,
+    "ship_hours": 45.721701634578075,
+    "weighted_total_minutes": 2779440.6674984964
+   },
+   "29": {
+    "truck_minutes": 63.5512399383406,
+    "ships": 3,
+    "ship_hours": 36.74589524226065,
+    "weighted_total_minutes": 760911.6963133665
+   }
+  },
+  "bp": {
+   "0": {
+    "truck_minutes": 172.9369154556643,
+    "ships": 3,
+    "ship_hours": 54.01705493825537,
+    "weighted_total_minutes": 3245499.4143903246
+   },
+   "1": {
+    "truck_minutes": 40.56889313342255,
+    "ships": 3,
+    "ship_hours": 31.635119807416316,
+    "weighted_total_minutes": 584364.0105445535
+   },
+   "2": {
+    "truck_minutes": 32.04707022673467,
+    "ships": 3,
+    "ship_hours": 37.83542274120986,
+    "weighted_total_minutes": 696648.2249595008
+   },
+   "3": {
+    "truck_minutes": 125.75931900635518,
+    "ships": 3,
+    "ship_hours": 42.06294073046834,
+    "weighted_total_minutes": 2079270.5527888879
+   },
+   "4": {
+    "truck_minutes": 54.377276185665295,
+    "ships": 4,
+    "ship_hours": 38.85470078796331,
+    "weighted_total_minutes": 815104.0553202785
+   },
+   "5": {
+    "truck_minutes": 39.44547232567057,
+    "ships": 3,
+    "ship_hours": 48.84606528458129,
+    "weighted_total_minutes": 786310.9089604033
+   },
+   "6": {
+    "truck_minutes": 216.95398077423087,
+    "ships": 3,
+    "ship_hours": 66.75198713648241,
+    "weighted_total_minutes": 4059338.676479441
+   },
+   "7": {
+    "truck_minutes": 224.65913386921486,
+    "ships": 3,
+    "ship_hours": 49.49908003508104,
+    "weighted_total_minutes": 3966845.9132613004
+   },
+   "8": {
+    "truck_minutes": 65.6497368825615,
+    "ships": 3,
+    "ship_hours": 39.066164382133614,
+    "weighted_total_minutes": 700912.0215374966
+   },
+   "9": {
+    "truck_minutes": 38.059954564887605,
+    "ships": 3,
+    "ship_hours": 46.45439956043408,
+    "weighted_total_minutes": 750539.831523273
+   },
+   "10": {
+    "truck_minutes": 136.15817668390693,
+    "ships": 3,
+    "ship_hours": 43.14130621306989,
+    "weighted_total_minutes": 2222261.3614784596
+   },
+   "11": {
+    "truck_minutes": 56.80822707182762,
+    "ships": 3,
+    "ship_hours": 41.9643389585547,
+    "weighted_total_minutes": 790131.0631993078
+   },
+   "12": {
+    "truck_minutes": 66.86080157057171,
+    "ships": 4,
+    "ship_hours": 39.47223524561942,
+    "weighted_total_minutes": 1136169.554528848
+   },
+   "13": {
+    "truck_minutes": 70.37277231423886,
+    "ships": 3,
+    "ship_hours": 37.15995624034597,
+    "weighted_total_minutes": 800012.9338297666
+   },
+   "14": {
+    "truck_minutes": 57.03046296123394,
+    "ships": 4,
+    "ship_hours": 31.679033998139282,
+    "weighted_total_minutes": 709005.4870543984
+   },
+   "15": {
+    "truck_minutes": 37.80676929219743,
+    "ships": 3,
+    "ship_hours": 31.156585036510346,
+    "weighted_total_minutes": 508072.1080630058
+   },
+   "16": {
+    "truck_minutes": 45.552288657862086,
+    "ships": 4,
+    "ship_hours": 32.53277045051433,
+    "weighted_total_minutes": 682559.9591467878
+   },
+   "17": {
+    "truck_minutes": 41.87619338920381,
+    "ships": 3,
+    "ship_hours": 33.22995074832101,
+    "weighted_total_minutes": 547319.8828869647
+   },
+   "18": {
+    "truck_minutes": 27.40936302213149,
+    "ships": 3,
+    "ship_hours": 41.34751007815998,
+    "weighted_total_minutes": 594583.7421200696
+   },
+   "19": {
+    "truck_minutes": 129.68931399800104,
+    "ships": 3,
+    "ship_hours": 55.39716472728613,
+    "weighted_total_minutes": 2289206.231586084
+   },
+   "20": {
+    "truck_minutes": 71.19004754682467,
+    "ships": 3,
+    "ship_hours": 37.83284211383516,
+    "weighted_total_minutes": 990189.4324940371
+   },
+   "21": {
+    "truck_minutes": 31.52074489352926,
+    "ships": 3,
+    "ship_hours": 25.885024894965852,
+    "weighted_total_minutes": 422496.00736064056
+   },
+   "22": {
+    "truck_minutes": 37.711425454070856,
+    "ships": 4,
+    "ship_hours": 38.39850994926223,
+    "weighted_total_minutes": 806005.1672544909
+   },
+   "23": {
+    "truck_minutes": 57.02794475492477,
+    "ships": 4,
+    "ship_hours": 42.55899788825849,
+    "weighted_total_minutes": 969488.4098178203
+   },
+   "24": {
+    "truck_minutes": 52.183201774014805,
+    "ships": 3,
+    "ship_hours": 32.815357508083814,
+    "weighted_total_minutes": 787127.2248526019
+   },
+   "25": {
+    "truck_minutes": 28.52237640494769,
+    "ships": 3,
+    "ship_hours": 25.191593638105335,
+    "weighted_total_minutes": 446422.5013002888
+   },
+   "26": {
+    "truck_minutes": 21.32601279413025,
+    "ships": 3,
+    "ship_hours": 28.716554612118742,
+    "weighted_total_minutes": 452951.71259280323
+   },
+   "27": {
+    "truck_minutes": 40.520129321822786,
+    "ships": 4,
+    "ship_hours": 44.3594859624029,
+    "weighted_total_minutes": 855120.9869018184
+   },
+   "28": {
+    "truck_minutes": 136.36506174972615,
+    "ships": 3,
+    "ship_hours": 40.27077581402725,
+    "weighted_total_minutes": 2190228.828188746
+   },
+   "29": {
+    "truck_minutes": 44.58635849819749,
+    "ships": 3,
+    "ship_hours": 32.10492835360605,
+    "weighted_total_minutes": 610117.2284354764
+   }
+  },
+  "bt_eta": {
+   "0": {
+    "truck_minutes": 178.656316530429,
+    "ships": 3,
+    "ship_hours": 53.22121950688981,
+    "weighted_total_minutes": 3321692.655209526
+   },
+   "1": {
+    "truck_minutes": 41.93957149051881,
+    "ships": 3,
+    "ship_hours": 31.401338641975048,
+    "weighted_total_minutes": 588398.0014748131
+   },
+   "2": {
+    "truck_minutes": 33.5640165594189,
+    "ships": 3,
+    "ship_hours": 38.773631230053546,
+    "weighted_total_minutes": 719340.1168300875
+   },
+   "3": {
+    "truck_minutes": 127.46378860057546,
+    "ships": 3,
+    "ship_hours": 41.754544775428116,
+    "weighted_total_minutes": 2096857.1674988563
+   },
+   "4": {
+    "truck_minutes": 55.38826087813783,
+    "ships": 4,
+    "ship_hours": 40.73905454384428,
+    "weighted_total_minutes": 848942.9101384984
+   },
+   "5": {
+    "truck_minutes": 36.97196728871848,
+    "ships": 3,
+    "ship_hours": 56.863046369518486,
+    "weighted_total_minutes": 870628.1756599854
+   },
+   "6": {
+    "truck_minutes": 222.2251914559925,
+    "ships": 3,
+    "ship_hours": 67.69829886339195,
+    "weighted_total_minutes": 4149819.356132394
+   },
+   "7": {
+    "truck_minutes": 235.0228397909201,
+    "ships": 3,
+    "ship_hours": 51.48265501024835,
+    "weighted_total_minutes": 4146223.416287397
+   },
+   "8": {
+    "truck_minutes": 71.22672340040643,
+    "ships": 3,
+    "ship_hours": 39.411287601998225,
+    "weighted_total_minutes": 724593.660381521
+   },
+   "9": {
+    "truck_minutes": 39.7446930171868,
+    "ships": 3,
+    "ship_hours": 47.07621702519976,
+    "weighted_total_minutes": 766462.642409843
+   },
+   "10": {
+    "truck_minutes": 134.84808599387748,
+    "ships": 3,
+    "ship_hours": 44.54491940775779,
+    "weighted_total_minutes": 2222812.8029810274
+   },
+   "11": {
+    "truck_minutes": 57.63325342155426,
+    "ships": 3,
+    "ship_hours": 43.38668396426477,
+    "weighted_total_minutes": 811409.6757168045
+   },
+   "12": {
+    "truck_minutes": 65.23309240284775,
+    "ships": 4,
+    "ship_hours": 41.95890638253595,
+    "weighted_total_minutes": 1163947.407652536
+   },
+   "13": {
+    "truck_minutes": 69.99738066752809,
+    "ships": 3,
+    "ship_hours": 36.617189460553924,
+    "weighted_total_minutes": 791590.2082319207
+   },
+   "14": {
+    "truck_minutes": 54.369314622931434,
+    "ships": 4,
+    "ship_hours": 32.32074804381039,
+    "weighted_total_minutes": 710010.2297247311
+   },
+   "15": {
+    "truck_minutes": 36.64410250430771,
+    "ships": 3,
+    "ship_hours": 30.66357217397653,
+    "weighted_total_minutes": 498057.0391832339
+   },
+   "16": {
+    "truck_minutes": 44.82284446153463,
+    "ships": 4,
+    "ship_hours": 32.46726792488086,
+    "weighted_total_minutes": 678953.6238474553
+   },
+   "17": {
+    "truck_minutes": 39.20630992626575,
+    "ships": 3,
+    "ship_hours": 32.78631582656942,
+    "weighted_total_minutes": 532625.0536103573
+   },
+   "18": {
+    "truck_minutes": 27.16360845620343,
+    "ships": 3,
+    "ship_hours": 41.294411318403114,
+    "weighted_total_minutes": 593083.2300966536
+   },
+   "19": {
+    "truck_minutes": 128.36194838973043,
+    "ships": 3,
+    "ship_hours": 55.48684767872688,
+    "weighted_total_minutes": 2273695.7378770765
+   },
+   "20": {
+    "truck_minutes": 70.8863469224804,
+    "ships": 3,
+    "ship_hours": 38.36344844156792,
+    "weighted_total_minutes": 994310.7901239122
+   },
+   "21": {
+    "truck_minutes": 31.044080676391204,
+    "ships": 3,
+    "ship_hours": 25.543704075616574,
+    "weighted_total_minutes": 416711.35351930506
+   },
+   "22": {
+    "truck_minutes": 37.27610165894845,
+    "ships": 4,
+    "ship_hours": 39.02658333692761,
+    "weighted_total_minutes": 813927.9683525383
+   },
+   "23": {
+    "truck_minutes": 55.01509485373184,
+    "ships": 4,
+    "ship_hours": 42.98177621000251,
+    "weighted_total_minutes": 966222.4357254995
+   },
+   "24": {
+    "truck_minutes": 57.16153187857523,
+    "ships": 3,
+    "ship_hours": 33.94314189874151,
+    "weighted_total_minutes": 838065.780388137
+   },
+   "25": {
+    "truck_minutes": 26.77639554273262,
+    "ships": 3,
+    "ship_hours": 23.49037951492666,
+    "weighted_total_minutes": 417175.95466367865
+   },
+   "26": {
+    "truck_minutes": 20.861198020158398,
+    "ships": 3,
+    "ship_hours": 29.398610520501347,
+    "weighted_total_minutes": 458853.2329780382
+   },
+   "27": {
+    "truck_minutes": 40.5108913818298,
+    "ships": 4,
+    "ship_hours": 47.37010097566116,
+    "weighted_total_minutes": 903499.3435250357
+   },
+   "28": {
+    "truck_minutes": 134.62040858176542,
+    "ships": 3,
+    "ship_hours": 39.60377703540808,
+    "weighted_total_minutes": 2160376.658319089
+   },
+   "29": {
+    "truck_minutes": 46.95851739637379,
+    "ships": 3,
+    "ship_hours": 32.336804850998085,
+    "weighted_total_minutes": 624774.4534849059
+   }
+  },
+  "bt_etw": {
+   "0": {
+    "truck_minutes": 168.18577196755524,
+    "ships": 3,
+    "ship_hours": 53.75629165401485,
+    "weighted_total_minutes": 3171087.456860748
+   },
+   "1": {
+    "truck_minutes": 41.30102205447568,
+    "ships": 3,
+    "ship_hours": 30.282104863949048,
+    "weighted_total_minutes": 571707.294931604
+   },
+   "2": {
+    "truck_minutes": 33.02367217922777,
+    "ships": 3,
+    "ship_hours": 38.716822375490345,
+    "weighted_total_minutes": 714602.4191926218
+   },
+   "3": {
+    "truck_minutes": 123.5576694375403,
+    "ships": 3,
+    "ship_hours": 42.10293610674607,
+    "weighted_total_minutes": 2052232.2774166116
+   },
+   "4": {
+    "truck_minutes": 53.12577058018615,
+    "ships": 4,
+    "ship_hours": 36.70431273490801,
+    "weighted_total_minutes": 776145.5458079723
+   },
+   "5": {
+    "truck_minutes": 37.31319071334104,
+    "ships": 3,
+    "ship_hours": 48.17317659409818,
+    "weighted_total_minutes": 767534.4632915292
+   },
+   "6": {
+    "truck_minutes": 197.27586434545,
+    "ships": 3,
+    "ship_hours": 66.09363232389012,
+    "weighted_total_minutes": 3756227.1710078646
+   },
+   "7": {
+    "truck_minutes": 214.69744092952183,
+    "ships": 3,
+    "ship_hours": 51.44036172690437,
+    "weighted_total_minutes": 3840832.3763692947
+   },
+   "8": {
+    "truck_minutes": 64.52078667380046,
+    "ships": 3,
+    "ship_hours": 36.681261480151335,
+    "weighted_total_minutes": 668198.7668089267
+   },
+   "9": {
+    "truck_minutes": 39.22539906088623,
+    "ships": 3,
+    "ship_hours": 48.01167224821807,
+    "weighted_total_minutes": 775147.7626179411
+   },
+   "10": {
+    "truck_minutes": 129.12898019086677,
+    "ships": 3,
+    "ship_hours": 43.36879425327442,
+    "weighted_total_minutes": 2137139.911080324
+   },
+   "11": {
+    "truck_minutes": 57.29824357599255,
+    "ships": 3,
+    "ship_hours": 41.78214593211038,
+    "weighted_total_minutes": 790383.8978212139
+   },
+   "12": {
+    "truck_minutes": 64.58258410741928,
+    "ships": 4,
+    "ship_hours": 40.127953007706125,
+    "weighted_total_minutes": 1129626.8651695591
+   },
+   "13": {
+    "truck_minutes": 70.93329268442592,
+    "ships": 3,
+    "ship_hours": 37.712465620639186,
+    "weighted_total_minutes": 809478.7988070381
+   },
+   "14": {
+    "truck_minutes": 57.323693120779275,
+    "ships": 4,
+    "ship_hours": 32.11842554194519,
+    "weighted_total_minutes": 717097.2086372062
+   },
+   "15": {
+    "truck_minutes": 38.18617539559773,
+    "ships": 3,
+    "ship_hours": 31.124278217477798,
+    "weighted_total_minutes": 509010.4091873743
+   },
+   "16": {
+    "truck_minutes": 45.29076835046486,
+    "ships": 4,
+    "ship_hours": 32.31228287097687,
+    "weighted_total_minutes": 678099.1977919352
+   },
+   "17": {
+    "truck_minutes": 42.60829362747571,
+    "ships": 3,
+    "ship_hours": 33.26096138232211,
+    "weighted_total_minutes": 550256.2219669697
+   },
+   "18": {
+    "truck_minutes": 26.590626311062987,
+    "ships": 3,
+    "ship_hours": 42.200617100521384,
+    "weighted_total_minutes": 602006.6343210083
+   },
+   "19": {
+    "truck_minutes": 127.75481246939214,
+    "ships": 3,
+    "ship_hours": 56.53999413608037,
+    "weighted_total_minutes": 2278807.4851485314
+   },
+   "20": {
+    "truck_minutes": 72.85109121559479,
+    "ships": 3,
+    "ship_hours": 37.88458590625865,
+    "weighted_total_minutes": 1003271.2901464403
+   },
+   "21": {
+    "truck_minutes": 31.408480841412096,
+    "ships": 3,
+    "ship_hours": 25.62415420120203,
+    "weighted_total_minutes": 418956.9826114388
+   },
+   "22": {
+    "truck_minutes": 36.49973899888086,
+    "ships": 4,
+    "ship_hours": 39.018953366007025,
+    "weighted_total_minutes": 809923.4651197974
+   },
+   "23": {
+    "truck_minutes": 57.250949534739995,
+    "ships": 4,
+    "ship_hours": 42.12182817272336,
+    "weighted_total_minutes": 963573.7446910917
+   },
+   "24": {
+    "truck_minutes": 53.851132503471526,
+    "ships": 3,
+    "ship_hours": 32.45506834127374,
+    "weighted_total_minutes": 795291.6179717977
+   },
+   "25": {
+    "truck_minutes": 27.58102176434165,
+    "ships": 3,
+    "ship_hours": 24.329603071335047,
+    "weighted_total_minutes": 431320.12186200893
+   },
+   "26": {
+    "truck_minutes": 22.449070909181483,
+    "ships": 3,
+    "ship_hours": 29.07828123173655,
+    "weighted_total_minutes": 462929.4262006502
+   },
+   "27": {
+    "truck_minutes": 37.97509841158278,
+    "ships": 4,
+    "ship_hours": 45.97201405931843,
+    "weighted_total_minutes": 872142.8305143801
+   },
+   "28": {
+    "truck_minutes": 129.9014166989665,
+    "ships": 3,
+    "ship_hours": 39.996167012042264,
+    "weighted_total_minutes": 2106121.4829023113
+   },
+   "29": {
+    "truck_minutes": 46.211363036303574,
+    "ships": 3,
+    "ship_hours": 32.24407251534604,
+    "weighted_total_minutes": 619920.329716591
+   }
+  },
+  "bt_both": {
+   "0": {
+    "truck_minutes": 173.08966615642154,
+    "ships": 3,
+    "ship_hours": 54.67821724938013,
+    "weighted_total_minutes": 3255764.2923738477
+   },
+   "1": {
+    "truck_minutes": 42.50631635282811,
+    "ships": 3,
+    "ship_hours": 32.2966737519729,
+    "weighted_total_minutes": 602029.4672129337
+   },
+   "2": {
+    "truck_minutes": 33.31823253361625,
+    "ships": 3,
+    "ship_hours": 37.728049506118424,
+    "weighted_total_minutes": 704887.0210459101
+   },
+   "3": {
+    "truck_minutes": 126.95793425925106,
+    "ships": 3,
+    "ship_hours": 42.49839964940768,
+    "weighted_total_minutes": 2099504.8780124946
+   },
+   "4": {
+    "truck_minutes": 55.79110722643048,
+    "ships": 4,
+    "ship_hours": 39.54027176575804,
+    "weighted_total_minutes": 831076.445285896
+   },
+   "5": {
+    "truck_minutes": 38.836697064308545,
+    "ships": 3,
+    "ship_hours": 51.77196881691298,
+    "weighted_total_minutes": 818553.4292535132
+   },
+   "6": {
+    "truck_minutes": 206.05735432957962,
+    "ships": 3,
+    "ship_hours": 67.38368823136885,
+    "weighted_total_minutes": 3903507.595014003
+   },
+   "7": {
+    "truck_minutes": 224.67231503573865,
+    "ships": 3,
+    "ship_hours": 51.607516298720135,
+    "weighted_total_minutes": 3992471.3720986447
+   },
+   "8": {
+    "truck_minutes": 68.05437616311568,
+    "ships": 3,
+    "ship_hours": 39.230968929395424,
+    "weighted_total_minutes": 711315.8018594137
+   },
+   "9": {
+    "truck_minutes": 41.23779539280872,
+    "ships": 3,
+    "ship_hours": 49.578371491921764,
+    "weighted_total_minutes": 804104.1371566202
+   },
+   "10": {
+    "truck_minutes": 134.2648925417139,
+    "ships": 3,
+    "ship_hours": 44.8060473779997,
+    "weighted_total_minutes": 2218672.0881501
+   },
+   "11": {
+    "truck_minutes": 57.67520599764831,
+    "ships": 3,
+    "ship_hours": 43.42789960425852,
+    "weighted_total_minutes": 812116.4992155993
+   },
+   "12": {
+    "truck_minutes": 67.64444080484692,
+    "ships": 4,
+    "ship_hours": 43.54875131787232,
+    "weighted_total_minutes": 1207597.227227739
+   },
+   "13": {
+    "truck_minutes": 72.28472429391027,
+    "ships": 3,
+    "ship_hours": 36.916908215616566,
+    "weighted_total_minutes": 806641.534549887
+   },
+   "14": {
+    "truck_minutes": 57.75453285536644,
+    "ships": 4,
+    "ship_hours": 32.246910010390984,
+    "weighted_total_minutes": 720671.1779608696
+   },
+   "15": {
+    "truck_minutes": 39.765162058035095,
+    "ships": 3,
+    "ship_hours": 31.492707473465924,
+    "weighted_total_minutes": 518980.1193331219
+   },
+   "16": {
+    "truck_minutes": 45.022290549807025,
+    "ships": 4,
+    "ship_hours": 32.88836674677375,
+    "weighted_total_minutes": 686422.9542124463
+   },
+   "17": {
+    "truck_minutes": 40.18471784585245,
+    "ships": 3,
+    "ship_hours": 33.460321157862175,
+    "weighted_total_minutes": 544177.9856243015
+   },
+   "18": {
+    "truck_minutes": 27.171203934209757,
+    "ships": 3,
+    "ship_hours": 42.50901332861123,
+    "weighted_total_minutes": 607757.9145127855
+   },
+   "19": {
+    "truck_minutes": 125.77355537159987,
+    "ships": 3,
+    "ship_hours": 56.4495234594302,
+    "weighted_total_minutes": 2252950.695065727
+   },
+   "20": {
+    "truck_minutes": 70.09301089149484,
+    "ships": 3,
+    "ship_hours": 37.04748410465021,
+    "weighted_total_minutes": 972490.2399882928
+   },
+   "21": {
+    "truck_minutes": 31.24335851523164,
+    "ships": 3,
+    "ship_hours": 26.306241647456535,
+    "weighted_total_minutes": 426605.0290716365
+   },
+   "22": {
+    "truck_minutes": 39.935789986752326,
+    "ships": 4,
+    "ship_hours": 38.64028625274289,
+    "weighted_total_minutes": 821014.7528778672
+   },
+   "23": {
+    "truck_minutes": 61.05361430542662,
+    "ships": 4,
+    "ship_hours": 42.888369544359655,
+    "weighted_total_minutes": 994913.0538004364
+   },
+   "24": {
+    "truck_minutes": 56.14308052224261,
+    "ships": 3,
+    "ship_hours": 33.90399463274078,
+    "weighted_total_minutes": 829955.2791876736
+   },
+   "25": {
+    "truck_minutes": 28.662582959139918,
+    "ships": 3,
+    "ship_hours": 24.774812881955274,
+    "weighted_total_minutes": 442097.1581520802
+   },
+   "26": {
+    "truck_minutes": 21.943037544227856,
+    "ships": 3,
+    "ship_hours": 29.47482759896791,
+    "weighted_total_minutes": 465181.60856469226
+   },
+   "27": {
+    "truck_minutes": 39.71615961853617,
+    "ships": 4,
+    "ship_hours": 45.66612558555524,
+    "weighted_total_minutes": 873317.8580806049
+   },
+   "28": {
+    "truck_minutes": 139.48431433592143,
+    "ships": 3,
+    "ship_hours": 41.06214618472128,
+    "weighted_total_minutes": 2238763.4121867567
+   },
+   "29": {
+    "truck_minutes": 47.46775003483312,
+    "ships": 3,
+    "ship_hours": 32.61706804502527,
+    "weighted_total_minutes": 630700.5907971703
+   }
+  },
+  "bt_both_need": {
+   "0": {
+    "truck_minutes": 174.58396183256295,
+    "ships": 3,
+    "ship_hours": 54.702700573140966,
+    "weighted_total_minutes": 3278473.9964005244
+   },
+   "1": {
+    "truck_minutes": 41.78710916835528,
+    "ships": 3,
+    "ship_hours": 31.674215375565733,
+    "weighted_total_minutes": 590926.5832710991
+   },
+   "2": {
+    "truck_minutes": 35.16298982079248,
+    "ships": 3,
+    "ship_hours": 38.1710449951194,
+    "weighted_total_minutes": 724065.2262970835
+   },
+   "3": {
+    "truck_minutes": 125.51953097872294,
+    "ships": 3,
+    "ship_hours": 42.20516572128033,
+    "weighted_total_minutes": 2077988.4358326779
+   },
+   "4": {
+    "truck_minutes": 54.402667985212474,
+    "ships": 4,
+    "ship_hours": 42.18799854268498,
+    "weighted_total_minutes": 868792.354514618
+   },
+   "5": {
+    "truck_minutes": 37.423972127369424,
+    "ships": 3,
+    "ship_hours": 44.52093001036605,
+    "weighted_total_minutes": 724042.2765618617
+   },
+   "6": {
+    "truck_minutes": 212.668759681354,
+    "ships": 3,
+    "ship_hours": 67.17691018923962,
+    "weighted_total_minutes": 4000184.93210254
+   },
+   "7": {
+    "truck_minutes": 225.48601323758146,
+    "ships": 3,
+    "ship_hours": 50.09428172275303,
+    "weighted_total_minutes": 3986427.2361401236
+   },
+   "8": {
+    "truck_minutes": 66.07617881078478,
+    "ships": 3,
+    "ship_hours": 38.58284453489335,
+    "weighted_total_minutes": 696575.7309285606
+   },
+   "9": {
+    "truck_minutes": 38.88198076376996,
+    "ships": 3,
+    "ship_hours": 48.06210401415538,
+    "weighted_total_minutes": 774038.8782295637
+   },
+   "10": {
+    "truck_minutes": 137.09112910989893,
+    "ships": 3,
+    "ship_hours": 45.48731113808179,
+    "weighted_total_minutes": 2262216.0861990033
+   },
+   "11": {
+    "truck_minutes": 61.22965869779686,
+    "ships": 3,
+    "ship_hours": 42.88448728033898,
+    "weighted_total_minutes": 823335.2100898722
+   },
+   "12": {
+    "truck_minutes": 68.14645995733932,
+    "ships": 4,
+    "ship_hours": 44.07113855694201,
+    "weighted_total_minutes": 1219762.3576756723
+   },
+   "13": {
+    "truck_minutes": 75.09928022500966,
+    "ships": 3,
+    "ship_hours": 37.238895962019235,
+    "weighted_total_minutes": 824597.4864270004
+   },
+   "14": {
+    "truck_minutes": 58.532474124866745,
+    "ships": 4,
+    "ship_hours": 32.121809105559755,
+    "weighted_total_minutes": 721382.3498544345
+   },
+   "15": {
+    "truck_minutes": 39.36386365150522,
+    "ships": 3,
+    "ship_hours": 31.193945011002295,
+    "weighted_total_minutes": 513972.49961295596
+   },
+   "16": {
+    "truck_minutes": 45.87573103297838,
+    "ships": 4,
+    "ship_hours": 32.172071130239495,
+    "weighted_total_minutes": 677891.9623896754
+   },
+   "17": {
+    "truck_minutes": 41.2122870181587,
+    "ships": 3,
+    "ship_hours": 33.699502959124466,
+    "weighted_total_minutes": 550659.0102505966
+   },
+   "18": {
+    "truck_minutes": 28.184335611841828,
+    "ships": 3,
+    "ship_hours": 42.31819223599909,
+    "weighted_total_minutes": 609002.5730075955
+   },
+   "19": {
+    "truck_minutes": 128.45890066445213,
+    "ships": 3,
+    "ship_hours": 56.53342471835057,
+    "weighted_total_minutes": 2287529.36040896
+   },
+   "20": {
+    "truck_minutes": 72.9889896421108,
+    "ships": 3,
+    "ship_hours": 38.3308013530458,
+    "weighted_total_minutes": 1009686.8866335633
+   },
+   "21": {
+    "truck_minutes": 31.191673329323205,
+    "ships": 3,
+    "ship_hours": 25.955129403529355,
+    "weighted_total_minutes": 422189.7172591953
+   },
+   "22": {
+    "truck_minutes": 37.12510228726173,
+    "ships": 4,
+    "ship_hours": 37.852854893089905,
+    "weighted_total_minutes": 794299.4181171943
+   },
+   "23": {
+    "truck_minutes": 61.2415998468742,
+    "ships": 4,
+    "ship_hours": 41.89359795324661,
+    "weighted_total_minutes": 979857.0543225765
+   },
+   "24": {
+    "truck_minutes": 55.76973166949709,
+    "ships": 3,
+    "ship_hours": 33.48796545243686,
+    "weighted_total_minutes": 822137.8508776168
+   },
+   "25": {
+    "truck_minutes": 26.58847640658358,
+    "ships": 3,
+    "ship_hours": 23.66322164318464,
+    "weighted_total_minutes": 418320.83504972473
+   },
+   "26": {
+    "truck_minutes": 21.423033062352616,
+    "ships": 3,
+    "ship_hours": 28.777383619734064,
+    "weighted_total_minutes": 454170.41176575585
+   },
+   "27": {
+    "truck_minutes": 38.76708580923019,
+    "ships": 4,
+    "ship_hours": 45.916486361246335,
+    "weighted_total_minutes": 874021.9010211468
+   },
+   "28": {
+    "truck_minutes": 139.22264175952898,
+    "ships": 3,
+    "ship_hours": 41.39476349789011,
+    "weighted_total_minutes": 2239503.869778667
+   },
+   "29": {
+    "truck_minutes": 47.20824714722604,
+    "ships": 3,
+    "ship_hours": 32.445936108996655,
+    "weighted_total_minutes": 627339.2252106298
+   }
+  },
+  "bx_flat": {
+   "0": {
+    "truck_minutes": 179.1133873621111,
+    "ships": 3,
+    "ship_hours": 29.500964044281503,
+    "weighted_total_minutes": 3042482.436805702
+   },
+   "1": {
+    "truck_minutes": 46.737371135053955,
+    "ships": 3,
+    "ship_hours": 26.277343673440384,
+    "weighted_total_minutes": 550591.6203769608
+   },
+   "2": {
+    "truck_minutes": 45.13932030938083,
+    "ships": 3,
+    "ship_hours": 29.99838919981579,
+    "weighted_total_minutes": 700325.4760701346
+   },
+   "3": {
+    "truck_minutes": 124.3014170753534,
+    "ships": 3,
+    "ship_hours": 32.84482653905065,
+    "weighted_total_minutes": 1949876.3215028683
+   },
+   "4": {
+    "truck_minutes": 37.63722913906385,
+    "ships": 4,
+    "ship_hours": 32.389734953311915,
+    "weighted_total_minutes": 652557.2400359791
+   },
+   "5": {
+    "truck_minutes": 40.616239534369114,
+    "ships": 3,
+    "ship_hours": 32.43525399284885,
+    "weighted_total_minutes": 594250.3608256027
+   },
+   "6": {
+    "truck_minutes": 250.88507776333907,
+    "ships": 3,
+    "ship_hours": 56.05270900049947,
+    "weighted_total_minutes": 4439271.83699611
+   },
+   "7": {
+    "truck_minutes": 228.72297859736778,
+    "ships": 3,
+    "ship_hours": 34.910139756954145,
+    "weighted_total_minutes": 3851860.9644293836
+   },
+   "8": {
+    "truck_minutes": 44.00235474964706,
+    "ships": 3,
+    "ship_hours": 31.46682390661464,
+    "weighted_total_minutes": 533498.1379375372
+   },
+   "9": {
+    "truck_minutes": 37.85503653890026,
+    "ships": 3,
+    "ship_hours": 35.352820764214194,
+    "weighted_total_minutes": 615630.2011109244
+   },
+   "10": {
+    "truck_minutes": 137.6023511154693,
+    "ships": 3,
+    "ship_hours": 35.90184005227017,
+    "weighted_total_minutes": 2153005.5799737447
+   },
+   "11": {
+    "truck_minutes": 46.44814706583816,
+    "ships": 3,
+    "ship_hours": 37.03125539259554,
+    "weighted_total_minutes": 678837.6753638929
+   },
+   "12": {
+    "truck_minutes": 89.58689100749777,
+    "ships": 4,
+    "ship_hours": 37.432827070876456,
+    "weighted_total_minutes": 1273821.5418559269
+   },
+   "13": {
+    "truck_minutes": 65.93461768635348,
+    "ships": 3,
+    "ship_hours": 35.618077969326514,
+    "weighted_total_minutes": 759227.1087418452
+   },
+   "14": {
+    "truck_minutes": 47.62343865181335,
+    "ships": 4,
+    "ship_hours": 30.894413662509873,
+    "weighted_total_minutes": 663464.2069745056
+   },
+   "15": {
+    "truck_minutes": 34.24957104482901,
+    "ships": 3,
+    "ship_hours": 30.972869428963644,
+    "weighted_total_minutes": 493406.30397020304
+   },
+   "16": {
+    "truck_minutes": 45.07010405501272,
+    "ships": 4,
+    "ship_hours": 32.23254303575106,
+    "weighted_total_minutes": 676044.6562074214
+   },
+   "17": {
+    "truck_minutes": 47.09878458866713,
+    "ships": 3,
+    "ship_hours": 33.065354800673994,
+    "weighted_total_minutes": 563613.9249564633
+   },
+   "18": {
+    "truck_minutes": 25.482853708967795,
+    "ships": 3,
+    "ship_hours": 33.50346595019207,
+    "weighted_total_minutes": 493241.7873407037
+   },
+   "19": {
+    "truck_minutes": 137.6887676017127,
+    "ships": 3,
+    "ship_hours": 37.75073887800642,
+    "weighted_total_minutes": 2176383.5058901664
+   },
+   "20": {
+    "truck_minutes": 68.53415433913163,
+    "ships": 3,
+    "ship_hours": 32.305042737048026,
+    "weighted_total_minutes": 903604.9729522865
+   },
+   "21": {
+    "truck_minutes": 26.940226947974992,
+    "ships": 3,
+    "ship_hours": 24.413400911796444,
+    "weighted_total_minutes": 388716.4093141776
+   },
+   "22": {
+    "truck_minutes": 38.32674920750056,
+    "ships": 4,
+    "ship_hours": 36.61846052736674,
+    "weighted_total_minutes": 780458.5913175602
+   },
+   "23": {
+    "truck_minutes": 70.80472304976463,
+    "ships": 4,
+    "ship_hours": 36.18646248279358,
+    "weighted_total_minutes": 935901.9319721438
+   },
+   "24": {
+    "truck_minutes": 69.02616165489864,
+    "ships": 3,
+    "ship_hours": 30.058084907177385,
+    "weighted_total_minutes": 880196.716392299
+   },
+   "25": {
+    "truck_minutes": 25.89615453162249,
+    "ships": 3,
+    "ship_hours": 21.820423856688734,
+    "weighted_total_minutes": 392635.0843697786
+   },
+   "26": {
+    "truck_minutes": 21.21068094947924,
+    "ships": 3,
+    "ship_hours": 28.69023287129515,
+    "weighted_total_minutes": 452057.6131752158
+   },
+   "27": {
+    "truck_minutes": 38.215274825693356,
+    "ships": 4,
+    "ship_hours": 33.725229035398094,
+    "weighted_total_minutes": 676055.1447791281
+   },
+   "28": {
+    "truck_minutes": 151.27311337588725,
+    "ships": 3,
+    "ship_hours": 32.63632885770864,
+    "weighted_total_minutes": 2284508.0432225564
+   },
+   "29": {
+    "truck_minutes": 37.27273033443998,
+    "ships": 3,
+    "ship_hours": 28.36982242029686,
+    "weighted_total_minutes": 528503.71006098
+   }
+  },
+  "br_flat": {
+   "0": {
+    "truck_minutes": 190.93912796213567,
+    "ships": 3,
+    "ship_hours": 30.529362985429234,
+    "weighted_total_minutes": 3232271.037036312
+   },
+   "1": {
+    "truck_minutes": 53.70877124110228,
+    "ships": 3,
+    "ship_hours": 25.935159901330834,
+    "weighted_total_minutes": 581321.8846155613
+   },
+   "2": {
+    "truck_minutes": 64.8129115128459,
+    "ships": 3,
+    "ship_hours": 30.806303402942333,
+    "weighted_total_minutes": 857620.8553858288
+   },
+   "3": {
+    "truck_minutes": 123.03054222904466,
+    "ships": 3,
+    "ship_hours": 32.558452717166325,
+    "weighted_total_minutes": 1930536.7176320842
+   },
+   "4": {
+    "truck_minutes": 47.04143619223236,
+    "ships": 4,
+    "ship_hours": 35.430990688176934,
+    "weighted_total_minutes": 734375.3569386984
+   },
+   "5": {
+    "truck_minutes": 65.85780880323397,
+    "ships": 3,
+    "ship_hours": 33.09541662491345,
+    "weighted_total_minutes": 728419.768512626
+   },
+   "6": {
+    "truck_minutes": 257.75397542693224,
+    "ships": 3,
+    "ship_hours": 53.588415254330094,
+    "weighted_total_minutes": 4512585.919371205
+   },
+   "7": {
+    "truck_minutes": 221.4808603429874,
+    "ships": 3,
+    "ship_hours": 35.17573757995205,
+    "weighted_total_minutes": 3746432.300359033
+   },
+   "8": {
+    "truck_minutes": 39.84861748975317,
+    "ships": 3,
+    "ship_hours": 31.183448243779736,
+    "weighted_total_minutes": 515542.54703411966
+   },
+   "9": {
+    "truck_minutes": 47.36544089590417,
+    "ships": 3,
+    "ship_hours": 35.812636593299025,
+    "weighted_total_minutes": 668727.6017947071
+   },
+   "10": {
+    "truck_minutes": 141.84469785233188,
+    "ships": 3,
+    "ship_hours": 34.94072772781828,
+    "weighted_total_minutes": 2194443.8995516365
+   },
+   "11": {
+    "truck_minutes": 48.44935288386032,
+    "ships": 3,
+    "ship_hours": 36.26562022272197,
+    "weighted_total_minutes": 679610.1443053285
+   },
+   "12": {
+    "truck_minutes": 114.28459015127939,
+    "ships": 4,
+    "ship_hours": 38.639807370802686,
+    "weighted_total_minutes": 1478462.5286571025
+   },
+   "13": {
+    "truck_minutes": 89.9574822323329,
+    "ships": 3,
+    "ship_hours": 35.29668453333621,
+    "weighted_total_minutes": 875465.4266336992
+   },
+   "14": {
+    "truck_minutes": 63.12355211656319,
+    "ships": 4,
+    "ship_hours": 30.15632449834921,
+    "weighted_total_minutes": 705846.1303414266
+   },
+   "15": {
+    "truck_minutes": 39.8150775872809,
+    "ships": 3,
+    "ship_hours": 30.79638040137171,
+    "weighted_total_minutes": 510757.11919602595
+   },
+   "16": {
+    "truck_minutes": 69.94752212167221,
+    "ships": 4,
+    "ship_hours": 32.28401584669192,
+    "weighted_total_minutes": 763943.3022406588
+   },
+   "17": {
+    "truck_minutes": 83.56061922355181,
+    "ships": 3,
+    "ship_hours": 32.92438858692454,
+    "weighted_total_minutes": 689530.2936407414
+   },
+   "18": {
+    "truck_minutes": 48.75919152838951,
+    "ships": 3,
+    "ship_hours": 34.920219032502324,
+    "weighted_total_minutes": 591795.0118813413
+   },
+   "19": {
+    "truck_minutes": 141.74798200208625,
+    "ships": 3,
+    "ship_hours": 40.81918378558855,
+    "weighted_total_minutes": 2264129.131480276
+   },
+   "20": {
+    "truck_minutes": 70.71903866319921,
+    "ships": 3,
+    "ship_hours": 31.378847455595665,
+    "weighted_total_minutes": 908821.6902884779
+   },
+   "21": {
+    "truck_minutes": 33.64231903583862,
+    "ships": 3,
+    "ship_hours": 27.295374946436947,
+    "weighted_total_minutes": 446930.33847946476
+   },
+   "22": {
+    "truck_minutes": 62.37259213297174,
+    "ships": 4,
+    "ship_hours": 36.98181434873781,
+    "weighted_total_minutes": 906530.5353925626
+   },
+   "23": {
+    "truck_minutes": 105.32224260140813,
+    "ships": 4,
+    "ship_hours": 36.00787525071192,
+    "weighted_total_minutes": 1105617.8470384884
+   },
+   "24": {
+    "truck_minutes": 82.85729276943529,
+    "ships": 3,
+    "ship_hours": 28.797953209917008,
+    "weighted_total_minutes": 968733.0114823638
+   },
+   "25": {
+    "truck_minutes": 40.800708530625855,
+    "ships": 3,
+    "ship_hours": 22.68028381788331,
+    "weighted_total_minutes": 477527.7654968021
+   },
+   "26": {
+    "truck_minutes": 32.243675335197025,
+    "ships": 3,
+    "ship_hours": 29.046327150936317,
+    "weighted_total_minutes": 511517.0821162771
+   },
+   "27": {
+    "truck_minutes": 65.0474085038202,
+    "ships": 4,
+    "ship_hours": 33.6749050067014,
+    "weighted_total_minutes": 769158.4022711292
+   },
+   "28": {
+    "truck_minutes": 153.89774978587556,
+    "ships": 3,
+    "ship_hours": 34.635642965810106,
+    "weighted_total_minutes": 2341427.726491114
+   },
+   "29": {
+    "truck_minutes": 37.76946800490554,
+    "ships": 3,
+    "ship_hours": 27.661766074565715,
+    "weighted_total_minutes": 522448.23888379027
+   }
+  }
+ },
+ "files": {
+  "rule": {
+   "trucks.jsonl.gz": "deb0b863a294b538a9bc2aeea8faf4833a1b9f50b99e52bb7eca5ab6af377a31",
+   "ships.json": "cc53070b17564dbe2fc4b1cf68ea522b49d01e602b22dafe66a3dfe091f45ab8",
+   "result.json": "0a0aee7b22fb23825634dcf2c167c2b73dfcde2eb7f986f026ea9c779a003674"
+  },
+  "rule_promoted": {
+   "trucks.jsonl.gz": "2e6d03733c88f882c7b016e9bd50094e2f1e0d38eec1d49d934714ed7787605d",
+   "ships.json": "7c0488d162e217fbf57204e47bd1f4cb5dfc0facb12c4816ddb554552a474d6d",
+   "result.json": "5d1776eaa305925d717fb5991c9aee6701c5ec2f78765a882fc65472058c1cfc"
+  },
+  "longest_wait": {
+   "trucks.jsonl.gz": "2a334fda9544e3fe06a9e6d12335f5b4f977278e9d601904f7fb4f1d39ee4caa",
+   "ships.json": "b2ea6b3bf66bf9f12f59d196011379bae03b7626e54b9f9c735e33419ef8f1ec",
+   "result.json": "290009e2f0487ab826460faab82b0902be1a0583d54bd8bcd23c8a1a5690eb52"
+  },
+  "bl_previous": {
+   "trucks.jsonl.gz": "89c967f6f1b0883319a49fa875c619cd3aee17fd3930f2e5bea17114f040c6b8",
+   "ships.json": "a0e540bc13318e833c93406ed45e3c54d0f461eb8f061baa7b730df7e5c99d9d",
+   "result.json": "5dc5e4d360a6fee672e40bbc5e3a2f83d6d8768faca3952fa768770de61495da"
+  },
+  "bl": {
+   "trucks.jsonl.gz": "2f8a661d0073da4d305600f0b5ead68e1207e54017d1679a40d552180e0a86ca",
+   "ships.json": "b72385b33e217d4b68d3ff46729d0d325cf6ca446b02a770e55be55d2fb3132f",
+   "result.json": "21c473e5fe12df27a92fcc7745b1f30b29bec66e85080571c452f4842aff66d6"
+  },
+  "bp": {
+   "trucks.jsonl.gz": "08bbf822db0e5e28ef65875f5cf38847f12f8831b202a923e4ada4760ca7f298",
+   "ships.json": "17ad8a6bd8678d8e3c19dc0692171f1478d91f5b75f55d9046e2fed6be7bcc32",
+   "result.json": "8f664d9eedf1e15f22a125823bd45ffe71ee4685d505d49e3122c2bb6465a212"
+  },
+  "bt_eta": {
+   "trucks.jsonl.gz": "ea37ba3ad032f9c3345f6b98767b1847721f8564e1b6d9011df0e5f668246a35",
+   "ships.json": "6cc947afd778273b866812aa11342ffb8d32952c574dc665d02a2eeb45b88d2e",
+   "result.json": "5a1d252c40c13432be9236237f5b825f6dbf81f92afd726ef44a3b8ab3df7722"
+  },
+  "bt_etw": {
+   "trucks.jsonl.gz": "0e646325fa02c3e60e6de341ba596c3b28a9c7da8d7de81bd0ec4fbd94a2ca32",
+   "ships.json": "2bfb2ce3b27dffd3934fe922435ae902105a4b96178b2aecd327984d5c1526d5",
+   "result.json": "c840a9ca36aca62a986f41afa82371b2ba6df83bdc9172bd8e6bbcff653c0e2b"
+  },
+  "bt_both": {
+   "trucks.jsonl.gz": "90bc21274d4afbe6c0f30134807e983d558b8b37e1211d1d9d725f4c3bc0e50e",
+   "ships.json": "704efd9899ec46b46b943c8f564d5445409633955c687fce4817820f0fc82dfc",
+   "result.json": "9a033210007d7839e2ddb127883ee614b5c6e682e07cfc1af182c78ce11e8bab"
+  },
+  "bt_both_need": {
+   "trucks.jsonl.gz": "ce764ed54423230a0db588c4a5f14f26cbbca677610e07e0cc50604c299eaa38",
+   "ships.json": "2474c0b605cc0d6ea7b4caa1bd0f95898310c6bf0d18080261d8341b5ce138d3",
+   "result.json": "98238251743da7ae496177a3df597d88218b4d269b1f7e85bc99644c21578709"
+  },
+  "bx_flat": {
+   "trucks.jsonl.gz": "98967ebdd90993aea33fb24f39efbad005e8645e3e34ba861050f29722d1d855",
+   "ships.json": "9c2610f06a8b6faf82e0c02b176b8642922bf1442ee3e15c7dcc1a6da598bb15",
+   "result.json": "b290c6091200a0ac53654262fe5b7b4ceab5dbe4ebc1f10bc13152dabf47fc6f"
+  },
+  "br_flat": {
+   "trucks.jsonl.gz": "0c3984f5864d9256d7a24bc01979aa741393220c09501e2b74e4d42ad1c4c50e",
+   "ships.json": "faad114cc82e3e44008c3ee416141f72ac6854615eae5a8638feae1566ddc1d7",
+   "result.json": "74388cc74e0936fcd2b55c29e8d726270b3631f2042c37c140cf78fc4313cd2b"
+  }
+ }
+}
