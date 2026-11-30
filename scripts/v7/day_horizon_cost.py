@@ -30,6 +30,7 @@ import torch  # noqa: E402
 import one_hour_train as oht  # noqa: E402
 oht.configure_no_promotion()
 import month_crane_replay  # noqa: E402
+from crane_devices import device_for  # noqa: E402  (sets the deterministic GPU mode the training used)
 from value_stability import restore  # noqa: E402
 from yard_rl.v7.crane.no_wait_promotion import NoWaitPromotionResolver  # noqa: E402
 from yard_rl.v7.crane.update_threads import update_threads  # noqa: E402
@@ -104,10 +105,10 @@ def probe(seed, days, tag):
     save(OUT / "probes" / f"{tag}.json", dict(tag=tag, seed=seed, days=days, start_memory=start_memory, marks=log["marks"]))
 
 
-def rollouts(n, days):
+def rollouts(n, days, label=""):
     procs = []
     for i in range(n):
-        tag = f"n{n:02d}-{i:02d}"
+        tag = f"{label}n{n:02d}-{i:02d}"
         log_path = REPO / "build/yr332_joint_turnaround/day-horizon-cost/logs" / f"{tag}.log"
         log_path.parent.mkdir(parents=True, exist_ok=True)
         procs.append((tag, subprocess.Popen([sys.executable, "-X", "utf8", __file__, "probe", str(33228000 + 100 * n + i),
@@ -119,8 +120,8 @@ def rollouts(n, days):
         raise RuntimeError(f"Probes failed: {failed}")
     rows = [json.loads((OUT / "probes" / f"{tag}.json").read_text(encoding="utf8")) for tag, _ in procs]
     walls = sorted(r["marks"][-1]["wall_s"] for r in rows)
-    save(OUT / f"rollouts-{n:02d}.json", dict(
-        concurrent=n, days=days, wall_s_median=walls[len(walls) // 2], wall_s_max=walls[-1], wall_s_min=walls[0],
+    save(OUT / f"rollouts-{label}{n:02d}.json", dict(
+        concurrent=n, days=days, python=sys.executable, torch=torch.__version__, wall_s_median=walls[len(walls) // 2], wall_s_max=walls[-1], wall_s_min=walls[0],
         elapsed_s=time.monotonic() - started, probes=[r["tag"] for r in rows],
         samples_median=sorted(r["marks"][-1]["samples"] for r in rows)[n // 2],
         peak_private_gb_max=max(r["marks"][-1]["peak_private_gb"] for r in rows)))
@@ -128,18 +129,21 @@ def rollouts(n, days):
 
 
 def update_probe(months, epochs):
-    tags = [f"wave-{u}-{k}" for u in range(4) for k in range(4)][:months]
+    """Wave 1 was collected by update-0's model; PPO checks that the stored behaviour matches the network, so the
+    larger pass loads the same four months again as separate copies (memory and time scale as with new months)."""
+    tags = [f"wave-1-{k}" for k in range(4)]
+    copies = months // 4
     before = memory()
     t0 = time.monotonic()
-    loaded = {tag: oht.load(tag) for tag in tags}
-    anchors = [s for tag in tags for s in loaded[tag][0]]
+    loaded = [{tag: oht.load(tag) for tag in tags} for _ in range(copies)]
+    anchors = [s for group in loaded for tag in tags for s in group[tag][0]]
     load_s, loaded_memory = time.monotonic() - t0, memory()
     t1 = time.monotonic()
-    following = {tag: oht.successor_values(tag, loaded[tag][1], None) for tag in tags}
+    following = {tag: oht.successor_values(tag, loaded[0][tag][1], None) for tag in tags}
     for s in anchors:
         s.target = -s.cost / oht.SCALE + (s.decay * following[s.tag][s.successor] if s.successor is not None else 0.)
     target_s = time.monotonic() - t1
-    net, optimizer, _ = restore(oht.ROOT / "models" / "update-3.pt", device="cuda")
+    net, optimizer, _ = restore(oht.ROOT / "models" / "update-0.pt", device=device_for("train"))
     torch.cuda.reset_peak_memory_stats()
     t2 = time.monotonic()
     with update_threads():
@@ -147,7 +151,7 @@ def update_probe(months, epochs):
                                     epochs=epochs, batch_size=64)
     ppo_s = time.monotonic() - t2
     save(OUT / f"update-{months:02d}.json", dict(
-        months=tags, anchors=len(anchors), epochs=epochs, load_s=load_s, target_s=target_s, ppo_s=ppo_s,
+        months=tags * copies, anchors=len(anchors), epochs=epochs, model="one-hour-flat update-0 (collected wave 1)", load_s=load_s, target_s=target_s, ppo_s=ppo_s,
         ppo_ms_per_decision_epoch=1000 * ppo_s / (len(anchors) * epochs), memory_before=before, memory_loaded=loaded_memory,
         memory_after=memory(), gpu_peak_gb=torch.cuda.max_memory_allocated() / 2 ** 30,
         fit={k: v for k, v in fit.items() if not isinstance(v, (list, dict))}))
@@ -174,19 +178,71 @@ def summarize():
     report = dict(needed_per_update=NEEDED, updates=UPDATES, stored_months=len(runs),
                   nontrivial_per_month=dict(min=nontrivial[0], median=nontrivial[len(runs) // 2], max=nontrivial[-1]),
                   month_seconds_at_4=dict(min=month_s[0], median=month_s[len(runs) // 2], max=month_s[-1]))
-    report["months_per_update"] = math.ceil(NEEDED / nontrivial[0])
-    curve = {}
-    for path in sorted(OUT.glob("rollouts-*.json")):
-        r = json.loads(path.read_text(encoding="utf8"))
-        curve[r["concurrent"]] = r
-    report["rollouts"] = curve
-    updates = {}
-    for path in sorted(OUT.glob("update-*.json")):
-        r = json.loads(path.read_text(encoding="utf8"))
-        updates[len(r["months"])] = r
-    report["updates"] = updates
+    months = math.ceil(NEEDED / nontrivial[0])
+    keep = math.ceil(NEEDED / months)
+    report.update(months_per_update=months, kept_per_month=keep)
+
+    # Full month = 2-day probe x (month / first two days) of the stored training months (4 at once, same code).
+    day2 = []
+    for u in range(4):
+        for k in range(4):
+            daily = json.loads((REPO / f"build/yr332_joint_turnaround/one-hour-flat/wave-{u}-{k}/progress.json")
+                               .read_text(encoding="utf8"))["daily"]
+            day2.append(next(d["elapsed_s"] for d in daily if d["day"] == 2))
+    ratios = sorted(r["seconds"] / d for r, d in zip(runs, day2))
+    ratio = ratios[len(ratios) // 2]
+    curve = {json.loads(p.read_text(encoding="utf8"))["concurrent"]: json.loads(p.read_text(encoding="utf8"))
+             for p in sorted(OUT.glob("rollouts-[0-9]*.json"))}
+    gpu_env = json.loads((OUT / "rollouts-cuda-04.json").read_text(encoding="utf8"))
+    slow = sorted(day2)[len(day2) // 2] / curve[4]["wall_s_median"]     # speed of the stored training run versus now
+    report["rollouts"] = dict(month_over_two_days=ratio, stored_training_two_days_s=sorted(day2)[len(day2) // 2],
+                              slower_then_than_now=slow, gpu_environment_two_days_s_at_4=gpu_env["wall_s_median"],
+                              curve={n: dict(two_days_s_max=r["wall_s_max"], two_days_s_median=r["wall_s_median"],
+                                             month_h=r["wall_s_max"] * ratio / 3600) for n, r in curve.items()})
+
+    # Memory of one rollout at the end of a month: day-1 level + growth per collected decision.
+    marks = [json.loads((OUT / "probes" / f"{t}.json").read_text(encoding="utf8"))["marks"]
+             for r in curve.values() for t in r["probes"]]
+    slope = max((m[-1]["private_gb"] - m[0]["private_gb"]) / (m[-1]["samples"] - m[0]["samples"]) for m in marks)
+    first = max(m[0]["private_gb"] for m in marks)
+    rollout_gb = first + slope * (nontrivial[-1] - min(m[0]["samples"] for m in marks))
+
+    # Update: loading and PPO scale with decisions (4 and 16 months measured); update 0 also refits the value head.
+    a, b = (json.loads((OUT / f"update-{m:02d}.json").read_text(encoding="utf8")) for m in (4, 16))
+    per_anchor_gb = (b["memory_loaded"]["private_gb"] - a["memory_loaded"]["private_gb"]) / (b["anchors"] - a["anchors"])
+    loaded_gb = a["memory_loaded"]["private_gb"] + per_anchor_gb * (NEEDED - a["anchors"])
+    ppo_extra_gb = b["memory_after"]["peak_private_gb"] - b["memory_loaded"]["private_gb"]
+    log = (REPO / "build/yr332_joint_turnaround/one-hour-flat/campaign.log").read_text(encoding="utf-8-sig").splitlines()
+
+    def clock(text):
+        h, m, s = (int(x) for x in next(l for l in log if text in l).split()[0][-8:].split(":"))
+        return 3600 * h + 60 * m + s
+    first_update_extra_s = (clock("update 0: successor values ready") - clock("update 0: 331,520 decisions loaded")) \
+        * NEEDED / 331520
+    update_s = (b["load_s"] / b["anchors"] * NEEDED + b["target_s"] / b["anchors"] * NEEDED
+                + b["ppo_ms_per_decision_epoch"] / 1000 * NEEDED * 4)
+    report["update"] = dict(seconds=update_s, first_update_extra_s=first_update_extra_s, loaded_gb=loaded_gb,
+                            peak_gb=loaded_gb + ppo_extra_gb, gpu_peak_gb=b["gpu_peak_gb"],
+                            ppo_ms_per_decision_epoch=b["ppo_ms_per_decision_epoch"])
+    bytes_per_anchor = sorted(((REPO / f"build/yr332_joint_turnaround/one-hour-flat/{r['tag']}/anchors.jsonl.gz").stat().st_size
+                               + (REPO / f"build/yr332_joint_turnaround/one-hour-flat/{r['tag']}/successors.jsonl.gz").stat().st_size)
+                              / r["anchors"] for r in runs)[len(runs) // 2]
+    report["storage_gb"] = bytes_per_anchor * keep * months * UPDATES / 1e9
+    report["rollout_gb_per_month"] = rollout_gb
+
+    plans = {}
+    for n in (4, 8, months):
+        nearest = min((c for c in curve if c >= n), default=max(curve))
+        month_s = curve[nearest]["wall_s_max"] * ratio
+        waves = math.ceil(months / n)
+        evaluation_s = curve[4]["wall_s_max"] * ratio
+        total = UPDATES * (waves * month_s + update_s) + first_update_extra_s + evaluation_s
+        plans[n] = dict(at_once=n, waves_per_update=waves, month_h=month_s / 3600, update_h=update_s / 3600,
+                        total_h=total / 3600, total_h_at_stored_speed=(total + UPDATES * waves * month_s * (slow - 1)) / 3600,
+                        rollout_memory_gb=n * rollout_gb, peak_memory_gb=max(n * rollout_gb, loaded_gb + ppo_extra_gb))
+    report["plans"] = plans
     save(OUT / "summary.json", report)
-    print(json.dumps({k: v for k, v in report.items() if k not in ("rollouts", "updates")}, indent=1))
+    print(json.dumps({k: v for k, v in report.items() if k not in ("rollouts",)}, indent=1))
 
 
 if __name__ == "__main__":
@@ -195,6 +251,7 @@ if __name__ == "__main__":
     parser.add_argument("a", nargs="?", type=int)
     parser.add_argument("b", nargs="?", type=int)
     parser.add_argument("--tag")
+    parser.add_argument("--label", default="")
     parser.add_argument("--days", type=int, default=2)
     parser.add_argument("--epochs", type=int, default=1)
     args = parser.parse_args()
@@ -202,7 +259,7 @@ if __name__ == "__main__":
         torch.set_num_threads(1)
         probe(args.a, args.b, args.tag)
     elif args.command == "rollouts":
-        rollouts(args.a, args.days)
+        rollouts(args.a, args.days, args.label)
     elif args.command == "update":
         update_probe(args.a, args.epochs)
     elif args.command == "all":
