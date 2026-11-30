@@ -23,7 +23,8 @@ N_DAYS, DAY_STEP = 30, 1000
 ROOTS = ("src", "scripts", ".claude", "docs", "outputs", "build")
 SUFFIXES = {".json", ".jsonl", ".py", ".md", ".csv", ".yaml", ".yml", ".txt", ".log"}
 MAX_BYTES = 20 * 2 ** 20
-NUMBER = re.compile(rb"(?<![0-9])[0-9]{7,9}(?![0-9])")
+# Whole integers only: digits of a decimal number ("102637647.12431401", "12525501.47") are not seeds.
+NUMBER = re.compile(rb"(?<![0-9])(?<![0-9]\.)[0-9]{7,9}(?![0-9])(?!\.[0-9])")
 
 
 def day_seeds(seed):
