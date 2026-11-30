@@ -6,6 +6,9 @@ finishes. Nothing after the window is added. Decisions per update come from the 
 
   smoke   three short days: target checked against the ledger, one update, one evaluation run
   train   four updates on the registered training month, then the unseen month
+
+--quiet-month (YR-332-ce, with --gate-age flat): the same arm on a training month of quiet days only
+(scripts/v7/quiet_month_run.py builds it), in its own folders. The test month and everything else stay registered.
 """
 import argparse
 from collections import defaultdict
@@ -24,7 +27,7 @@ import torch
 
 import month_crane_replay
 from joint_turnaround_preflight import CACHE, read, save as save_json
-from joint_turnaround_train import MODEL_SEED, START, decode, encode, setting
+from joint_turnaround_train import MODEL_SEED, START, decode, encode, setting as registered_setting
 from local_return_scope import port_calls_in_window, time_share, window
 from short_window_samples import anchors_from
 from crane_devices import device_for
@@ -33,6 +36,7 @@ from yard_rl.v7.crane.actor_critic import pack_states
 from yard_rl.v7.crane.value_normalization import fit_value_head, normalized_ppo_update, restart_value_head
 from yard_rl.v7.reward.joint_turnaround import JointTurnaroundClock, VESSEL_TIME_WEIGHT
 from yard_rl.v7.stage.seed_bundle import file_sha256
+from yard_rl.v7.stage.month import DAY_S
 from yard_rl.v7.stage.month_visits import stop_intervals, visit_plans
 from yard_rl.v7.crane.planned_times import ARMS
 
@@ -41,6 +45,8 @@ OUT = Path("outputs/reports/yr332_short_window")
 ROOT = CACHE / "short-window"
 PLANNED_ARM = None
 GATE_AGE_ARM = None
+TRAIN_MONTH = None   # YR-332-ce: another training month (input record); the test month stays registered
+QUIET_MONTH = Path("outputs/reports/yr332_quiet_month/train-input.json")
 BM = Path("outputs/reports/yr332_local_return_scope/summary.json")
 # Thirty-minute block time is a few thousand weighted minutes. In units of 10^6 the targets are ~0.002 and the
 # output-preserving normalization right after the value head restart inflates the head by hundreds (wiring check).
@@ -65,6 +71,25 @@ def configure_gate_age(arm):
     GATE_AGE_ARM = arm
     ROOT = CACHE / "gate-age" / arm
     OUT = Path("outputs/reports/yr332_gate_age_curve") / arm
+
+
+def configure_quiet_month():
+    """YR-332-ce: bx condition 2 (gate-age flat) on the quiet training month, in its own folders."""
+    global ROOT, OUT, TRAIN_MONTH
+    if GATE_AGE_ARM != "flat" or TRAIN_MONTH is not None:
+        raise ValueError("--quiet-month runs once, on the gate-age flat arm")
+    TRAIN_MONTH = QUIET_MONTH
+    ROOT = CACHE / "quiet-month" / GATE_AGE_ARM
+    OUT = Path("outputs/reports/yr332_quiet_month") / GATE_AGE_ARM
+
+
+def setting(smoke):
+    cfg = registered_setting(smoke)
+    if TRAIN_MONTH is not None and not smoke:
+        if len(read(TRAIN_MONTH)["days"]) * DAY_S != cfg["horizon"]:
+            raise ValueError("The training month must keep the registered length (it scales the clock input)")
+        cfg["train"] = TRAIN_MONTH
+    return cfg
 
 
 def dispatch_options():
@@ -189,6 +214,8 @@ def rollout(tag, checkpoint_path, seed, keep, smoke=False):
                   month=out["windows"]["all"], seconds=time.monotonic() - started)
     if GATE_AGE_ARM:
         record.update(gate_age_arm=GATE_AGE_ARM, wait_promotion=False)
+    if TRAIN_MONTH is not None and not smoke:
+        record.update(train_month_sha256=file_sha256(TRAIN_MONTH))
     save((OUT / "smoke" if smoke else OUT) / "runs" / f"{tag}.json", record)
     return record
 
@@ -304,6 +331,8 @@ def parallel(jobs):
     arm_args = ["--planned-times", PLANNED_ARM] if PLANNED_ARM else []
     if GATE_AGE_ARM:
         arm_args = ["--gate-age", GATE_AGE_ARM]
+    if TRAIN_MONTH is not None:
+        arm_args = [*arm_args, "--quiet-month"]
     running = {name: subprocess.Popen([sys.executable, "-X", "utf8", "scripts/v7/short_window_train.py", *arguments, *arm_args],
                                       stdout=(logs / f"{name}.log").open("w", encoding="utf8"), stderr=subprocess.STDOUT,
                                       env={**os.environ, "PYTHONPATH": "src"})
@@ -332,6 +361,10 @@ def train_campaign():
                     updates=UPDATES, months_per_update=MONTHS)
     if GATE_AGE_ARM:
         settings.update(gate_age_arm=GATE_AGE_ARM, wait_promotion=False)
+        if TRAIN_MONTH is not None:
+            month = read(TRAIN_MONTH)
+            settings.update(train_month=dict(path=TRAIN_MONTH.as_posix(), sha256=file_sha256(TRAIN_MONTH),
+                                             seed=month["seed"], manifest_sha256=month["sha256"]))
         if first.exists():
             original = read(first)
             if any(original.get(k) != v for k, v in settings.items()):
@@ -350,6 +383,8 @@ def train_campaign():
             row = read(OUT / "runs" / f"{tag}.json")
             if GATE_AGE_ARM and (row.get("gate_age_arm") != GATE_AGE_ARM or row.get("wait_promotion") is not False):
                 raise ValueError(f"Rollout {tag} has a different reward or dispatch contract")
+            if TRAIN_MONTH is not None and row.get("train_month_sha256") != file_sha256(TRAIN_MONTH):
+                raise ValueError(f"Rollout {tag} is not from this training month")
             if (row["sampling_seed"] != seed_of(u, k) or row["checkpoint_sha256"] != expected_model
                 or row["anchors"] != needed // MONTHS):
                 raise ValueError(f"Rollout {tag} is not from this wave")
@@ -374,9 +409,12 @@ if __name__ == "__main__":
     arms = parser.add_mutually_exclusive_group()
     arms.add_argument("--planned-times", choices=ARMS)
     arms.add_argument("--gate-age", choices=("flat", "curve"))
+    parser.add_argument("--quiet-month", action="store_true")
     parser.add_argument("--train-device", choices=("cpu", "cuda"))
     parser.add_argument("--inference-device", choices=("cpu", "cuda"))
     args = parser.parse_args()
+    if args.quiet_month and args.gate_age != "flat":
+        parser.error("--quiet-month needs --gate-age flat")
     for phase in ("train", "inference"):
         requested = getattr(args, phase + "_device")
         if requested:
@@ -387,6 +425,8 @@ if __name__ == "__main__":
         parent_checkpoint = START
         if args.gate_age:
             configure_gate_age(args.gate_age)
+            if args.quiet_month:
+                configure_quiet_month()
         else:
             configure_planned_times(args.planned_times)
         if args.action == "rollout":
