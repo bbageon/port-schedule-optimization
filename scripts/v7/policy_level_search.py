@@ -244,10 +244,15 @@ def run_policy(seed, policy):
         result = month_crane_replay.run("trained", False, info_path=base / "input.json", manifest_dir=base,
                                         checkpoint=MODEL, folder=folder, stochastic=False, horizon=HORIZON,
                                         resolver_factory=factory, inference_device="cpu")
-    if not result["complete"]:
-        raise RuntimeError(f"{seed}/{policy} left work unfinished")
+    # 2026-11-30 amendment (before any direction result was read): input 9988303 stalls for some policies, so an
+    # unfinished run keeps its ledger cost (unfinished trucks and ships counted until the end of the run) and a flag.
+    trucks = [json.loads(x) for x in gzip.open(folder / "trucks.jsonl.gz", "rt", encoding="utf8")]
+    ships = json.loads((folder / "ships.json").read_text(encoding="utf8"))
     save(OUT / "runs" / f"{seed}-{policy}.json", dict(seed=seed, policy=policy, seconds=time.monotonic() - started,
                                                        model_sha256=None if policy == "rule" else file_sha256(MODEL),
+                                                       complete=bool(result["complete"]),
+                                                       unfinished_trucks=sum(r["finish"] is None for r in trucks),
+                                                       unfinished_ships=sum(s["finish"] is None for s in ships),
                                                        **costs(folder)))
 
 
@@ -300,54 +305,71 @@ def reproducibility(d):
     return sum(rs) / len(rs)
 
 
+def level_metrics(cost, inputs, level, sigma):
+    d = [[cost[(seed, f"l{level}-d{i:02d}-p")]["weighted"] - cost[(seed, f"l{level}-d{i:02d}-m")]["weighted"]
+          for seed in inputs] for i in range(DIRECTIONS)]
+    r = reproducibility(d)
+    rng = random.Random(NOISE_SEED + 7 + level)
+    boots = sorted(reproducibility([d[rng.randrange(DIRECTIONS)] for _ in range(DIRECTIONS)]) for _ in range(BOOT))
+    k = len(inputs)
+    means = [sum(row) / k for row in d]
+    grand = sum(means) / len(means)
+    msb = k * sum((m - grand) ** 2 for m in means) / (DIRECTIONS - 1)
+    msw = sum((x - m) ** 2 for row, m in zip(d, means) for x in row) / (DIRECTIONS * (k - 1))
+    same = [(row[a] > 0) == (row[b] > 0) for row in d for a in range(k) for b in range(a + 1, k)]
+    sd_within = [math.sqrt(sum((x - m) ** 2 for x in row) / (k - 1)) for row, m in zip(d, means)]
+    needed = sorted(4 * (s / abs(m)) ** 2 if m else math.inf for s, m in zip(sd_within, means))
+    base_cost = sum(cost[(seed, "base")]["weighted"] for seed in inputs) / k
+    return dict(inputs=list(inputs), sigma=sigma, reproducibility=r,
+                reproducibility_95=[boots[int(.025 * BOOT)], boots[int(.975 * BOOT) - 1]],
+                icc=(msb - msw) / (msb + (k - 1) * msw), same_sign_share=sum(same) / len(same),
+                inputs_needed_median=needed[len(needed) // 2],
+                mean_abs_difference_percent=100 * sum(abs(x) for row in d for x in row) / (DIRECTIONS * k) / base_cost,
+                differences=d)
+
+
 def summarize():
     cost = {(r["seed"], r["policy"]): r for r in map(read, sorted((OUT / "runs").glob("*.json")))}
+    missing = [(s, p) for s in SEEDS for p in policies() if (s, p) not in cost]
+    if missing:
+        raise ValueError(f"Runs missing: {missing[:5]} ({len(missing)})")
+    # Amendment (2026-11-30, before any direction result was read): the judgement uses the inputs on which every run
+    # finished all work; all four inputs, unfinished work counted until the end of the run, are reported beside it.
+    unfinished = {s: [p for p in policies() if not cost[(s, p)].get("complete", True)] for s in SEEDS}
+    complete_inputs = [s for s in SEEDS if not unfinished[s]]
     report = dict(definition=dict(
         cost="final truck minutes + 67 x ship minutes over the three-day input and its drain",
         difference="cost(+ direction) - cost(- direction), per input",
         reproducibility="mean over input pairs of the Pearson correlation across directions of the differences",
-        judgement="a level shows a signal when the 95% range of reproducibility (directions resampled) lies above 0"),
-        inputs=list(SEEDS), base_vs_rule={}, levels={})
+        judgement="a level shows a signal when the 95% range of reproducibility (directions resampled) lies above 0",
+        amendment="judgement on inputs where every run finished; unfinished runs reported and analysed separately"),
+        inputs=list(SEEDS), complete_inputs=complete_inputs,
+        unfinished_runs={str(s): v for s, v in unfinished.items()}, base_vs_rule={}, levels={}, levels_all_inputs={})
     for seed in SEEDS:
         rule, base = cost[(seed, "rule")], cost[(seed, "base")]
         report["base_vs_rule"][str(seed)] = dict(rule=rule["weighted"], base=base["weighted"],
+                                                 rule_complete=rule.get("complete", True), base_complete=base.get("complete", True),
                                                  relative=(base["weighted"] - rule["weighted"]) / rule["weighted"],
                                                  truck_min_per_truck=(base["truck_minutes"] - rule["truck_minutes"]) / rule["trucks"],
                                                  ship_h_per_ship=(base["ship_minutes"] - rule["ship_minutes"]) / rule["ships"] / 60)
     sigma = read(OUT / "calibration.json")["sigma"]
     signal = []
     for level in range(len(LEVELS)):
-        d = [[cost[(seed, f"l{level}-d{i:02d}-p")]["weighted"] - cost[(seed, f"l{level}-d{i:02d}-m")]["weighted"]
-              for seed in SEEDS] for i in range(DIRECTIONS)]
-        r = reproducibility(d)
-        rng = random.Random(NOISE_SEED + 7 + level)
-        boots = sorted(reproducibility([d[rng.randrange(DIRECTIONS)] for _ in range(DIRECTIONS)]) for _ in range(BOOT))
-        k = len(SEEDS)
-        means = [sum(row) / k for row in d]
-        grand = sum(means) / len(means)
-        msb = k * sum((m - grand) ** 2 for m in means) / (DIRECTIONS - 1)
-        msw = sum((x - m) ** 2 for row, m in zip(d, means) for x in row) / (DIRECTIONS * (k - 1))
-        same = [(row[a] > 0) == (row[b] > 0) for row in d for a in range(k) for b in range(a + 1, k)]
-        sd_within = [math.sqrt(sum((x - m) ** 2 for x in row) / (k - 1)) for row, m in zip(d, means)]
-        needed = sorted(4 * (s / abs(m)) ** 2 if m else math.inf for s, m in zip(sd_within, means))
-        base_cost = sum(cost[(seed, "base")]["weighted"] for seed in SEEDS) / k
-        report["levels"][f"{LEVELS[level]:.0%}"] = dict(
-            sigma=sigma[level], reproducibility=r, reproducibility_95=[boots[int(.025 * BOOT)], boots[int(.975 * BOOT) - 1]],
-            icc=(msb - msw) / (msb + (k - 1) * msw), same_sign_share=sum(same) / len(same),
-            inputs_needed_median=needed[len(needed) // 2],
-            mean_abs_difference_percent=100 * sum(abs(x) for row in d for x in row) / (DIRECTIONS * k) / base_cost,
-            differences=d)
-        signal.append(boots[int(.025 * BOOT)] > 0)
+        name = f"{LEVELS[level]:.0%}"
+        report["levels"][name] = level_metrics(cost, complete_inputs, level, sigma[level])
+        report["levels_all_inputs"][name] = level_metrics(cost, list(SEEDS), level, sigma[level])
+        signal.append(report["levels"][name]["reproducibility_95"][0] > 0)
     report["judgement"] = ("policy-level signal: estimate the evolution-strategies stage" if any(signal)
                            else "no policy-level signal at these sizes: close this method")
     save(OUT / "summary.json", report)
-    for name, v in report["levels"].items():
-        print(f"{name}: sigma {v['sigma']:.4g}, reproducibility {v['reproducibility']:.3f} "
-              f"{[round(x, 3) for x in v['reproducibility_95']]}, icc {v['icc']:.3f}, same sign {v['same_sign_share']:.1%}, "
-              f"inputs needed {v['inputs_needed_median']:.1f}, mean |difference| {v['mean_abs_difference_percent']:.3f}%")
+    print("complete inputs:", complete_inputs, "unfinished runs:", {s: len(v) for s, v in unfinished.items()})
+    for title, block in (("judged", report["levels"]), ("all inputs", report["levels_all_inputs"])):
+        for name, v in block.items():
+            print(f"{title} {name}: sigma {v['sigma']:.4g}, reproducibility {v['reproducibility']:.3f} "
+                  f"{[round(x, 3) for x in v['reproducibility_95']]}, icc {v['icc']:.3f}, same sign {v['same_sign_share']:.1%}, "
+                  f"inputs needed {v['inputs_needed_median']:.1f}, mean |difference| {v['mean_abs_difference_percent']:.3f}%")
     print("base vs rule:", {s: f"{100 * v['relative']:+.2f}%" for s, v in report["base_vs_rule"].items()})
     print("judgement:", report["judgement"])
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
