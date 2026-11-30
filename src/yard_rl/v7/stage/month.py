@@ -154,6 +154,17 @@ def plan_days(seed: int, loads=SHORT_LOADS, *, weights=LOAD_WEIGHTS) -> list[Day
             for i, v in enumerate(loads)]
 
 
+def train_window_s(n_days: int = N_DAYS) -> tuple[float, float]:
+    """학습 표본을 뽑는 시간 구간 `[시작, 끝)` (초, 월 기준) — `DayPlan.is_train` 과 같은 날이다.
+
+    첫날·마지막날(연결용)과 월말 정리 기간(`n_days` 일 이후)을 뺀다. [[YR-332-ca]] 5(2026-11-30):
+    학습기가 달 전체 결정에서 표본을 뽑아, 저장된 마지막 물결 6개에서 표본의 8.72~9.06% 가 이 밖에서 나왔다.
+    """
+    if n_days <= WARMUP_DAYS + COOLDOWN_DAYS:
+        raise ValueError(f"{n_days}일짜리 달에는 학습하는 날이 없다")
+    return WARMUP_DAYS * DAY_S, (n_days - COOLDOWN_DAYS) * DAY_S
+
+
 def summarize(days: list[DayPlan]) -> dict:
     """계획 요약 — 학습에 쓰는 날만 따로 센다."""
     tr = [d for d in days if d.is_train]
