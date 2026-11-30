@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | YR-332-cf | Sim | **한 달 입력 보정 경로 — 여러 상자 방문·실제 예약 오차·반출 비율·본선 시작 지연** | ⚪ | ca 할 일 1·2에서 분리(11/30). build_month에 하루 단위 수요·정보 보정을 선택형으로 연결하고 전후 입력 통계를 낸다. 기존 결과와 비교가 끊겨 사용자 확인 뒤 착수, 학습 축보다 뒤. [spec](../docs/dashboard-task-specs/YR-332-cf-month-input-calibration.md) |
 | YR-332-by | Exp | **예정시각 실험 종료 후 트럭·본선 우선 선택의 이득 대조** | 🟠 | 고정한 네 날짜의 첫 불일치를 재현해 30분 안과 최종 완료의 차이를 확인한다. 종료 후 자동 검토 대기. [3일 작동 검산](../../outputs/reports/yr332_port_decision_review/check/review.json) · [검토 기준](../docs/dashboard-task-specs/YR-332-by-port-decision-review.md) |
+| YR-332-ch | RL | **정책 전체를 같은 날짜로 짝 비교하는 학습(진화 전략) — 1단계 신호 측정** | 🟠 | 결정 단위 점수는 동전 던지기 수준이다(bz·cd). 반면 정책 전체의 차이는 같은 시험 달에서 26~29일 같은 방향으로 나왔다. 같은 망을 규칙 모방에서 출발시키고, 학습 신호의 단위만 정책 전체로 바꾼다. 판 단위 정책 탐색은 이 저장소에서 처음이다. [spec](../docs/dashboard-task-specs/YR-332-ch-policy-level-search.md) |
 | YR-332-cg | RL | **24시간 할인 학습 실행 (사용자 승인 대기)** | ⚪ | bs 실측으로 전체 약 21~40시간·저장 14GB·최대 메모리 21~49GB다. 1시간 학습에서 할인 길이·갱신당 달 수·달당 결정 수만 바꿔 갱신 4번 뒤 시험 달에서 고전 규칙과 비교한다. [spec](../docs/dashboard-task-specs/YR-332-cg-day-horizon-training.md) |
 | YR-332-bk | Infra | **트럭 턴타임 감소의 원화 환산 검증** | 🟠 | 정책의 시간 성적에 안전운임 단가를 적용해 절감 추정액을 별도 보고한다. 실제 방문·정산 시각과 청구액을 대조한다. [spec](../docs/dashboard-task-specs/YR-332-bk-truck-turnaround-krw-valuation.md) |
 | YR-332-aw | Infra | **고전 규칙 이름과 실제 동작 설명 정정** | 🟠 | 현 FIFO는 통지 시각순, LWKR는 트럭 최장 대기순인데 일부 과거 보고서는 도착순·남은 작업량순으로 설명했다. 실제 실행은 유지하고 문서 영향 범위와 정정·근거 해시를 확인한다. av는 올바른 정의로 보고한다. [spec](../docs/dashboard-task-specs/YR-332-aw-baseline-name-alignment.md) |
