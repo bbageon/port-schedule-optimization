@@ -1,0 +1,24 @@
+{
+ "task": "YR-332-ce",
+ "user_decision": "2026-11-30 '응 한가한 날 위주로 진행해봐' — 24분 조건 없는 환경(bx ②와 같음)",
+ "registration_commit": "367014da39f78fe7f5a55ca1ef2a3b6cd60c2cc5",
+ "frozen_worktree": "../yr332-quiet-367014da (build and outputs/reports/yr332_quiet_month are junctions to this repository)",
+ "python": "../yr332-cuda/Scripts/python.exe (torch 2.14.0+cu132), as bx condition 2",
+ "command": "scripts/v7/quiet_month_run.py all -> short_window_train.py train-campaign --gate-age flat --quiet-month --train-device cuda --inference-device cpu",
+ "side_processes": [
+  "check (bx condition 2 wave-0-0 replayed with this code)",
+  "evaluate rule (quiet test month)",
+  "evaluate bx_flat (quiet test month)"
+ ],
+ "started": "2026-11-30 15:43:13 +0900",
+ "launched_through": "WMI Win32_Process Create, outside the session window",
+ "log": "outputs/reports/yr332_quiet_month/run-all.log",
+ "first_wave_seeds": [
+  9961101,
+  9961102,
+  9961103,
+  9961104
+ ],
+ "delay": "Waited for YR-332-bs timing measurement (ended 14:41). The wait loop counted its own command line and ran to its 2-hour limit, so the launch came about one hour later than possible.",
+ "overlap_note": "The quiet input build (about 13:36-13:39) overlapped bs's first 4-process timing stage (13:37:42-13:41:13)."
+}
