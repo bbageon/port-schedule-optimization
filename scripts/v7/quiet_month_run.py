@@ -14,6 +14,8 @@ classic rule. Both quiet months are built twice (they must agree) from seeds tha
   all             check and the two baselines alongside the campaign, then the new model on the quiet test month
 """
 import argparse
+import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -111,19 +113,46 @@ def inputs():
         note(f"{split} month built: seed {seed}, {sum(loads)} orders, {first['sha256'][:12]}")
 
 
+def content_sha256(path):
+    """sha256 of a gzip file's content: gzip writes the write time into its header, so file hashes differ per run."""
+    digest = hashlib.sha256()
+    with gzip.open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def check():
+    """bx condition 2's first rollout replayed with this code: every recorded field and the decisions themselves.
+
+    2026-11-30: the first try compared the stored gzip file hashes, which carry the write time; it stopped the
+    campaign although all decisions were identical. The decisions are compared after decompression; an existing
+    replay is compared again instead of replayed.
+    """
     import torch
     import short_window_train as swt
+    from yard_rl.v7.stage.seed_bundle import file_sha256
     torch.set_num_threads(1)   # as the registered rollout processes
     swt.configure_gate_age("flat")
     swt.ROOT, swt.OUT = CACHE / "quiet-month" / "check", OUT / "check"
-    record = swt.rollout("wave-0-0", swt.START, swt.seed_of(0, 0), 82880)
+    replay, replayed = OUT / "check" / "runs" / "wave-0-0.json", CACHE / "quiet-month" / "check" / "wave-0-0" / "decisions.json.gz"
+    if replay.exists() and replayed.exists() and file_sha256(replayed) == read(replay)["decisions_sha256"]:
+        record = read(replay)
+    else:
+        record = swt.rollout("wave-0-0", swt.START, swt.seed_of(0, 0), 82880)
     old = read(BX_OUT / "runs" / "wave-0-0.json")
-    same = {k: record.get(k) == old.get(k) for k in CHECK_FIELDS}
+    stored = BX_ROOT / "wave-0-0" / "decisions.json.gz"
+    if file_sha256(stored) != old["decisions_sha256"]:
+        raise ValueError("bx condition 2's stored decisions changed")
+    same = {k: record.get(k) == old.get(k) for k in CHECK_FIELDS if k != "decisions_sha256"}
+    contents = dict(replayed=content_sha256(replayed), stored=content_sha256(stored))
+    same["decisions_content"] = contents["replayed"] == contents["stored"]
     save(OUT / "check" / "equivalence.json", dict(
-        purpose="bx condition 2's first rollout replayed with this commit's code; every field must match",
-        passed=all(same.values()), fields=same, replayed=record, stored=old,
-        commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()))
+        purpose="bx condition 2's first rollout replayed with this commit's code; every field and the decisions must match",
+        method="recorded fields, and the decisions compared after decompression (gzip headers carry the write time)",
+        passed=all(same.values()), fields=same, decisions_content_sha256=contents,
+        gzip_file_sha256=dict(replayed=record["decisions_sha256"], stored=old["decisions_sha256"]),
+        replayed=record, stored=old, commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()))
     if not all(same.values()):
         raise ValueError(f"This code does not reproduce bx condition 2: {same}")
     note("check passed: bx condition 2's first rollout reproduced")
