@@ -10,6 +10,7 @@
 
 | ID | Epic | Title | Priority | Note |
 |---|---|---|---|---|
+| YR-332-cm | Exp | **진화 전략 정책의 시험 달 본선 손실(+1.57시간/척) 원인** | 🟡 | 3일 입력에서는 본선이 규칙과 같은 수준이라, 한 달 운영에서 생기는 손실로 보인다. 배별·날 종류별·양하/적하별로 나눠 원인을 가린다. [spec](../docs/dashboard-task-specs/YR-332-cm-month-vessel-loss.md) |
 | YR-332-ci | Exp | **같은 도착 일정에서 공통으로 생기는 비용을 빼면 기존 학습의 방향이 안정되는지 측정** | 🟡 | 같은 정책·배차 기록에서 학습용 기준값만 바꿔 비교한다. 정책 전체 짝 비교의 문헌 대안이며, 비용을 매기는 구간과 도착량 때문에 생기는 흔들림을 구분한다. [검토와 실험안](../docs/dashboard-task-specs/YR-332-ci-input-dependent-baseline.md) |
 | YR-332-cf | Sim | **한 달 입력 보정 경로 — 여러 상자 방문·실제 예약 오차·반출 비율·본선 시작 지연** | ⚪ | ca 할 일 1·2에서 분리(11/30). build_month에 하루 단위 수요·정보 보정을 선택형으로 연결하고 전후 입력 통계를 낸다. 기존 결과와 비교가 끊겨 사용자 확인 뒤 착수, 학습 축보다 뒤. [spec](../docs/dashboard-task-specs/YR-332-cf-month-input-calibration.md) |
 | YR-332-by | Exp | **예정시각 실험 종료 후 트럭·본선 우선 선택의 이득 대조** | 🟠 | 고정한 네 날짜의 첫 불일치를 재현해 30분 안과 최종 완료의 차이를 확인한다. 종료 후 자동 검토 대기. [3일 작동 검산](../../outputs/reports/yr332_port_decision_review/check/review.json) · [검토 기준](../docs/dashboard-task-specs/YR-332-by-port-decision-review.md) |
