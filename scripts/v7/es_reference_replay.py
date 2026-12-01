@@ -1,5 +1,6 @@
 """Replay historical PPO models from the frozen worktree, or summarize paired validation ledgers."""
 import argparse
+from collections import defaultdict
 import gzip
 import hashlib
 import json
@@ -51,7 +52,20 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def read_run(seed, name, manifest):
+def vessel_streams(seed, manifest):
+    path = RAW / "inputs" / str(seed) / "input.json.gz"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest
+    with gzip.open(path, "rt", encoding="utf8") as stream:
+        days = json.load(stream)["vessels_by_day"]
+    by_ship = defaultdict(list)
+    # The replay writes stream_finishes in manifest encounter order, not by crane number.
+    for rows in days.values():
+        for row in rows:
+            by_ship[row["ship"]].append(row)
+    return by_ship
+
+
+def read_run(seed, name, manifest, streams=None):
     subdir = "reference-replay" if name in MODELS else "runs"
     folder = RAW / subdir / f"{seed}-{name}"
     saved = read(REPORT / subdir / f"{seed}-{name}.json")
@@ -80,6 +94,30 @@ def read_run(seed, name, manifest):
     for actual, field in ((truck, "truck_minutes"), (ship, "ship_minutes"), (weighted, "weighted")):
         assert math.isclose(actual, saved[field], rel_tol=1e-12, abs_tol=1e-6)
     totals = dict(trucks=len(trucks), ships=len(ships), truck_minutes=truck, ship_minutes=ship, weighted=weighted)
+    for flow in ("GATE_IN", "GATE_OUT"):
+        elapsed = [minutes for _, category, minutes in books["job"].values() if category == flow]
+        totals[flow + "_count"] = len(elapsed)
+        totals[flow + "_minutes"] = math.fsum(elapsed)
+    assert totals["GATE_IN_count"] + totals["GATE_OUT_count"] == len(trucks)
+
+    if streams is None:
+        streams = vessel_streams(seed, manifest)
+    assert books["ship"].keys() == streams.keys()
+    books["LOAD"], books["DISCHARGE"] = {}, {}
+    for call in ships:
+        rows = streams[call["ship"]]
+        assert len(rows) == rows[0]["sts"] == len(call["stream_finishes"])
+        last = {}
+        for row, finish in zip(rows, call["stream_finishes"]):
+            work = row["work"]
+            assert work in ("LOAD", "DISCHARGE") and row["start_s"] == call["start"] <= finish
+            last[work] = max(last.get(work, finish), finish)
+        assert max(last.values()) == call["finish"]
+        for work, finish in last.items():
+            books[work][call["ship"]] = (call["start"], None, (finish - call["start"]) / 60)
+    for work in ("LOAD", "DISCHARGE"):
+        totals[work + "_count"] = len(books[work])
+        totals[work + "_minutes"] = math.fsum(row[2] for row in books[work].values())
     hashes = {file: hashlib.sha256((folder / file).read_bytes()).hexdigest()
               for file in ("trucks.jsonl.gz", "ships.json")}
     return totals, books, dict(config=config, ledger_sha256=hashes)
@@ -87,7 +125,7 @@ def read_run(seed, name, manifest):
 
 def compare_choices(new, previous):
     by_group = {}
-    for kind in ("job", "ship"):
+    for kind in ("job", "ship", "DISCHARGE", "LOAD"):
         assert new[kind].keys() == previous[kind].keys()
         for entity, (start, flow, minutes) in new[kind].items():
             other_start, other_flow, other_minutes = previous[kind][entity]
@@ -107,7 +145,8 @@ def summarize():
     schedules, pooled, paired = {}, {}, {}
     for seed in seeds:
         manifest = read(RAW / "inputs" / str(seed) / "input.json")["sha256"]
-        runs = {name: read_run(seed, name, manifest) for name in names}
+        streams = vessel_streams(seed, manifest)
+        runs = {name: read_run(seed, name, manifest, streams) for name in names}
         results = {name: dict(totals=t, provenance=p) for name, (t, _, p) in runs.items()}
         comparisons = {name: compare_choices(runs["final-04"][1], runs[name][1]) for name in names[:-1]}
         schedules[seed] = dict(runs=results, generation4_vs=comparisons)
