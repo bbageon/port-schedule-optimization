@@ -6,6 +6,8 @@
 
 ## 원자료와 검산
 
+- 제목을 「트럭 턴타임과 본선 작업시간의 동시 단축을 위한 강화학습 기반 야드크레인 배차 정책」으로 정정했다. ‘동시 단축을 위한’은 설계 목표이며, 확인된 트럭 단축과 본선 시간 증가는 초록과 결과에 명시했다.
+
 - 그림 1과 정책 설명은 [후보 생성·규칙 모방](../../../outputs/reports/yr332_policy_level_search/README.md), [학습 실행기](../../../scripts/v7/es_training.py), [정책망](../../../src/yard_rl/v7/crane/actor_critic.py)과 대조한다.
 - 표 1은 [개발 월 집계](../../../outputs/reports/yr332_es_training/summary.json)의 시간 합계를 완료 방문 수와 선박 수로 각각 나누었다. 이전 두 정책은 [승격 해제 후 길이 비교](../../../outputs/reports/yr332_one_hour_flat/README.md)로 대조했다. 모든 가중합 변화는 같은 월의 고전 규칙을 분모로 계산했다.
 - 표 2는 [세 시험 월 네 방식의 재생 원본](../../../outputs/reports/yr332_confirmation/runs/)을 사용한다. 트럭은 `truck_minutes / trucks`, 본선은 `ship_minutes / ships / 60`이다. 출구 이동을 더한 `turn_minutes`는 원 판정의 일별 승리 판정에 사용한다. 정책별 평균의 분 단위 차이는 두 시간 정의에서 일치한다.
