@@ -1,12 +1,18 @@
 # 강화학습을 이용한 야드크레인의 트럭·본선 작업 우선순위 결정
 
-국문 졸업논문 개정 원고 · 2026년 12월 2일
+Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Reinforcement Learning
 
 ## 초록
 
 컨테이너 터미널의 공유 야드 블록에서는 외부 트럭과 본선 연계 작업이 같은 크레인의 시간을 사용한다. 본 연구는 트럭의 도착 일정과 작업 블록을 고정한 상태에서 배차 순서만으로 두 이용자의 시간을 얼마나 줄일 수 있는지 분석한다. 작업 후보를 평가하는 트랜스포머 정책을 고전 최단 작업 우선 규칙의 선택으로 초기화하고, 동일한 도착 일정에서 후보 정책들을 짝지어 비교하는 진화 전략으로 학습했다. 트럭 총 소요시간과 본선 총 작업시간의 가중합을 최소화한 정책은 학습에 사용하지 않은 연속 30일 일정 세 개에서 규칙보다 가중합을 각각 7.09%, 4.86%, 6.08% 줄였다. 트럭은 방문당 10.34~14.72분 빨라졌고 본선은 척당 0.87~2.46시간 늦어졌다. 따라서 세 시험 월에서 확인된 성과는 트럭 시간과 가중합의 개선이다. 두 시간 중 개선이 작은 쪽을 기준으로 정책을 학습하는 후속 실험은 판정 기준을 사전등록했으며, 이 원고 작성 시점에는 30일 평가 결과가 없다.
 
 **주제어**　야드크레인 배차, 트럭 턴타임, 본선 작업시간, 정책 탐색, 이산사건 시뮬레이션
+
+## Abstract
+
+External trucks and vessel operations compete for yard cranes in shared storage blocks. We study how dispatch order affects truck turn time and vessel handling time while holding truck arrivals and block assignments fixed. A transformer policy was initialized by imitating the shortest-processing-time rule. We then trained it using an evolution strategy that compared pairs of policies on identical arrival schedules. On three held-out 30-day schedules, the trained policy reduced the weighted sum of truck and vessel time by 7.09%, 4.86%, and 6.08% relative to the rule. Trucks finished 10.34–14.72 minutes sooner per visit, while vessel handling took 0.87–2.46 hours longer per vessel. A follow-up experiment ranks policies by the less favorable of the two relative changes. Its monthly evaluation is pending.
+
+**Key Words**　yard crane dispatching, truck turn time, vessel handling time, policy search, discrete-event simulation
 
 ## 1. 서론과 관련 연구
 
@@ -33,6 +39,8 @@ Kim 등[1]은 자동화 야드의 한 블록에서 바다 쪽과 육지 쪽 크�
 강화학습의 결정은 배차 시점마다 내리고, 정책을 고치는 신호는 운영 일정 전체에서 얻었다. 진화 전략[4]은 한 세대마다 가중치 39,521개를 함께 바꿀 무작위 방향 16개를 뽑는다. 각 방향에 0.032를 곱해 현재 가중치에 더하고 뺀 정책 두 개를 만들어 총 32개 후보를 평가한다. 후보 모두에서 같은 3일 일정 세 개를 사용하므로 한 번 갱신할 때 후보 재생은 96회다. 한 쌍의 양쪽 후보가 얻은 순위 차이를 방향별로 모아 Adam 최적화 방법(학습률 0.01)으로 모델을 한 번 갱신한다. 학습 중 개별 배차의 장기 보상을 따로 추정할 필요가 없다.
 
 예비실험에서는 방향 수를 16개로 고정하고 가중치를 바꾸는 폭을 비교했다. 배차 선택이 약 20% 달라지는 폭에서 어느 쪽의 가중 비용이 낮은지가 완료된 세 일정 간 비교의 83.3%에서 일치했다. 약 5%만 달라지는 폭에서는 45.8%였다. 이 결과로 탐색 폭을 정했다. 16방향과 32방향의 최종 정책 성능 차이는 측정하지 않았다. Kim 등[1]이 유지한 후보 집단 100개와 본 연구가 갱신마다 새로 추출하는 방향 수는 서로 다른 실험 변수다.
+
+우제민 등[5]은 두 야드크레인의 후보 작업을 여러 기준으로 평가하고 기준별 가중치를 유전 알고리즘으로 조정했다. 본 연구에서는 학습 대상을 작업별 점수를 계산하는 신경망으로 확장하고, 운영 지표를 기준으로 후보 정책 전체를 비교한다(그림 1).
 
 **그림 1. 한 번의 배차와 한 번의 학습 갱신**
 
@@ -101,5 +109,7 @@ Kim 등[1]은 자동화 야드의 한 블록에서 바다 쪽과 육지 쪽 크�
 [3] Mao, H., Venkatakrishnan, S. B., Schwarzkopf, M., & Alizadeh, M. (2019). Variance Reduction for Reinforcement Learning in Input-Driven Environments. *International Conference on Learning Representations*. [원문](https://arxiv.org/abs/1807.02264)
 
 [4] Salimans, T., Ho, J., Chen, X., Sidor, S., & Sutskever, I. (2017). Evolution Strategies as a Scalable Alternative to Reinforcement Learning. *arXiv*, 1703.03864. [원문](https://arxiv.org/abs/1703.03864)
+
+[5] Wu, J., Yang, Y., Choe, R., & Ryu, K. R. (2012). Automated stacking crane dispatching strategy in a container terminal using genetic algorithm. *Journal of Navigation and Port Research*, 36(5), 387–394. [원문](https://doi.org/10.5394/KINPR.2012.36.5.387)
 
 **실험 자료**　[개발 월 원자료](https://github.com/bbageon/port-schedule-optimization/blob/362a2612/outputs/reports/yr332_es_training/summary.json) · [시험 월별 네 정책의 결과](https://github.com/bbageon/port-schedule-optimization/tree/362a2612/outputs/reports/yr332_confirmation/runs) · [동시 개선 실험 사전등록](https://github.com/bbageon/port-schedule-optimization/blob/f67828d3/.claude/docs/dashboard-task-specs/YR-332-cn-joint-improvement-ranking.md)
