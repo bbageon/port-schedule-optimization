@@ -1,6 +1,6 @@
 # v5 졸업논문 서론 과제
 
-한국어로 먼저 검토하려면 [최신 국문 PDF](../../v7/korean/manuscript.pdf) 또는 [수정용 Word](../../v7/korean/manuscript.docx)를 사용한다. 같은 네 절과 실험 결과를 담은 [7쪽 영문 원고](../../v7/english/manuscript.pdf)는 한국통신학회논문지 영문 심사용 양식으로 작성했다. [영문 LaTeX 묶음](../../v7/jkics-english-source.zip)과 [실험 자료 경로](../../v7/manuscript.md)에서 원본을 확인할 수 있다.
+한국통신학회논문지 국문 일반논문 양식으로 작성한 [7쪽 국문 PDF](../../v7/korean/manuscript.pdf)와 [수정용 Word](../../v7/korean/manuscript.docx)에서 네 절의 원고를 읽을 수 있다. 같은 실험 결과를 담은 [7쪽 영문 원고](../../v7/english/manuscript.pdf)는 영문 심사용 양식을 따른다. [영문 LaTeX 묶음](../../v7/jkics-english-source.zip)과 [실험 자료 경로](../../v7/manuscript.md)에서 원본을 확인할 수 있다.
 
 - 제출 범위: **서론 17장과 참고문헌 2장**, 총 19장.
 - 가제: 컨테이너 터미널의 작업 재배정과 야드크레인 배정을 위한 통합 강화학습.
