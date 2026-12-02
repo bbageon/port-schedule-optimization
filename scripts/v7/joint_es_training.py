@@ -585,6 +585,28 @@ def summarize():
         print("final:", report["final"]["verdicts"], report["final"]["final"])
 
 
+def diagnose():
+    """Post-hoc (after the development month): which side set each candidate's score and what the ranking favoured."""
+    rows = []
+    for path in sorted((OUT / "generations").glob("g*.json")):
+        r = read(path)
+        ranked = sorted([r["candidates"][n] for n in NAMES if r["candidates"][n]["complete"]],
+                        key=lambda v: (v["score"], v["weighted"]))
+
+        def mean(rows_, key):
+            return sum(x[key] for x in rows_) / len(rows_)
+        rows.append(dict(generation=r["generation"], heavy_day=max(max(v) for v in r["loads"].values()) >= 12500,
+                         candidates=len(ranked), vessel_decided=sum(v["vessel"] >= v["truck"] for v in ranked),
+                         center=dict(truck=r["center"]["truck"], vessel=r["center"]["vessel"]),
+                         top8=dict(truck=mean(ranked[:8], "truck"), vessel=mean(ranked[:8], "vessel")),
+                         bottom8=dict(truck=mean(ranked[-8:], "truck"), vessel=mean(ranked[-8:], "vessel"))))
+    save(OUT / "rank-diagnosis.json", dict(
+        note="post-hoc reading of the stored generation records, after the development month; not a pre-registered test",
+        candidates=sum(x["candidates"] for x in rows), vessel_decided=sum(x["vessel_decided"] for x in rows),
+        top8_truck_less_negative=sum(x["top8"]["truck"] > x["bottom8"]["truck"] for x in rows), generations=rows))
+    note("rank diagnosis written")
+
+
 def run_all(workers):
     inputs(workers)
     train(workers)
@@ -604,7 +626,7 @@ def run_all(workers):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["seeds", "inputs", "build", "run", "train", "test", "final", "final-build",
-                                            "final-run", "all", "summarize"])
+                                            "final-run", "all", "summarize", "diagnose"])
     parser.add_argument("a", nargs="?")
     parser.add_argument("b", nargs="?")
     parser.add_argument("--workers", type=int, default=16)
@@ -631,5 +653,7 @@ if __name__ == "__main__":
         final_run(int(args.a), args.b)
     elif args.command == "all":
         run_all(args.workers)
+    elif args.command == "diagnose":
+        diagnose()
     else:
         summarize()
