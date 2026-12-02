@@ -185,22 +185,30 @@ def inputs(workers):
         take = order[len(screened):len(screened) + (MORE_SCREEN if screened else FIRST_SCREEN)]
         if not take:
             raise RuntimeError(f"Only {len(passed)} inputs passed the screen; {need} needed")
-        failed = pool([(f"build {s}", ["build", str(s)], ROOT / "logs" / f"build-{s}.log") for s in take
-                       if not (ROOT / "inputs" / str(s) / "input.json").exists()], workers)
-        if failed:
-            raise RuntimeError(f"Input builds failed: {failed}")
-        failed = pool([(f"{s}/rule", ["run", str(s), "rule"], ROOT / "logs" / f"{s}-rule.log") for s in take
+        # A seed the generator cannot build (e.g. no compatible initial slot) is skipped and recorded (amendment
+        # 2026-12-02, before any policy run: 1 of the first 80).
+        pool([(f"build {s}", ["build", str(s)], ROOT / "logs" / f"build-{s}.log") for s in take
+              if not (ROOT / "inputs" / str(s) / "input.json").exists()], workers)
+        built = [s for s in take if (ROOT / "inputs" / str(s) / "input.json").exists()]
+        failed = pool([(f"{s}/rule", ["run", str(s), "rule"], ROOT / "logs" / f"{s}-rule.log") for s in built
                        if not (OUT / "runs" / f"{s}-rule.json").exists()], workers)
         if failed:
             raise RuntimeError(f"Screen runs failed: {failed}")
         screened += take
-        passed = [s for s in screened if read(OUT / "runs" / f"{s}-rule.json")["complete"]]
+        passed = [s for s in screened if (OUT / "runs" / f"{s}-rule.json").exists()
+                  and read(OUT / "runs" / f"{s}-rule.json")["complete"]]
     passed = passed[:need]
+    unbuilt = [s for s in screened if not (ROOT / "inputs" / str(s) / "input.json").exists()]
     save(OUT / "inputs.json", dict(
-        screened=len(screened), rule_unfinished=[s for s in screened if not read(OUT / "runs" / f"{s}-rule.json")["complete"]],
+        screened=len(screened),
+        build_failed={str(s): (ROOT / "logs" / f"build-{s}.log").read_text(encoding="utf8").strip().splitlines()[-1]
+                      for s in unbuilt},
+        build_failed_loads={str(s): [d.load for d in make_plan(s, 3)] for s in unbuilt},
+        rule_unfinished=[s for s in screened if s not in unbuilt and not read(OUT / "runs" / f"{s}-rule.json")["complete"]],
         training=[passed[PER_GENERATION * g:PER_GENERATION * (g + 1)] for g in range(GENERATIONS)],
         validation=passed[GENERATIONS * PER_GENERATION:],
-        loads={str(s): [d["load"] for d in read(ROOT / "inputs" / str(s) / "input.json")["days"]] for s in screened}))
+        loads={str(s): [d["load"] for d in read(ROOT / "inputs" / str(s) / "input.json")["days"]]
+               for s in screened if s not in unbuilt}))
     note(f"inputs: {len(passed)} used, {len(screened)} screened")
 
 
