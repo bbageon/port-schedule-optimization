@@ -1,4 +1,13 @@
-# YR-332-co · 국문 졸업논문 개정
+# YR-332-co · 야드크레인 배차 영문 논문
+
+## 현재 영문 원고
+
+- 사용자가 선택한 한국통신학회논문지 영문 심사용 [LaTeX 양식](https://www.kics.or.kr/html/?pmode=BBBS0000300108&smode=view&seq=4193)으로 [7쪽 PDF](../../../docs/paper/v7/english/manuscript.pdf)와 [편집용 LaTeX 묶음](../../../docs/paper/v7/jkics-english-source.zip)을 작성했다. [본문 소스](../../../docs/paper/v7/english/manuscript.tex)는 pdfLaTeX → Biber → pdfLaTeX 두 번으로 조판한다.
+- 본문은 Introduction, Yard Crane Dispatching and Policy Learning, Results, Conclusions 네 절이다. 익명 제목·초록은 1쪽, 서론은 2쪽, 방법은 3~4쪽, 결과는 5~6쪽, 결론·참고문헌은 7쪽이다. 학회의 공식 `JKICS.cls`를 그대로 사용하고 영문 원고에서 익명 머리말을 지정했다.
+- 그림 1은 부두가 기다리는 경우와 이미 상자가 준비된 경우의 예시다. 그림 2는 두 측정 구간, 그림 3은 배차와 학습을 다룬다. 그림 4와 5는 아래 세 시험 월의 반올림 전 원자료에서 계산한 각각 3개 월과 84개 일별 차이다. 그림의 패널 표현만 기존 석사학위논문을 참고했다.
+- 표 1~3은 아래 검산 기준을 따랐다. 본선 가중치 67의 [시급 환산 근거](../references/부산신항-본선작업-시간가치.md) 두 건을 영문 원고에 직접 인용했다. 동시 단축은 후속 실험의 사전등록 기준으로만 제시한다.
+
+## 국문 작업본과 이력
 
 - 2026-12-02 사용자 요청. [기존 졸업논문 서론](../../../docs/paper/v5/introduction/서론_문장형_초안.md)의 공유 블록 배경을 바탕으로 배차 문제, 실험 방법, 결과, 논의, 참고문헌을 갖춘 국문 원고로 개정했다.
 - [국문 투고양식 Word 원고](../../../docs/paper/v7/manuscript.docx) · [동일 원고 PDF](../../../docs/paper/v7/manuscript.pdf) · [본문과 실험 자료 경로](../../../docs/paper/v7/manuscript.md). 기존 서론 과제의 [안내](../../../docs/paper/v5/introduction/README.md)에서 개정판으로 연결한다.

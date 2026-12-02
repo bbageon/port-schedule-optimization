@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.94cm,y=1cm,font=\sffamily\footnotesize]
+ \node[panel] at (0,0) {(a) Truck visit};
+ \draw[flow,black!50] (.36,-.85)--(7.94,-.85);
+ \draw[land,line width=1.25pt] (.53,-.85)--(6.00,-.85);
+ \foreach \x/\label in {.53/Gate entry,2.72/Block arrival,6.00/Last yard job}{
+  \fill[land] (\x,-.85) circle (1.7pt);
+  \node[anchor=south] at (\x,-.80) {\label};
+ }
+ \fill[black!45] (7.53,-.85) circle (1.7pt);
+ \node[anchor=north] at (7.53,-.90) {Exit};
+ \node[land,anchor=north] at (3.13,-.90) {\(T_i\)};
+ \node[panel] at (0,-1.74) {(b) Vessel call};
+ \draw[flow,black!50] (.36,-2.63)--(7.94,-2.63);
+ \draw[quay,line width=1.25pt] (.53,-2.63)--(7.05,-2.63);
+ \foreach \x in {.53,4.25,7.05}{\fill[quay] (\x,-2.63) circle (1.7pt);}
+ \node[anchor=south west,inner xsep=0pt] at (.37,-2.57) {Scheduled start};
+ \node[anchor=south] at (4.25,-2.57) {Crane 1 ends};
+ \node[anchor=south] at (7.05,-2.57) {Crane 2 ends};
+ \node[quay,anchor=north] at (3.7,-2.68) {\(V_j\)};
+\end{tikzpicture}

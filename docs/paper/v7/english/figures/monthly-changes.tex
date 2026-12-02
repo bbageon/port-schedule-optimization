@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+ \node[panel] at (0,0) {(a) Truck turn time (min/visit)};
+ \foreach \lab/\v/\row in {A/-11.23/1,B/-10.34/2,C/-14.72/3}{
+   \pgfmathsetmacro{\y}{-.48*\row}
+   \pgfmathsetmacro{\edge}{6.98+.34*\v}
+   \node[anchor=east] at (.87,\y) {\lab};
+   \fill[land] (\edge,\y-.115) rectangle (6.98,\y+.115);
+   \node[anchor=east,inner sep=1.3pt] at (\edge,\y) {\(\v\)};
+ }
+ \draw[black!65] (6.98,-.20)--(6.98,-1.75);
+ \foreach \tick in {-16,-12,-8,-4,0}{
+   \pgfmathsetmacro{\x}{6.98+.34*\tick}
+   \draw[black!65] (\x,-1.75)--(\x,-1.85) node[below,text=black]{\(\tick\)};
+ }
+ \node[panel] at (0,-2.55) {(b) Vessel handling time (h/call)};
+ \foreach \lab/\v/\row in {A/0.96/1,B/0.87/2,C/2.46/3}{
+   \pgfmathsetmacro{\y}{-2.55-.48*\row}
+   \pgfmathsetmacro{\edge}{1.54+1.81*\v}
+   \node[anchor=east] at (.87,\y) {\lab};
+   \fill[quay] (1.54,\y-.115) rectangle (\edge,\y+.115);
+   \node[anchor=west,inner sep=1.3pt] at (\edge,\y) {\(+\v\)};
+ }
+ \draw[black!65] (1.54,-2.75)--(1.54,-4.30);
+ \foreach \tick in {0,1,2,3}{
+   \pgfmathsetmacro{\x}{1.54+1.81*\tick}
+   \draw[black!65] (\x,-4.30)--(\x,-4.40) node[below,text=black]{\(\tick\)};
+ }
+\end{tikzpicture}

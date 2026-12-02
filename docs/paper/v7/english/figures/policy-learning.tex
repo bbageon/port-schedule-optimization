@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+  stagebox/.style={draw,rounded corners=1.5pt,align=center,minimum height=.73cm,inner sep=3pt},
+  operational/.style={stagebox,draw=land,fill=land!7},
+  training/.style={stagebox,draw=quay,fill=quay!7}]
+ \node[panel] at (0,0) {(a) At a dispatch decision};
+ \node[operational,text width=1.62cm] (observe) at (1.10,-.74) {Feasible\\assignments};
+ \node[operational,text width=2.25cm] (score) at (3.9,-.74) {Attention network\\scores each pair};
+ \node[operational,text width=1.65cm] (act) at (6.75,-.74) {Select highest\\score};
+ \draw[flow] (observe) -- (score);
+ \draw[flow] (score) -- (act);
+ \draw[flow,land] (act.south) -- ++(0,-.46) -| (observe.south);
+ \node[anchor=north] at (3.9,-1.87) {Next dispatch after the simulated state changes};
+ \begin{scope}[xshift=8.65cm,yshift=2.45cm]
+ \node[panel] at (0,-2.45) {(b) At a training generation};
+ \node[training,text width=1.62cm] (center) at (1.10,-3.2) {Current policy\\weights \(\theta\)};
+ \node[training,text width=2.17cm] (plus) at (3.82,-3.2) {\(\theta+\sigma\epsilon_k\)\\\(\theta-\sigma\epsilon_k\)};
+ \node[training,text width=1.70cm] (run) at (6.75,-3.2) {Three shared\\schedules};
+ \draw[flow] (center) -- (plus);
+ \draw[flow] (plus) -- (run);
+ \node[training,text width=1.70cm] (rank) at (6.75,-4.55) {Rank all\\32 candidates};
+ \node[training,text width=2.17cm] (update) at (3.82,-4.55) {Combine 16 paired\\rank differences};
+ \node[training,text width=1.62cm] (next) at (1.10,-4.55) {Updated\\weights};
+ \draw[flow] (run) -- (rank); \draw[flow] (rank) -- (update); \draw[flow] (update) -- (next);
+ \end{scope}
+\end{tikzpicture}
