@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1170" viewBox="0 0 1800 1170" role="img" aria-labelledby="title desc" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">
-<title id="title">야드크레인 배차 정책의 학습·평가 구성도</title>
-<desc id="desc">항만 시뮬레이터에서 트랜스포머가 컨테이너 한 건씩 배차한다. 진화 전략은 같은 일정에서 정책 후보들의 트럭 방문당 시간과 선박 척당 작업시간을 비교하고 가중치를 갱신한다. 고정된 최종 정책은 개발 월을 통과하면 새 세 달에서 평가한다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1340" viewBox="0 0 1800 1340" role="img" aria-labelledby="title desc" font-family="'Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',sans-serif">
+<title id="title">야드크레인 강화학습 구조 · 진화 전략 기반 정책 탐색</title>
+<desc id="desc">에이전트는 관측에 따라 크레인 행동을 고르고 항만 환경은 다음 관측을 만든다. 진화 전략은 세 일정의 종료 성적으로 후보 정책을 채점하고, 반대 방향 후보들의 순위 차이로 트랜스포머 가중치를 갱신한다. 최종 정책은 별도의 30일 일정에서 검증한다.</desc>
 <defs><marker id="blue" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#294B89"/></marker><marker id="violet" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#5943A6"/></marker><marker id="teal" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#116B64"/></marker></defs>
-<rect x="0" y="0" width="1800" height="1170" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1800" height="1340" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
 <rect x="43" y="40" width="7" height="72" rx="3" fill="#294B89" stroke="none" stroke-width="1.5"/>
-<text x="68" y="74" font-size="43" fill="#17294C" font-weight="750" text-anchor="start">야드크레인 배차 정책의 학습·평가 구성도</text>
-<text x="70" y="109" font-size="22" fill="#435574" font-weight="450" text-anchor="start">컨테이너 한 건씩 배차하고, 트럭 방문과 선박 기항 단위로 운영 성과를 측정한다.</text>
+<text x="68" y="74" font-size="43" fill="#17294C" font-weight="750" text-anchor="start">야드크레인 강화학습 구조 · 진화 전략 기반 정책 탐색</text>
+<text x="70" y="109" font-size="22" fill="#435574" font-weight="450" text-anchor="start">배차 단계에서 에이전트가 환경과 상호작용하고, 한 세대가 끝나면 운영 성적으로 배차 정책을 갱신한다.</text>
 <text x="1755" y="62" font-size="22" fill="#17294C" font-weight="650" text-anchor="end">2026.12.02</text>
 <text x="1755" y="95" font-size="18" fill="#596982" font-weight="500" text-anchor="end">동시 개선 실험 설계</text>
 <rect x="42" y="144" width="805" height="668" rx="20" fill="#F2F5FB" stroke="#CFD9EA" stroke-width="1.5"/>
 <rect x="955" y="144" width="803" height="668" rx="20" fill="#F6F3FC" stroke="#DBD4EE" stroke-width="1.5"/>
 <rect x="67" y="167" width="34" height="34" rx="8" fill="#294B89" stroke="none" stroke-width="1.5"/>
 <g transform="translate(73 173) scale(0.9166666666666666)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18 M5 20V4h12l4 4H8 M7 4v16 M16 8v6m0 0q0 3 3 2 M2 13h3"/></g>
-<text x="113" y="193" font-size="27" fill="#17294C" font-weight="750" text-anchor="start">항만 운영 시뮬레이터</text>
-<text x="69" y="229" font-size="18" fill="#435574" font-weight="450" text-anchor="start">실행 가능한 작업 중 다음에 처리할 컨테이너를 결정</text>
+<text x="113" y="193" font-size="27" fill="#17294C" font-weight="750" text-anchor="start">에이전트와 항만 환경의 상호작용</text>
+<text x="69" y="229" font-size="18" fill="#435574" font-weight="450" text-anchor="start">배차 시점마다 반복  ·  관측 → 정책 → 행동 → 다음 관측</text>
 <rect x="980" y="167" width="34" height="34" rx="8" fill="#5943A6" stroke="none" stroke-width="1.5"/>
 <g transform="translate(986 173) scale(0.9166666666666666)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18 M8 4v6 M16 14v6"/></g>
-<text x="1026" y="193" font-size="27" fill="#17294C" font-weight="750" text-anchor="start">정책 학습 · 진화 전략</text>
-<text x="982" y="229" font-size="18" fill="#435574" font-weight="450" text-anchor="start">여러 후보가 같은 일정을 운영한 결과로 배차 모델을 갱신</text>
+<text x="1026" y="193" font-size="27" fill="#17294C" font-weight="750" text-anchor="start">정책 탐색 · 진화 전략(ES)</text>
+<text x="982" y="229" font-size="18" fill="#435574" font-weight="450" text-anchor="start">후보마다 한 개의 배차 정책을 고정해 동일한 일정에서 비교</text>
 <rect x="98" y="254" width="719" height="96" rx="13" fill="white" stroke="#90A8CE" stroke-width="1.5"/>
 <g transform="translate(119 270) scale(0.875)" fill="none" stroke="#294B89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h5v5H3z M3 15h5v5H3z M11 8h10 M11 17h10"/></g>
-<text x="148" y="287" font-size="20" fill="#294B89" font-weight="700" text-anchor="start">배차 시점의 작업과 자원</text>
+<text x="148" y="287" font-size="20" fill="#294B89" font-weight="700" text-anchor="start">관측 oₜ · 지금 배차 가능한 작업과 크레인 상태</text>
 <text x="120" y="325" font-size="19" fill="#17294C" font-weight="450" text-anchor="start">트럭 반입·반출  /  본선 양하·적하  /  크레인 위치·대기열·작업 계획</text>
 <path d="M456 351V381" fill="none" stroke="#294B89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
 <rect x="98" y="385" width="719" height="140" rx="14" fill="#FAFCFF" stroke="#90A8CE" stroke-width="1.8" stroke-dasharray="7 4"/>
 <g transform="translate(119 401) scale(0.875)" fill="none" stroke="#294B89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7-7 7z M5 12h14 M12 5v14"/></g>
-<text x="148" y="418" font-size="20" fill="#294B89" font-weight="700" text-anchor="start">트랜스포머 배차 정책</text>
+<text x="148" y="418" font-size="20" fill="#294B89" font-weight="700" text-anchor="start">에이전트의 정책 πθ · 트랜스포머가 작업별 우선순위를 계산</text>
 <rect x="118" y="440" width="183" height="65" rx="8" fill="white" stroke="#CDDAEC" stroke-width="1.1"/>
 <text x="209.5" y="466" font-size="18" fill="#17294C" font-weight="680" text-anchor="middle">후보별 특징 10개</text>
 <text x="209.5" y="490" font-size="15" fill="#435574" font-weight="450" text-anchor="middle">작업·대기·소요시간 등</text>
@@ -40,13 +40,13 @@
 <path d="M456 527V550" fill="none" stroke="#294B89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
 <rect x="98" y="553" width="719" height="92" rx="13" fill="white" stroke="#90A8CE" stroke-width="1.5"/>
 <g transform="translate(119 570) scale(0.875)" fill="none" stroke="#294B89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18 M5 20V4h12l4 4H8 M7 4v16 M16 8v6m0 0q0 3 3 2 M2 13h3"/></g>
-<text x="148" y="587" font-size="20" fill="#294B89" font-weight="700" text-anchor="start">선택한 작업을 크레인에 배차</text>
-<text x="120" y="620" font-size="19" fill="#17294C" font-weight="450" text-anchor="start">야드·안벽 작업, 이송과 대기열을 갱신한 뒤 다음 배차로 진행</text>
+<text x="148" y="587" font-size="20" fill="#294B89" font-weight="700" text-anchor="start">행동 aₜ · 에이전트가 선택한 크레인–작업 조합을 실행</text>
+<text x="120" y="620" font-size="19" fill="#17294C" font-weight="450" text-anchor="start">항만 시뮬레이터가 작업·이송·대기열을 갱신 → 다음 관측 oₜ₊₁</text>
 <path d="M97 600H67V300H96" fill="none" stroke="#294B89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
 <path d="M456 647V675" fill="none" stroke="#116B64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
 <rect x="98" y="678" width="719" height="109" rx="13" fill="#F8FCFA" stroke="#87B8AE" stroke-width="1.5"/>
 <g transform="translate(119 693) scale(0.875)" fill="none" stroke="#116B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M12 6v6l4 2"/></g>
-<text x="148" y="710" font-size="20" fill="#116B64" font-weight="700" text-anchor="start">운영이 끝난 뒤 측정하는 두 시간</text>
+<text x="148" y="710" font-size="20" fill="#116B64" font-weight="700" text-anchor="start">운영 결과 · 배차를 끝까지 반복한 뒤 두 시간을 집계</text>
 <path d="M475 727L475 773" fill="none" stroke="#CEE1DA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="121" y="740" font-size="18" fill="#17294C" font-weight="700" text-anchor="start">트럭 방문당 평균 턴타임</text>
 <text x="121" y="766" font-size="16" fill="#435574" font-weight="450" text-anchor="start">게이트 진입 → 마지막 야드 작업 완료</text>
@@ -66,31 +66,47 @@
 <path d="M1526 362V383" fill="none" stroke="#5943A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
 <rect x="980" y="387" width="738" height="138" rx="13" fill="white" stroke="#B4A6D9" stroke-width="1.5"/>
 <g transform="translate(999 403) scale(0.875)" fill="none" stroke="#5943A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16 M5 9h7q6 0 6 6v3 M15 15l3 3 3-3"/></g>
-<text x="1028" y="420" font-size="20" fill="#5943A6" font-weight="700" text-anchor="start">가중치가 조금씩 다른 배차 정책 32개</text>
-<text x="1000" y="457" font-size="19" fill="#17294C" font-weight="450" text-anchor="start">가중치를 서로 반대인 16쌍으로 변경해 같은 일정에 투입</text>
-<text x="1000" y="489" font-size="17" fill="#435574" font-weight="450" text-anchor="start">비교 기준은 24분 승격을 뺀 고전 최단 작업 우선 규칙</text>
+<text x="1028" y="420" font-size="20" fill="#5943A6" font-weight="700" text-anchor="start">탐색 · 다음 배차 행동을 정하는 후보 정책 32개</text>
+<text x="1000" y="457" font-size="19" fill="#17294C" font-weight="450" text-anchor="start">같은 가중치를 16개 방향으로 각각 더하고 빼서 32개 후보를 생성</text>
+<text x="1000" y="489" font-size="17" fill="#435574" font-weight="450" text-anchor="start">각 후보와 고전 최단 작업 우선 규칙을 같은 3개 일정에서 실행</text>
 <path d="M979 453H818" fill="none" stroke="#5943A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
 <rect x="853" y="416" width="98" height="27" rx="14" fill="white" stroke="#D7DFE8" stroke-width="1.1"/>
-<text x="902" y="435" font-size="15" fill="#5943A6" font-weight="650" text-anchor="middle">후보 정책</text>
+<text x="902" y="435" font-size="15" fill="#5943A6" font-weight="650" text-anchor="middle">후보 가중치</text>
 <path d="M1348 527V549" fill="none" stroke="#5943A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
 <rect x="980" y="553" width="738" height="234" rx="14" fill="#FEFDFF" stroke="#B4A6D9" stroke-width="1.8" stroke-dasharray="7 4"/>
 <g transform="translate(999 572) scale(0.875)" fill="none" stroke="#5943A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18 M12 4v16 M4 7h16 M5 8l-3 7h6z M19 8l-3 7h6z"/></g>
-<text x="1028" y="589" font-size="20" fill="#5943A6" font-weight="700" text-anchor="start">운영 결과로 후보의 순위 계산</text>
-<rect x="1439" y="568" width="255" height="28" rx="14" fill="#F2EDFD" stroke="#D1C4F0" stroke-width="1.1"/>
-<text x="1566.5" y="587.1" font-size="15" fill="#5943A6" font-weight="650" text-anchor="middle">동시 단축 목표 · 성능 검증 전</text>
+<text x="1028" y="589" font-size="20" fill="#5943A6" font-weight="700" text-anchor="start">종료 성적으로 후보 정책 채점</text>
+<rect x="1424" y="568" width="270" height="28" rx="14" fill="#F2EDFD" stroke="#D1C4F0" stroke-width="1.1"/>
+<text x="1559" y="587.1" font-size="15" fill="#5943A6" font-weight="650" text-anchor="middle">세 일정 합산 · 점수가 낮을수록 우수</text>
 <text x="1000" y="631" font-size="23" fill="#5943A6" font-weight="740" text-anchor="start">후보 점수 = max(트럭 시간 변화율, 본선 시간 변화율)</text>
-<text x="1000" y="663" font-size="17.5" fill="#435574" font-weight="450" text-anchor="start">변화율 = 후보 시간 ÷ 고전 규칙 시간 − 1    ·    점수가 낮을수록 상위</text>
+<text x="1000" y="663" font-size="17.5" fill="#435574" font-weight="450" text-anchor="start">변화율 = 후보 시간 ÷ 고전 규칙 시간 − 1    ·    두 시간 모두 단축되면 음수</text>
 <path d="M1000 681L1695 681" fill="none" stroke="#DBD2EB" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1000" y="709" font-size="18" fill="#17294C" font-weight="700" text-anchor="start">동점은 기존 가중합으로 비교</text>
-<text x="1000" y="737" font-size="17" fill="#435574" font-weight="450" text-anchor="start">트럭 총시간 + 67 × 본선 총시간    ·    미완주·중단 후보는 공동 최하위</text>
-<text x="1000" y="767" font-size="18" fill="#5943A6" font-weight="700" text-anchor="start">후보 순위로 트랜스포머 가중치 갱신</text>
-<path d="M1719 747H1738V454H1720" fill="none" stroke="#5943A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
+<text x="1000" y="709" font-size="18" fill="#17294C" font-weight="700" text-anchor="start">채점 예시 · 고전 규칙 대비 변화</text>
+<text x="1000" y="737" font-size="17" fill="#435574" font-weight="450" text-anchor="start">트럭 −8%·본선 −2% → 점수 −2%     /     트럭 −16%·본선 +5% → 점수 +5%</text>
+<text x="1000" y="767" font-size="18" fill="#5943A6" font-weight="700" text-anchor="start">동점은 67배 가중합으로 비교  ·  미완주·중단 후보는 공동 최하위</text>
 <path d="M818 732H978" fill="none" stroke="#116B64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
 <rect x="852" y="696" width="101" height="27" rx="14" fill="white" stroke="#D7DFE8" stroke-width="1.1"/>
 <text x="902.5" y="715" font-size="15" fill="#116B64" font-weight="650" text-anchor="middle">종료 기록</text>
-<path d="M1348 788V855" fill="none" stroke="#5943A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
-<rect x="1360" y="819" width="156" height="27" rx="14" fill="white" stroke="#D7DFE8" stroke-width="1.1"/>
-<text x="1438" y="838" font-size="15" fill="#5943A6" font-weight="650" text-anchor="middle">16세대 모델 고정</text>
+<rect x="42" y="829" width="1716" height="157" rx="12" fill="#F6F3FC" stroke="#D2C7E7" stroke-width="1.6"/>
+<text x="70" y="863" font-size="24" fill="#443282" font-weight="720">정책 갱신 · 운영 결과가 다음 세대의 배차를 바꾸는 경로</text>
+<text x="1728" y="862" font-size="16" fill="#596982" font-weight="500" text-anchor="end">이전 실험은 PPO(근접 정책 최적화) 사용</text>
+<rect x="70" y="880" width="456" height="84" rx="12" fill="white" stroke="#B4A6D9" stroke-width="1.6"/>
+<text x="90" y="912" font-size="20" fill="#5943A6" font-weight="700">보상에 해당하는 학습 신호 · 정책 순위</text>
+<text x="90" y="944" font-size="18" fill="#17294C" font-weight="500">좋은 순위 +0.5  ↔  낮은 순위 −0.5</text>
+<rect x="572" y="880" width="474" height="84" rx="12" fill="white" stroke="#B4A6D9" stroke-width="1.6"/>
+<text x="592" y="912" font-size="20" fill="#5943A6" font-weight="700">가중치를 어느 방향으로 고칠지 추정</text>
+<text x="592" y="944" font-size="17.5" fill="#17294C" font-weight="500">같은 방향의 +후보와 −후보 간 순위 차이를 합산</text>
+<rect x="1093" y="880" width="636" height="84" rx="12" fill="white" stroke="#B4A6D9" stroke-width="1.6"/>
+<text x="1113" y="912" font-size="20" fill="#5943A6" font-weight="700">Adam 최적화로 트랜스포머 정책 가중치 갱신</text>
+<text x="1113" y="944" font-size="17.5" fill="#17294C" font-weight="500">입력 변환층 · 어텐션층 · 작업 점수 출력층에 갱신량 반영</text>
+<path d="M526 922H566" fill="none" stroke="#5943A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M1048 922H1087" fill="none" stroke="#5943A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M1010 788V809H55V922H69" fill="none" stroke="#5943A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M1730 922H1780V453H1719" fill="none" stroke="#5943A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M1420 966V1023" fill="none" stroke="#5943A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/>
+<text x="1440" y="1010" font-size="15" fill="#5943A6" font-weight="700">16세대 뒤 최종 정책 고정</text>
+<text transform="translate(1794 762) rotate(-90)" font-size="15" fill="#5943A6" font-weight="650">갱신한 가중치로 다음 세대 탐색</text>
+<g transform="translate(0 170)">
 <rect x="42" y="858" width="1716" height="273" rx="20" fill="#F1F8F5" stroke="#C9DED8" stroke-width="1.5"/>
 <rect x="67" y="879" width="34" height="34" rx="8" fill="#116B64" stroke="none" stroke-width="1.5"/>
 <g transform="translate(73 885) scale(0.9166666666666666)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M8 15l3 3 5-6"/></g>
@@ -113,4 +129,5 @@
 <text x="71" y="1103" font-size="17" fill="#116B64" font-weight="700" text-anchor="start">함께 보고할 지표</text>
 <text x="227" y="1103" font-size="17" fill="#435574" font-weight="450" text-anchor="start">각 시간의 변화량  ·  67배 가중 총비용  ·  하루 물량별 성적과 관측 일수</text>
 <text x="1755" y="1156" font-size="15" fill="#596982" font-weight="450" text-anchor="end">야드크레인 배차 연구  /  2026년 12월 2일 설계 기준</text>
+</g>
 </svg>
