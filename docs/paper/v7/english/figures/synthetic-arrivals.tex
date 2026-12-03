@@ -1,8 +1,8 @@
 \begin{tikzpicture}[font=\sffamily\scriptsize]
-\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\footnotesize] at (0,4.49) {(a) Terminal and yard block in plan view};
-\node[anchor=north west,inner sep=0pt] at (0,4.32) {\includegraphics[width=7.75cm]{figures/terminal-layout.pdf}};
+\colorlet{land}{black!67}\colorlet{quay}{black!90}
+\node[anchor=north west,inner sep=0pt] at (0,3.95) {\includegraphics[width=7.75cm]{figures/terminal-layout.pdf}};
 \begin{scope}[xshift=0cm]
-\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\footnotesize] at (0,.08) {(b) Truck arrivals};
+\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8.1}{9.3}\selectfont] at (0,.08) {(c) Truck arrivals};
 \node[anchor=west,inner sep=0pt] at (0,-.28) {Visits per hour};
 \begin{scope}[shift={(.62,-2.05)},x=.128cm,y=0.00125833cm]
 \draw[gray!32] (0,0)--(24,0);\node[anchor=east,inner sep=1.2pt] at (0,0){0};
@@ -25,7 +25,7 @@
 \draw[quay,solid,line width=.85pt] (.40,-3.43)--(.90,-3.43);\node[anchor=west,inner sep=1.4pt] at (.93,-3.43){15,000/day};
 \end{scope}
 \begin{scope}[xshift=4.0cm]
-\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\footnotesize] at (0,.08) {(c) Quay moves};
+\node[anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{8.1}{9.3}\selectfont] at (0,.08) {(d) Quay moves};
 \node[anchor=west,inner sep=0pt] at (0,-.28) {Planned moves per hour};
 \begin{scope}[shift={(.62,-2.05)},x=.128cm,y=0.00656522cm]
 \draw[gray!32] (0,0)--(24,0);\node[anchor=east,inner sep=1.2pt] at (0,0){0};

@@ -46,7 +46,7 @@ We compare the learned policy with a reference dispatch rule on two grounds. Doe
 
 \section{Simulation Environment and Policy Learning}
 \subsection{Synthetic workloads and the parallel yard}
-We modeled time-dependent truck arrivals\cite{chen2011,kourounioti2018} and call-size-dependent vessel workloads\cite{veenstra2024}. Table~\ref{tab:environment} distinguishes published productivity benchmarks\cite{toolkit2007,wbguide2026} from the synthetic demand and evaluation settings.
+Truck arrivals vary by hour\cite{chen2011,kourounioti2018} and vessel workloads by call size\cite{veenstra2024}. Table~\ref{tab:environment} lists the settings and published productivity benchmarks\cite{toolkit2007,wbguide2026}.
 
 \begin{table}[htbp]
 \caption{Simulation settings and rationale}
@@ -62,17 +62,17 @@ Two small calls and one medium daily. Large call probability 0.30 & Vary call si
 \end{tabular}
 \end{table}
 
-Across the three test months, the generator produced 232,962 truck drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balance determined the direction of each quay crane stream.
+The three synthetic test months comprised 232,962 drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balances determined each quay crane stream's direction.
 
-Figure~\ref{fig:arrivals}a shows the 21-block yard in plan view. Shading gives initial stack heights in block Y11 of test month A (646 containers across 24 bays and 10 rows). Both yard cranes serve truck and vessel jobs. Discharged containers become eligible on yard arrival. Loading returns containers to the quay.
+The 21 blocks lie parallel to the quay (Fig.~\ref{fig:arrivals}a). External trucks arriving from the gate and yard tractors serving the quay share a handover lane (row~0) and two yard cranes per block. Figure~\ref{fig:arrivals}b maps initial stack heights in block Y11 of test month~A. Its 24 bays and 10 rows held 646 containers stacked up to six tiers high.
 
 \begin{figure}[htbp]
 \centering\input{figures/synthetic-arrivals}
-\caption{Simulated yard layout and hourly truck and vessel workloads}
+\caption{Yard layout, initial inventory and hourly demand}
 \label{fig:arrivals}
 \end{figure}
 
-Figure~\ref{fig:arrivals}b shows days 1, 4 and 2 of month A by increasing demand. From 14:00 to 15:00 on day 4, 580 trucks entered and 166 discharge and 222 loading moves were scheduled (Fig.~\ref{fig:arrivals}c).
+Figure~\ref{fig:arrivals}c shows hourly entries on days 1, 4 and 2 of month~A by increasing daily volume. From 14:00 to 15:00 on day~4, 580 trucks entered and 166 discharge and 222 loading moves were scheduled (Fig.~\ref{fig:arrivals}d). Discharged containers enter the yard queue upon arrival at the block.
 
 \subsection{Dispatch decisions and the operating objective}
 
