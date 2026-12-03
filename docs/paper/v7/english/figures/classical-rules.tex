@@ -1,0 +1,29 @@
+% Mean observed dwell in min per admitted truck, from the 24-hour pilot.
+% Each row lists the same three input days (3,500 / 7,500 / 15,000 orders).
+\begin{tikzpicture}[x=.97cm,y=.33cm,font=\sffamily\scriptsize]
+  \node[anchor=west] at (-2.14,8.35) {Dispatch rule};
+  \node at (2.62,8.35) {Daily truck orders};
+  \foreach \x/\volume in {0/{3,500},1.94/{7,500},3.88/{15,000}}{
+    \node[font=\sffamily\bfseries\scriptsize] at (\x+.74,7.32) {\volume};
+    \draw[gray!65] (\x,.05)--(\x,6.65);
+    \draw[gray!65] (\x,.05)--++(1.12,0);
+    \foreach \tick/\dx in {0/0,250/1.12}{
+      \draw[gray!65] (\x+\dx,.05)--++(0,-.14);
+      \node[below,inner sep=1pt] at (\x+\dx,-.09) {\tick};
+    }
+  }
+  \newcommand{\rulebars}[6]{%
+    \node[anchor=east,inner sep=2pt,text=#6] at (-.07,#1) {#2};
+    \foreach \origin/\value in {0/#3,1.94/#4,3.88/#5}{
+      \fill[#6] (\origin,#1-.22) rectangle ++({1.12*\value/250},.44);
+      \node[anchor=west,inner sep=1.3pt] at ({\origin+1.12*\value/250},#1) {\value};
+    }}
+  \rulebars{6.3}{Shortest job (SPT)}{22.84}{44.72}{154.30}{land}
+  \rulebars{5.4}{Arrival order}{26.79}{52.31}{230.85}{black!70}
+  \rulebars{4.5}{Nearest job}{24.66}{48.08}{199.26}{black!70}
+  \rulebars{3.6}{Vessel first, arrival}{28.11}{51.98}{234.07}{black!70}
+  \rulebars{2.7}{Vessel first, nearest}{26.53}{54.18}{201.42}{black!70}
+  \rulebars{1.8}{One-way travel}{26.67}{47.03}{197.34}{black!70}
+  \rulebars{.9}{Distance and wait}{26.32}{53.85}{231.79}{black!70}
+  \node at (2.53,-1.6) {Mean observed dwell (min/truck)};
+\end{tikzpicture}

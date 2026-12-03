@@ -82,7 +82,13 @@ One vessel-minute receives the same weight as 67 truck-minutes. The Korea Mariti
 For identical completed workloads, this objective allows time saved across many truck visits to offset a longer handling time for a vessel. We therefore report both means alongside the weighted cost.
 
 \subsection{Baseline comparison and rule-guided pretraining}
-We first compared seven rules on one synthetic day at each of three demand levels. The rules used arrival order, shortest estimated processing time (SPT), nearest job, vessel priority with arrival order, vessel priority with proximity, a single travel direction, or a distance--waiting score. At 3,500, 7,500 and 15,000 jobs, the shortest-job rule had the lowest mean observed truck dwell (22.84, 44.72 and 154.30 minutes). The pilot counted elapsed dwell up to 24 hours for unfinished visits. These censored values support guide selection within the pilot. The monthly test instead measures completed visits and uses pure SPT with no waiting-time promotion.
+Figure~\ref{fig:rules} compares seven dispatch rules on one synthetic day per demand level (21 runs). All rules received the same orders at each level and gave mandatory priority to trucks with at least 24 minutes of accumulated waiting. Mean observed dwell includes only admitted trucks and is truncated at 24 hours for unfinished visits. Shortest processing time (SPT) yielded the lowest mean at all three levels and was selected as the pretraining guide. The 30-day tests used SPT without waiting-time promotion as the sole classical reference and measured completed visits.
+
+\begin{figure}[htbp]
+\centering\input{figures/classical-rules}
+\caption{Mean observed truck dwell by dispatch rule in the one-day pilot}
+\label{fig:rules}
+\end{figure}
 
 Imitation learning has been used to learn dispatch preferences from labeled schedules\cite{imitation2018}. We used SPT choices as labels and pretrained an existing neural checkpoint using cross-entropy. Agreement with the guide rose from 34.1\% to 98.1\% on 20,286 held-out decisions. This defines an initial policy whose performance can be measured before optimizing the operating objective. The network embeds ten features per candidate in 32 dimensions. Two attention layers with four heads relate competing assignments to one another.
 

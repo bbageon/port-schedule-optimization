@@ -2,7 +2,7 @@
 
 ## 현재 국·영문 원고 · 2026-12-03
 
-- [국문 Word](../../../docs/paper/v7/korean/manuscript.docx) · [국문 PDF](../../../docs/paper/v7/korean/manuscript.pdf) · [영문 PDF](../../../docs/paper/v7/english/manuscript.pdf) · [영문 소스 묶음](../../../docs/paper/v7/jkics-english-source.zip). 기존 J-KICS 국·영문 양식으로 각각 7쪽, 본문 4절, 그림 4개, 표 3개, 번호 수식 7개, 문헌 16건.
+- [국문 Word](../../../docs/paper/v7/korean/manuscript.docx) · [국문 PDF](../../../docs/paper/v7/korean/manuscript.pdf) · [영문 PDF](../../../docs/paper/v7/english/manuscript.pdf) · [영문 소스 묶음](../../../docs/paper/v7/jkics-english-source.zip). 기존 J-KICS 국·영문 양식으로 각각 7쪽, 본문 4절, 그림 5개, 표 3개, 번호 수식 7개, 문헌 16건.
 - Ⅰ 서론의 도입부는 수평형 터미널의 육·해측 작업 수요와 크레인 공유, 트럭 체류와 본선 작업시간에 지연이 반영되는 경로, 평가 지표 순으로 서술한다. 개별 작업 사례의 시간순 나열을 두 문단의 연구 배경과 평가 근거로 대체하였다. 방문당·척당 평균시간의 비교와 총 소요시간을 이용한 가중 비용 산정을 구분한다.
 - Ⅱ 실험 환경과 정책 학습은 합성 수요, 측정 단위, 가중 비용, 규칙 가이드 사전학습, 진화 전략 및 두 실험의 판정 기준을 정의한다. Ⅲ은 사전학습과 추가 학습, 미사용 시험 월, 작업 유형·물량별 차이, 후속 동시 단축 결과 순이다. Ⅳ는 연구 기여와 검증 범위를 요약한다.
 - 합성 입력은 시간대별 가상 수요와 실험용 일일 물량으로 설명했다. 문헌은 시간 변화의 모델링 근거로 인용했다. 그림 1(a)의 24개 시간 구간은 시험 A월 가상 일정에서 각 물량이 처음 나타난 날짜의 게이트 진입 건수다. 3,500건은 1일차, 7,500건은 4일차, 15,000건은 2일차다.
@@ -26,9 +26,10 @@
 
 ## 그림 구성 및 학습 곡선 검산
 
-- 그림 1은 게이트 진입과 예정 안벽 작업이라는 두 입력, 그림 2는 배차 시점의 선택과 세대별 가중치 갱신, 그림 3은 두 검증 일정의 세대별 비용, 그림 4는 완료 작업 유형별 학습 정책과 기준 규칙의 시간 차이를 나타낸다. 그림 설명은 본문으로 옮기고 캡션에는 제목만 사용했다.
-- 배차 학습의 진행도를 표시한 [Zhang 등, 부록 E 그림 4](https://arxiv.org/pdf/2010.12367#page=17), 일정 스냅샷을 미사용 도착열에서 평가한 [Mao 등, 그림 15(a)](https://web.mit.edu/decima/content/sigcomm-2019.pdf#page=11), 진화 전략의 [Salimans 등, 그림 2](https://arxiv.org/pdf/1703.03864#page=8)를 대조했다. 그림 3은 이 문헌의 데이터나 도판을 사용하지 않고 본 연구의 가중 비용을 그렸다.
-- 그림 3은 [검증 입력 목록](../../../outputs/reports/yr332_es_training/inputs.json)의 9924921·9923372 순이다. [원본 실행](../../../outputs/reports/yr332_es_training/runs/)의 같은 일정 규칙 비용으로 각 0·4·8·12·16세대 비용을 나눠 1을 뺀 뒤 100을 곱했다. 일정 1은 −0.25, −4.42, −4.78, −6.44, −6.91%, 일정 2는 −1.38, −4.85, −6.47, −7.24, −9.31%다. 둘은 같은 학습 실행의 검증 일정이다. 합산 절감률 0.88→8.26%는 [합계](../../../outputs/reports/yr332_es_training/summary.json)로 별도 검산했다.
+- 그림 1은 게이트 진입과 예정 안벽 작업이라는 두 입력, 그림 2는 하루 예비실험에서 일곱 규칙의 트럭 체류시간, 그림 3은 배차 시점의 선택과 세대별 가중치 갱신, 그림 4는 두 검증 일정의 세대별 비용, 그림 5는 완료 작업 유형별 학습 정책과 기준 규칙의 시간 차이를 나타낸다. 그림 설명은 본문으로 옮기고 캡션에는 제목만 사용했다.
+- 그림 2는 [규칙별 원자료](../../../outputs/reports/yr332_classical_eval/evaluation/) 중 7규칙 × 3물량의 21개 실행을 사용했다. [실행 목록](../../../outputs/reports/yr332_classical_eval/campaign.json)의 해시·입력 시드를 대조하고, 각 실행의 `result.mean_turn_time_s / 60`을 소수 둘째 자리까지 표기했다. 각 물량은 별도의 하루이며, 미진입 트럭은 제외하고 미완료는 24시간까지만 반영했다. [공통 24분 우선 처리](YR-332-bi-short-job-rule-advantage-audit.md)는 하루 실험에 적용했으며 30일 학습 정책의 고전 비교군은 대기 승격 없는 SPT 한 가지다.
+- 배차 학습의 진행도를 표시한 [Zhang 등, 부록 E 그림 4](https://arxiv.org/pdf/2010.12367#page=17), 일정 스냅샷을 미사용 도착열에서 평가한 [Mao 등, 그림 15(a)](https://web.mit.edu/decima/content/sigcomm-2019.pdf#page=11), 진화 전략의 [Salimans 등, 그림 2](https://arxiv.org/pdf/1703.03864#page=8)를 대조했다. 그림 4는 이 문헌의 데이터나 도판을 사용하지 않고 본 연구의 가중 비용을 그렸다.
+- 그림 4는 [검증 입력 목록](../../../outputs/reports/yr332_es_training/inputs.json)의 9924921·9923372 순이다. [원본 실행](../../../outputs/reports/yr332_es_training/runs/)의 같은 일정 규칙 비용으로 각 0·4·8·12·16세대 비용을 나눠 1을 뺀 뒤 100을 곱했다. 일정 1은 −0.25, −4.42, −4.78, −6.44, −6.91%, 일정 2는 −1.38, −4.85, −6.47, −7.24, −9.31%다. 둘은 같은 학습 실행의 검증 일정이다. 합산 절감률 0.88→8.26%는 [합계](../../../outputs/reports/yr332_es_training/summary.json)로 별도 검산했다.
 
 ## 그림 1(b) · 본선 합성 수요 검산
 
@@ -53,7 +54,7 @@
 
 - 제목을 「강화학습을 이용한 야드크레인의 트럭·본선 작업 우선순위 결정」으로 정했다. 두 작업이 같은 크레인을 기다릴 때 무엇을 먼저 배정할지가 연구 대상이다. 두 시간의 동시 단축은 본문의 연구 질문에서 다룬다.
 
-- 그림 2와 정책 설명은 [후보 생성·규칙 모방](../../../outputs/reports/yr332_policy_level_search/README.md), [학습 실행기](../../../scripts/v7/es_training.py), [정책망](../../../src/yard_rl/v7/crane/actor_critic.py)과 대조한다.
+- 그림 3과 정책 설명은 [후보 생성·규칙 모방](../../../outputs/reports/yr332_policy_level_search/README.md), [학습 실행기](../../../scripts/v7/es_training.py), [정책망](../../../src/yard_rl/v7/crane/actor_critic.py)과 대조한다.
 - 표 1은 [개발 월 집계](../../../outputs/reports/yr332_es_training/summary.json)의 시간 합계를 완료 방문 수와 선박 수로 각각 나누었다. 이전 두 정책은 [승격 해제 후 길이 비교](../../../outputs/reports/yr332_one_hour_flat/README.md)로 대조했다. 모든 가중합 변화는 같은 월의 고전 규칙을 분모로 계산했다.
 - 표 2는 [세 시험 월 네 방식의 재생 원본](../../../outputs/reports/yr332_confirmation/runs/)을 사용한다. 트럭은 `truck_minutes / trucks`, 본선은 `ship_minutes / ships / 60`이다. 출구 이동을 더한 `turn_minutes`는 원 판정의 일별 승리 판정에 사용한다. 정책별 평균의 분 단위 차이는 두 시간 정의에서 일치한다.
 - 표 3은 같은 원본에서 [확증 실행기](../../../scripts/v7/confirmation_judgment.py)의 `WINDOW = range(2, 30)`을 그대로 사용한다. 일별 트럭 수로 묶어 각 정책의 트럭 총분과 본선 총분을 합한 뒤 같은 집단의 방문 수와 척수로 나눈다. 21·29·22·10·2일 합계가 84일이다.
