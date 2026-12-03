@@ -9,7 +9,8 @@
   panel/.style={font=\sffamily\bfseries\footnotesize,anchor=west},
   labeltext/.style={font=\sffamily\footnotesize,align=center}}
 \usepackage[hidelinks]{hyperref}
-\AtBeginBibliography{\setlength{\emergencystretch}{1.5em}}
+\renewcommand*{\bibfont}{\small}
+\AtBeginBibliography{\setlength{\bibitemsep}{0pt}\setlength{\emergencystretch}{1.5em}}
 \title{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Reinforcement Learning}
 \shorttitle{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes}
 \hypersetup{pdftitle={Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Reinforcement Learning},pdfauthor={}}
@@ -23,6 +24,9 @@
   \fancyfoot[LE,RO]{\jkics@footer}}
 \makeatother
 
+\setlength{\floatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{8pt plus 1pt minus 1pt}
 \begin{document}
 \begin{frontmatter}
 \maketitle
@@ -42,11 +46,41 @@ We hypothesized that a policy which adjusts priorities as work progresses could 
 
 Kim et al.\ measured truck waiting at yard blocks and transfer delays for terminal vehicles\cite{kim2021}. Wu et al.\ optimized dispatch criteria for two stacking cranes\cite{wu2012}. To capture how yard decisions affect the completion of each service, we follow each truck from gate entry to its last yard job and each vessel from its scheduled handling start to its last quay move.
 
-We compare the learned policy with a reference dispatch rule on two grounds. Does it reduce the weighted sum of truck and vessel minutes? Do both mean times fall, or is one reduction accompanied by a longer time for the other service? Because arrivals affect policy comparisons\cite{mao2019}, we use identical synthetic arrivals, vessel workloads and initial inventories. Queues carry over across days in each 30-day schedule so that delays arising on one day count even when work finishes the next.
+We ask whether the learned policy reduces weighted time cost relative to the reference rule and whether both services benefit. To control for arrival variability\cite{mao2019}, policies share synthetic arrivals, vessel workloads and initial inventories. Each 30-day schedule carries unfinished work across days.
 
 \section{Simulation Environment and Policy Learning}
 \subsection{Synthetic workloads and the parallel yard}
-Truck arrivals vary by hour\cite{chen2011,kourounioti2018} and vessel workloads by call size\cite{veenstra2024}. Table~\ref{tab:environment} lists the settings and published productivity benchmarks\cite{toolkit2007,wbguide2026}.
+Truck volumes vary by hour\cite{chen2011,kourounioti2018} and vessel workloads by call size\cite{veenstra2024}. Table~\ref{tab:environment} gives settings and productivity benchmarks\cite{toolkit2007,wbguide2026}.
+
+Across the three test months, we scheduled 232,962 drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balances determined each stream's direction.
+
+The 21 blocks lie parallel to the quay. External trucks approach from the gate and yard tractors from the quay (Fig.~\ref{fig:terminal-layout}).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\columnwidth]{figures/terminal-layout.pdf}
+\caption{Layout of the simulated terminal}\label{fig:terminal-layout}
+\end{figure}
+
+Two cranes share the handover lane (row~0) in each block. At the start of test month~A, Y11 held 646 containers across 24 bays and 10 rows, up to six tiers high (Fig.~\ref{fig:yard-block}).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\columnwidth]{figures/yard-block.pdf}
+\caption{Layout of yard block Y11}\label{fig:yard-block}
+\end{figure}
+
+Figure~\ref{fig:truck-entries} gives hourly gate entries on days~1, 4 and~2 of month~A (3,500, 7,500 and 15,000 visits, respectively).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\columnwidth]{figures/truck-entries.pdf}
+\caption{Hourly truck entries by daily demand}\label{fig:truck-entries}
+\end{figure}
+
+On day~4, 580 trucks entered from 14:00 to 15:00, when 166 discharge and 222 loading moves were scheduled (Fig.~\ref{fig:quay-workload}). Discharged containers become eligible for dispatch upon arrival at the block.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\columnwidth]{figures/quay-workload.pdf}
+\caption{Scheduled discharge and loading moves by hour}\label{fig:quay-workload}
+\end{figure}
 
 \begin{table}[htbp]
 \caption{Simulation settings and rationale}
@@ -61,18 +95,6 @@ Two small calls and one medium daily. Large call probability 0.30 & Vary call si
 1-day rule screen, 3-day training, 30-day tests & Compare rules, train across days and retain backlog. Days 2--29 form four weekly summaries.\\\bottomrule
 \end{tabular}
 \end{table}
-
-The three synthetic test months comprised 232,962 drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balances determined each quay crane stream's direction.
-
-The 21 blocks lie parallel to the quay (Fig.~\ref{fig:arrivals}a). External trucks arriving from the gate and yard tractors serving the quay share a handover lane (row~0) and two yard cranes per block. Figure~\ref{fig:arrivals}b maps initial stack heights in block Y11 of test month~A. Its 24 bays and 10 rows held 646 containers stacked up to six tiers high.
-
-\begin{figure}[htbp]
-\centering\input{figures/synthetic-arrivals}
-\caption{Yard layout, initial inventory and hourly demand}
-\label{fig:arrivals}
-\end{figure}
-
-Figure~\ref{fig:arrivals}c shows hourly entries on days 1, 4 and 2 of month~A by increasing daily volume. From 14:00 to 15:00 on day~4, 580 trucks entered and 166 discharge and 222 loading moves were scheduled (Fig.~\ref{fig:arrivals}d). Discharged containers enter the yard queue upon arrival at the block.
 
 \subsection{Dispatch decisions and the operating objective}
 

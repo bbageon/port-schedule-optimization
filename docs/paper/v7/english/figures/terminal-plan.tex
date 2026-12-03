@@ -11,102 +11,29 @@
   \usepackage{lmodern}
   \newcommand{\planlabel}[2]{#1}
 \fi
-\definecolor{tier0}{gray}{1.00}
-\definecolor{tier1}{gray}{0.90}
-\definecolor{tier2}{gray}{0.79}
-\definecolor{tier3}{gray}{0.67}
-\definecolor{tier4}{gray}{0.54}
-\definecolor{tier5}{gray}{0.40}
-\definecolor{tier6}{gray}{0.24}
 \begin{document}
-\begin{tikzpicture}[x=1bp,y=-1bp,
-  font=\sffamily\fontsize{13}{14}\selectfont,
-  every node/.style={inner sep=0pt,outer sep=0pt,text=black!92},
-  panel/.style={anchor=base west,font=\sffamily\bfseries\fontsize{17}{18}\selectfont},
-  west/.style={anchor=base west}, mid/.style={anchor=base},
-  tick/.style={font=\sffamily\fontsize{12}{13}\selectfont},
-  leader/.style={draw=black!55,line width=.55bp},
-  route/.style={draw=black!78,line width=.86bp,<->,>={Stealth[length=3.5bp,width=2.5bp]}}]
-\path[use as bounding box] (0,0) rectangle (460,206);
-% (a) Model travel axis, shown in plan (not to scale).
-\node[panel] at (1,16) {\planlabel{(a) Terminal layout}{(a) 터미널 배치}};
-\begin{scope}[xscale=1.36]
-\draw[black!70,line width=.8bp] (2,49)--(147,49);
-\draw[fill=black!4,line width=.8bp] (6,37)--(14,30)--(63,30)--(69,32)
-  --(69,42)--(63,44)--(14,44)--cycle;
-\foreach \x in {17,25,33,41}
-  \draw[fill=black!20,draw=black!50,line width=.38bp] (\x,33) rectangle ++(6,8);
-\draw[fill=white,line width=.8bp] (54,36) rectangle (57,54);
-\draw[fill=white,line width=.8bp] (50,51) rectangle (62,54);
-\node[west] at (78,36) {\planlabel{Vessel}{선박}};
-\draw[leader] (60,53)--(70,58)--(78,58);
-\node[west,tick] at (80,59) {\planlabel{Quay crane}{안벽크레인}};
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\sffamily\fontsize{8.6}{10}\selectfont,
+  every node/.style={inner sep=1pt},route/.style={<->,>=Stealth,line width=.7bp}]
+% Block long axes run parallel to the quay. Distances are schematic.
+\draw[black!60] (212,4)--(212,66);
+\draw[fill=black!8] (231,7)--(236,13)--(236,54)--(231,61)--(226,54)--(226,13)--cycle;
+\foreach \y in {17,24,31,38} \draw[black!55,fill=black!24] (228,\y) rectangle ++(6,5);
+\draw[fill=white] (206,48) rectangle (229,50.4);
+\draw[fill=white] (205,44) rectangle (209,54);
+\node[anchor=east] at (209,1) {\planlabel{Quay}{안벽}};
+\node[rotate=90] at (245,33) {\planlabel{Vessel}{선박}};
 \foreach \n in {1,...,21}{
-  \pgfmathsetmacro{\by}{67+4.15*(21-\n)}
-  \ifnum\n=11
-    \filldraw[fill=black!62,draw=black!85,line width=.65bp] (45,\by) rectangle ++(68,2.75);
-  \else
-    \filldraw[fill=black!8,draw=black!45,line width=.34bp] (45,\by) rectangle ++(68,2.75);
-  \fi
-}
-\node[anchor=base east,tick] at (40,72) {Y21};
-\node[anchor=base east,tick] at (40,106) {Y11};
-\node[anchor=base east,tick] at (40,155) {Y01};
-\draw[route] (11,160)--(11,111)--(44,111);
-\draw[route,dash pattern=on 3bp off 2bp] (64,55)--(69,65)--(131,65)--(131,109)--(115,109);
-\draw[black!80,line width=1.1bp] (2,163)--(7,163) (15,163)--(36,163);
-\node[west,tick] at (40,166) {\planlabel{Gate}{게이트}};
-\draw[black!78,line width=1bp] (4,181)--(21,181);
-\node[west,tick] at (26,185) {\planlabel{External truck}{외부 트럭}};
-\draw[black!78,dash pattern=on 3bp off 2bp,line width=1bp] (4,196)--(21,196);
-\node[west,tick] at (26,200) {\planlabel{Yard tractor}{구내 이송차}};
-\end{scope}
-% (b) The strings below are the initial heights in Y11 of confirmation month A.
-% First string = row 10; each string runs from bay 1 to bay 24.
-\node[panel] at (237,16) {\planlabel{(b) Block Y11}{(b) Y11 블록}};
-\begin{scope}[shift={(261,55)},x=8.1bp,y=-8.15bp]
-\def\drawcell#1{\ifx#1\relax\let\nextcell\relax\else
-  \fill[tier#1] (\cellnumber,\j) rectangle ++(1,1);
-  \edef\cellnumber{\number\numexpr\cellnumber+1\relax}
-  \let\nextcell\drawcell\fi\nextcell}
-\foreach \row[count=\j from 0] in {
-  123163300356311421333411,332131122163654442301123,
-  460334354413121312641353,033413244252312113632163,
-  033321036301334154563334,303202431433542244025330,
-  201323523604122131123021,132122433353332621431524,
-  102363332642433543325342,302332453036533403310113}{
-  \def\cellnumber{0}
-  \expandafter\drawcell\row\relax
-}
-\foreach \i in {0,...,24} \draw[black!48,line width=.25bp] (\i,0)--(\i,10);
-\foreach \j in {0,...,10} \draw[black!48,line width=.25bp] (0,\j)--(24,\j);
-\draw[black!70,line width=.55bp] (0,0) rectangle (24,10);
-\fill[black!5] (0,10.2) rectangle (24,11.3);
-\draw[black!65,line width=.7bp] (0,-.35)--(24,-.35) (0,11.3)--(24,11.3);
-\draw[black!45,dashed,line width=.5bp] (0,10.75)--(24,10.75);
-\foreach \x/\id in {6.25/1,17.75/2}{
-  \draw[white,line width=4.8bp] (\x,-.43)--(\x,11.38);
-  \draw[black,line width=2.4bp] (\x,-.43)--(\x,11.38);
-  \fill[black] (\x-.26,-.54) rectangle ++(.52,.4);
-  \fill[black] (\x-.26,11.11) rectangle ++(.52,.4);
-  \filldraw[fill=black,draw=white,line width=.45bp] (\x-.25,10.44) rectangle ++(.5,.6);
-  \draw[leader] (\x,-1.15)--(\x,-.58);
-  \node[mid] at (\x,-1.55) {\planlabel{Yard crane \id}{야드크레인 \id}};
-}
-\foreach \x/\n in {.5/1,5.5/6,11.5/12,17.5/18,23.5/24}
-  \node[mid,tick] at (\x,13.1) {\n};
-\node[mid,tick] at (12,15) {\planlabel{Bay}{베이}};
-\node[anchor=base east,tick] at (-.45,.82) {10};
-\node[anchor=base east,tick] at (-.45,5.82) {5};
-\node[anchor=base east,tick] at (-.45,11.15) {0};
-\node[anchor=base east,tick] at (-.38,-1.12) {\planlabel{Row}{열}};
-\end{scope}
-% A stepped key in the same grays as the corresponding data cells.
-\node[west,tick] at (236,197) {\planlabel{Stack height}{적재 단수}};
-\foreach \h in {0,...,6}{
-  \pgfmathsetmacro{\sx}{319+19*\h}
-  \filldraw[fill=tier\h,draw=black!50,line width=.4bp] (\sx,183) rectangle ++(19,9);
-  \node[mid,tick] at (\sx+9.5,204) {\h};
-}
+  \pgfmathsetmacro{\bx}{47+6.65*(\n-1)}
+  \ifnum\n=11 \filldraw[fill=black!65] (\bx,21) rectangle ++(4,28);
+  \else \filldraw[black!55,fill=black!9,line width=.36bp] (\bx,21) rectangle ++(4,28);\fi}
+\node at (49,14) {Y01}; \node at (115.5,14) {Y11}; \node at (182,14) {Y21};
+\draw[line width=1bp] (23,27)--(23,33) (23,43)--(23,52);
+\node[anchor=east] at (21,38) {\planlabel{Gate}{게이트}};
+\draw[route] (24,38)--(35,38)--(35,61)--(112,61)--(112,50);
+\draw[route,dashed] (206,52)--(198,52)--(198,61)--(119,61)--(119,50);
+\node at (77,69) {\planlabel{External truck}{외부 트럭}};
+\node at (162,69) {\planlabel{Yard tractor}{구내 이송차}};
+\draw[black!60,line width=.38bp] (208,55)--(214,67);
+\node at (220,73) {\planlabel{Quay crane}{안벽크레인}};
 \end{tikzpicture}
 \end{document}
