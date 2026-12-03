@@ -64,27 +64,27 @@ Two small calls and one medium daily. Large call probability 0.30 & Vary call si
 
 Across the three test months, the generator produced 232,962 truck drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balance determined the direction of each quay crane stream.
 
-Figure~\ref{fig:arrivals}a shows days 1, 4 and 2 of month A in ascending demand order. On day 4, 580 trucks entered and 166 discharge and 222 loading moves were scheduled from 14:00 to 15:00.
+Figure~\ref{fig:arrivals}a locates the shared yard cranes between gate and quay. They serve external trucks and vessel transfers. Discharged containers become eligible on reaching the yard. Loading sends retrieved containers to the quay.
 
 \begin{figure}[htbp]
 \centering\input{figures/synthetic-arrivals}
-\caption{Synthetic hourly truck arrivals and scheduled quay moves}
+\caption{Simulated yard layout and hourly truck and vessel workloads}
 \label{fig:arrivals}
 \end{figure}
 
-Trucks deliver or collect containers. Discharge moves containers from quay to yard, where they become eligible for dispatch. Loading reverses the flow. The policy selects a feasible crane--job pair at each dispatch.
+Figure~\ref{fig:arrivals}b shows days 1, 4 and 2 of month A by increasing demand. From 14:00 to 15:00 on day 4, 580 trucks entered and 166 discharge and 222 loading moves were scheduled (Fig.~\ref{fig:arrivals}c).
 
 \subsection{Dispatch decisions and the operating objective}
 
-For truck visit \(i\), let \(g_i\) denote gate entry and \(y_i\) the completion of its last yard job. Truck turn time in this study is
+For visit \(i\), truck turn time from gate entry \(g_i\) to final yard job completion \(y_i\) is
 \begin{equation}
  T_i = y_i - g_i . \label{eq:truck}
 \end{equation}
-The interval includes access from the gate to the block, queuing, and crane service. For vessel call \(j\), let \(s_j\) denote the scheduled start of handling and \(q_{jk}\) the last completion of quay crane \(k\) assigned to the call. Vessel handling time is
+This includes travel to the block, queuing and service. For call \(j\), let \(s_j\) be the scheduled start and \(q_{jk}\) the final completion of quay crane \(k\). Vessel handling time is
 \begin{equation}
  V_j = \max_{k} q_{jk} - s_j . \label{eq:vessel}
 \end{equation}
-The maximum records one completion per vessel even when cranes work in parallel. Both time intervals are measured in minutes. The training objective for a completed schedule is
+Summing both intervals in minutes over the completed schedule gives the training objective
 \begin{equation}
  C=\sum_i T_i + 67\sum_j V_j .
  \label{eq:weighted}
