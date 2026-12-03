@@ -27,16 +27,16 @@
 \begin{frontmatter}
 \maketitle
 \begin{abstract}
-In a container terminal with yard blocks parallel to the quay, the same yard crane can handle an external truck or supply a container for vessel loading. We study how dispatch decisions change the time to complete a truck visit and a vessel call. We generate synthetic time profiles for truck arrivals and planned vessel discharge and loading. A neural policy receives rule-guided pretraining and then learns through an evolution strategy that compares policies on identical schedules. Training minimizes total truck minutes plus 67 times total vessel handling minutes. On three held-out 30-day schedules covering 583,000 visits and 293 calls, weighted cost falls by 7.09\%, 4.86\%, and 6.08\% relative to the reference rule. Mean truck time falls by 10.34--14.72 minutes per visit, mainly through faster pickups. Mean vessel handling time rises by 0.87--2.46 hours per call. A separate objective narrowed the vessel gap to seven minutes per call on the development month, short of the criterion for reducing both means.
+In container terminals with yard blocks parallel to the quay, external trucks and vessel operations share yard cranes. We evaluated how a learned dispatch policy affected mean truck turn time and mean vessel handling time using synthetic schedules of truck arrivals, vessel discharge and vessel loading. After rule-guided pretraining, we used an evolution strategy to compare candidate policies on identical schedules. The objective was to minimize total truck minutes plus 67 times total vessel handling minutes. Across three held-out 30-day schedules comprising 583,000 truck visits and 293 vessel calls, the policy reduced weighted cost by 7.09\%, 4.86\%, and 6.08\% relative to the reference rule. Mean truck turn time decreased by 10.34--14.72 minutes per visit, primarily for pickups. Mean vessel handling time increased by 0.87--2.46 hours per call. With a separate objective targeting both means, vessel handling time on the development month remained seven minutes per call above the reference rule.
 
 \end{abstract}
 \keywords{yard crane dispatching, truck turn time, vessel handling time, policy search, discrete-event simulation}
 \end{frontmatter}
 
 \section{Introduction}
-Reinforcement learning offers a way to learn which job to dispatch as equipment becomes free and the queue changes. Zhang et al.\ learned dispatch priorities for job shops using the completion time of the schedule as the objective\cite{zhang2020}. At container terminals, Wang et al.\ used a shared reinforcement learning policy based on proximal policy optimization (PPO) to schedule yard cranes across multiple blocks under fluctuating workloads\cite{wang2026}. Here the resource is a yard crane that can serve two groups of users. We ask how choosing its next job changes the time an external truck spends in the terminal and the time a vessel needs to finish handling.
+Reinforcement learning has been applied to dispatch decisions in systems with changing queues. Zhang et al.\ learned dispatch priorities for job shops using the completion time of the schedule as the objective\cite{zhang2020}. At container terminals, Wang et al.\ used a shared reinforcement learning policy based on proximal policy optimization (PPO) to schedule yard cranes across multiple blocks under fluctuating workloads\cite{wang2026}. In this study, external truck visits and vessel operations compete for the same yard crane. We quantify the differences in mean truck turn time and mean vessel handling time between a learned dispatch policy and a reference rule.
 
-The distinction matters in a parallel yard, where storage blocks run parallel to the quay and vehicles exchange containers beside the blocks\cite{lee2013}. In the configuration studied here, a crane can handle an external truck or perform a yard move for a vessel. A shorter truck queue and earlier completion of a vessel call need not follow from the same dispatch choice.
+In a parallel yard, storage blocks run parallel to the quay and vehicles exchange containers along the sides of the blocks\cite{lee2013}. A yard crane assigned to an external truck may defer a vessel move. The effect on vessel handling time depends on the sequence of quay operations.
 
 \begin{figure}[htbp]
  \centering\input{figures/quay-example}
@@ -44,11 +44,11 @@ The distinction matters in a parallel yard, where storage blocks run parallel to
  \label{fig:example}
 \end{figure}
 
-Figure~\ref{fig:example} gives two examples. If the next box for loading is already at the quay, the yard crane can serve a waiting truck while the quay crane continues. If the quay crane is waiting for that box, the same choice can delay loading. Even then, the vessel finishes later only if the delay reaches the last quay move across all cranes working that call.
+When the next container for loading is available at the quay, the yard crane can serve a truck while loading proceeds (Fig.~\ref{fig:example}). When the quay crane awaits that container, serving the truck first can delay loading. Vessel handling time increases only if the delay extends the time of the final quay move for that call.
 
 Kim et al.\ evaluated vehicle delays and block waiting\cite{kim2021}. Wu et al.\ tuned dispatch criteria for two stacking cranes using a genetic algorithm\cite{wu2012}. We follow a truck from gate entry until its last yard job and a vessel from its scheduled handling start until its last quay move. This preserves the effect of queues across shifts and the overlap among cranes working the same ship.
 
-Truck arrivals introduce a second difficulty. Two dispatch policies may see different queues simply because different work arrived. Mao et al.\ examined how external inputs affect learning estimates\cite{mao2019}. We give competing policies the same arrivals, inventory and vessel workload, carry unfinished work across midnight and compare completed schedules. We evaluate the change in weighted operating cost, its distribution across four job types and its dependence on daily demand. A separate experiment tests whether directly rewarding improvement in both mean times changes the outcome.
+External arrivals affect estimates of policy performance\cite{mao2019}. We therefore compared policies on identical truck arrivals, initial inventory and vessel workloads, carrying queues across midnight. On three held-out months, we measured weighted cost and analyzed changes in truck and vessel times by job type and daily demand. In a separate development-month experiment, we assessed whether a policy trained to reduce both means met the prespecified criterion for joint improvement.
 
 \section{Synthetic Scenarios and Policy Learning}
 \subsection{Synthetic workloads and the parallel yard}
@@ -172,7 +172,7 @@ Unrounded differences give truck savings of 11.23, 10.34 and 14.72 minutes per v
 \label{fig:types}
 \end{figure}
 
-Figure~\ref{fig:types} shows where the aggregate change arose. Drop-off visits fell from 12.03 to 11.49 minutes (232,962 visits). Pickup visits fell from 150.74 to 130.78 minutes (350,038 visits). The larger gain for pickups accounts for most truck time saved. For each vessel and direction we measured from the scheduled handling start to its last quay completion in that direction. Discharge rose from 29.07 to 30.63 hours (273 calls) and loading from 26.21 to 27.21 hours (191 calls). A mixed call enters both directional means and enters the objective once. The two directional spans can overlap.
+Mean truck turn time decreased from 12.03 to 11.49 minutes for drop-offs (232,962 visits) and from 150.74 to 130.78 minutes for pickups (350,038 visits). Pickups accounted for most of the total reduction (Fig.~\ref{fig:types}). For each call, we measured the time from the scheduled handling start to the final quay move in each direction. Mean time to final discharge increased from 29.07 to 30.63 hours (273 calls), and mean time to final loading increased from 26.21 to 27.21 hours (191 calls). A call with both types of work contributes to both directional means and enters the objective once. The two intervals can overlap.
 
 In month C, pickups and drop-offs together saved 3.069 million truck-minutes. The extra vessel time added 0.988 million weighted minutes. The net reduction was 2.081 million weighted minutes. A lower objective thus coexisted with later vessel completion in all three months.
 
@@ -199,7 +199,7 @@ The weighted savings in these demand groups were 0.11\%, 2.75\%, 4.36\%, 9.53\% 
 
 \section{Conclusions and Limitations}
 \subsection{Time saved and time transferred}
-On three previously unused synthetic months, direct policy search reduced weighted cost beyond rule-guided pretraining. Most truck time was saved on pickups. Both loading and discharge finished later on average. Reporting only the aggregate would hide this transfer of delay.
+On all three held-out synthetic months, the trained policy incurred a lower weighted cost than both the reference rule and the pretrained policy. Relative to the rule, the largest reduction in truck turn time occurred on pickups. For vessels, mean time to the final discharge move and mean time to the final loading move both increased. Under the specified time weights, the reduction in total truck time outweighed the increase in vessel handling time.
 
 \subsection{A separate test of joint improvement}
 
