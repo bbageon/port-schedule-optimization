@@ -3,7 +3,7 @@
 ## 현재 국·영문 원고 · 2026-12-03
 
 - [국문 Word](../../../docs/paper/v7/korean/manuscript.docx) · [국문 PDF](../../../docs/paper/v7/korean/manuscript.pdf) · [영문 PDF](../../../docs/paper/v7/english/manuscript.pdf) · [영문 소스 묶음](../../../docs/paper/v7/jkics-english-source.zip). 기존 J-KICS 국·영문 양식으로 각각 7쪽, 본문 4절, 그림 4개, 표 3개, 번호 수식 7개, 문헌 16건.
-- Ⅰ 서론은 강화학습 배차 연구와 수평형 야드의 공유 크레인 문제에서 연구 질문을 도출한다. Ⅱ 실험 환경과 정책 학습은 합성 수요, 측정 단위, 가중 비용, 규칙 가이드 사전학습, 진화 전략 및 두 실험의 판정 기준을 정의한다. Ⅲ은 사전학습과 추가 학습, 미사용 시험 월, 작업 유형·물량별 차이, 후속 동시 단축 결과 순이다. Ⅳ는 연구 기여와 검증 범위를 요약한다.
+- Ⅰ 서론은 트럭 체류와 본선 하역시간의 경제적 의미에서 출발하여, 공유 크레인의 작업 순서가 두 시간에 미치는 영향과 강화학습 선행연구를 거쳐 연구 질문을 도출한다. Ⅱ 실험 환경과 정책 학습은 합성 수요, 측정 단위, 가중 비용, 규칙 가이드 사전학습, 진화 전략 및 두 실험의 판정 기준을 정의한다. Ⅲ은 사전학습과 추가 학습, 미사용 시험 월, 작업 유형·물량별 차이, 후속 동시 단축 결과 순이다. Ⅳ는 연구 기여와 검증 범위를 요약한다.
 - 합성 입력은 시간대별 가상 수요와 실험용 일일 물량으로 설명했다. 문헌은 시간 변화의 모델링 근거로 인용했다. 그림 1(a)의 24개 시간 구간은 시험 A월 가상 일정에서 각 물량이 처음 나타난 날짜의 게이트 진입 건수다. 3,500건은 1일차, 7,500건은 4일차, 15,000건은 2일차다.
 - 영문 PDF는 pdfLaTeX와 Biber로 생성했다. 국문 PDF는 Word로 출력했다. 모든 쪽을 렌더링하고 소스 묶음과 편집 원고, 인용 번호, 표·그림 수, 캡션을 대조했다.
 
@@ -13,13 +13,13 @@
 
 | 원고 위치 | 주장 및 문헌의 역할 | 출처 |
 |---|---|---|
-| Ⅰ | 신경망 기반 작업장 배차, 다중 블록 야드크레인 강화학습의 적용례 | [1 Zhang 등](https://arxiv.org/abs/2010.12367) · [2 Wang 등](https://doi.org/10.1016/j.tre.2025.104635) |
-| Ⅰ·Ⅳ | 평행·직각 블록의 측면·양끝 인계 지점, 수직형 블록에서 크레인이 각 측의 주 작업을 담당하는 사례 | [3 Lee·Kim](https://doi.org/10.1007/s00291-012-0298-z) · [4 Kim 등](https://doi.org/10.3390/app11156922) |
-| Ⅰ | 복수 크레인 배차 평가, 외부 입력에 따른 정책 성과 추정의 변동 | [5 Wu 등](https://doi.org/10.5394/KINPR.2012.36.5.387) · [6 Mao 등](https://arxiv.org/abs/1807.02264) |
-| Ⅱ | 시간대별 게이트 대기열과 수입 컨테이너 반출 확률의 모형화. 정규 성분의 중심 10·15·21시와 일일 물량 5수준은 본 연구의 합성 입력 | [7 Chen 등](https://doi.org/10.1016/j.tre.2011.04.001) · [8 Kourounioti·Polydoropoulou](https://doi.org/10.18757/ejtir.2018.18.1.3220) · [트럭 생성기](../../../src/yard_rl/v7/world/integrated/terminal_stream.py) |
-| Ⅱ | 선박 규모별 일정·양적하 물량·크레인 배정의 선례(제3절). 일일 소형 2척·중형 1척·대형 추가 확률 0.30과 크레인 2·4·6대는 생성기에 지정한 값 | [9 Veenstra·de Waal](https://doi.org/10.1016/j.martra.2024.100109) · [본선 일정 생성](../../../src/yard_rl/v7/stage/vessels.py) |
-| Ⅱ | 계획 속도 27.5건/시간은 설계 범위 25~30의 중간값. 세계은행이 제시한 과거 범위 25~30과 2025년 국제 평균 23.5는 지연을 포함한 총투입시간 기준이며, 계획 속도를 외부 수치와 비교하는 용도다 | [10 세계은행 제2판 모듈 2](https://regulationbodyofknowledge.org/wp-content/uploads/2013/03/WorldBank_Port_Reform_Toolkit.pdf) · [11 세계은행 그림 14·표 4](https://documents1.worldbank.org/curated/en/099103026152033883/pdf/P509479-2ec7a9c5-9ed5-4252-ab11-a2f60747db87.pdf) · [계획 속도·선박별 작업량](../../../src/yard_rl/v7/world/integrated/vessel.py) |
-| Ⅱ | 본선과 트럭의 상대적인 시간가치 설정. 가중 분은 시나리오 지표이며 실제 정산에는 고유 조건이 있다 | [12 개발원 표 4-2](https://www.kmi.re.kr/web/board/download.do?rbsIdx=384&idx=1159&fidx=1) · [13 고시 별표 1 제24호](https://www.law.go.kr/LSW/flDownload.do?flSeq=171123011) |
+| Ⅰ | 신경망 기반 작업장 배차, 다중 블록 야드크레인 강화학습의 적용례 | [4 Zhang 등](https://arxiv.org/abs/2010.12367) · [5 Wang 등](https://doi.org/10.1016/j.tre.2025.104635) |
+| Ⅰ·Ⅳ | 평행·직각 블록의 측면·양끝 인계 지점, 수직형 블록에서 크레인이 각 측의 주 작업을 담당하는 사례 | [3 Lee·Kim](https://doi.org/10.1007/s00291-012-0298-z) · [6 Kim 등](https://doi.org/10.3390/app11156922) |
+| Ⅰ | 복수 크레인 배차 평가, 외부 입력에 따른 정책 성과 추정의 변동 | [7 Wu 등](https://doi.org/10.5394/KINPR.2012.36.5.387) · [8 Mao 등](https://arxiv.org/abs/1807.02264) |
+| Ⅱ | 시간대별 게이트 대기열과 수입 컨테이너 반출 확률의 모형화. 정규 성분의 중심 10·15·21시와 일일 물량 5수준은 본 연구의 합성 입력 | [9 Chen 등](https://doi.org/10.1016/j.tre.2011.04.001) · [10 Kourounioti·Polydoropoulou](https://doi.org/10.18757/ejtir.2018.18.1.3220) · [트럭 생성기](../../../src/yard_rl/v7/world/integrated/terminal_stream.py) |
+| Ⅱ | 선박 규모별 일정·양적하 물량·크레인 배정의 선례(제3절). 일일 소형 2척·중형 1척·대형 추가 확률 0.30과 크레인 2·4·6대는 생성기에 지정한 값 | [11 Veenstra·de Waal](https://doi.org/10.1016/j.martra.2024.100109) · [본선 일정 생성](../../../src/yard_rl/v7/stage/vessels.py) |
+| Ⅱ | 계획 속도 27.5건/시간은 설계 범위 25~30의 중간값. 세계은행이 제시한 과거 범위 25~30과 2025년 국제 평균 23.5는 지연을 포함한 총투입시간 기준이며, 계획 속도를 외부 수치와 비교하는 용도다 | [12 세계은행 제2판 모듈 2](https://regulationbodyofknowledge.org/wp-content/uploads/2013/03/WorldBank_Port_Reform_Toolkit.pdf) · [13 세계은행 그림 14·표 4](https://documents1.worldbank.org/curated/en/099103026152033883/pdf/P509479-2ec7a9c5-9ed5-4252-ab11-a2f60747db87.pdf) · [계획 속도·선박별 작업량](../../../src/yard_rl/v7/world/integrated/vessel.py) |
+| Ⅰ·Ⅱ | 트럭 부두 대기료와 선박 용선료를 시간가치의 근거로 사용한다. 가중 분은 시나리오 지표이며 실제 정산에는 고유 조건이 있다 | [1 고시 별표 1 제24호](https://www.law.go.kr/LSW/flDownload.do?flSeq=171123011) · [2 개발원 표 4-2](https://www.kmi.re.kr/web/board/download.do?rbsIdx=384&idx=1159&fidx=1) |
 | Ⅱ | 배차 선호 사전학습의 선례와 운영 일정 전체를 평가하는 진화 전략. 본 논문의 규칙 선택과 세대 수는 자체 실험 설정 | [14 Ingimundardottir·Runarsson](https://doi.org/10.1007/s10951-017-0534-0) · [15 Salimans 등](https://arxiv.org/abs/1703.03864) |
 | Ⅳ | 측면 인계와 차량 동선 분리를 결합하는 U자형 사례. 현재 파라미터로 수직형·하이브리드형 정책 효과를 검증하지 못한 것은 본 연구의 범위 | [16 Zhang 등](https://doi.org/10.1016/j.tre.2026.104739) |
 
