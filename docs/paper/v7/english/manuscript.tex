@@ -1,6 +1,6 @@
 % Compile with pdfLaTeX, Biber, then pdfLaTeX twice.
 \documentclass[review]{JKICS}
-\usepackage{amsmath,booktabs}
+\usepackage{amsmath,array,booktabs}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{land}{HTML}{246483}
@@ -46,13 +46,25 @@ We compare the learned policy with a reference dispatch rule on two grounds. Doe
 
 \section{Simulation Environment and Policy Learning}
 \subsection{Synthetic workloads and the parallel yard}
-Chen et al.\ modeled time-varying gate queues\cite{chen2011}. Kourounioti and Polydoropoulou estimated import pickup probabilities by time of day\cite{kourounioti2018}. To vary daily volume while holding the arrival profile fixed, we sampled gate entries from a baseline and three Gaussian components centered at 10:00, 15:00 and 21:00, scaled to each scenario volume (Fig.~\ref{fig:arrivals}a). The test months contained 232,962 drop-offs and 350,038 pickups.
+We modeled time-dependent truck arrivals\cite{chen2011,kourounioti2018} and call-size-dependent vessel workloads\cite{veenstra2024}. Table~\ref{tab:environment} distinguishes published productivity benchmarks\cite{toolkit2007,wbguide2026} from the synthetic demand and evaluation settings.
 
-Veenstra and de Waal modeled vessel calls using schedules, workloads and crane assignments\cite{veenstra2024}. We scheduled two small calls and one medium call daily, adding a large call with probability 0.30 to vary quay demand. The three classes had 2, 4 and 6 cranes and workloads of 450--900, 1,125--2,250 and 2,100--4,200 moves per call, respectively. Block inventory balance, including net truck pickups, set each crane stream to loading or discharge.
+\begin{table}[htbp]
+\caption{Simulation settings and rationale}
+\label{tab:environment}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.42\columnwidth}>{\raggedright\arraybackslash}p{.55\columnwidth}@{}}\toprule
+Experimental setting & Rationale and source\\\midrule
+21 parallel blocks, two yard cranes per block & Fixed capacity. HJNC reports 21 blocks and 42 cranes\cite{hjncscale}. Equal allocation is assumed.\\
+3,500--15,000 trucks/day. Peaks: 10, 15, 21 h & Scale a baseline plus three Gaussian peaks to vary volume at fixed shape\cite{chen2011,kourounioti2018}.\\
+Two small calls and one medium daily. Large call probability 0.30 & Vary call size\cite{veenstra2024}: 2/4/6 quay cranes, 450--900/1,125--2,250/2,100--4,200 moves.\\
+27.5 planned moves/h per crane (131 s/move) & Midpoint of 25--30 gross moves/h\cite{toolkit2007}. The 2025 gross mean including delays was 23.5\cite{wbguide2026}.\\
+1-day rule screen, 3-day training, 30-day tests & Compare rules, train across days and retain backlog. Days 2--29 form four weekly summaries.\\\bottomrule
+\end{tabular}
+\end{table}
 
-We set each crane's planning rate to 27.5 moves/h. For a planned start \(s\) in seconds, its \(k\)th move was scheduled at \(s+k(3600/27.5)\), beginning at \(k=0\). The Port Reform Toolkit gives a historical benchmark of 25--30 moves per gross crane-hour\cite{toolkit2007}. The World Bank reports a 2025 average of 23.5 on that basis, including delays\cite{wbguide2026}. The 293 synthetic calls generated 232,258 discharge and 118,836 loading moves.
+Across the three test months, the generator produced 232,962 truck drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balance determined the direction of each quay crane stream.
 
-Figure~\ref{fig:arrivals} groups the inputs from test month A into one-hour intervals. Panel (a) uses days 1, 4 and 2 for 3,500, 7,500 and 15,000 visits, respectively. Panel (b) uses day 4. From 14:00 to 15:00, 580 trucks entered and 166 discharge and 222 loading moves were scheduled. All policies received the same inputs. A discharged container became eligible for a yard move on arrival at the block. Completion times depended on the simulated dispatches and queues.
+Figure~\ref{fig:arrivals}a shows days 1, 4 and 2 of month A in ascending demand order. On day 4, 580 trucks entered and 166 discharge and 222 loading moves were scheduled from 14:00 to 15:00.
 
 \begin{figure}[htbp]
 \centering\input{figures/synthetic-arrivals}
@@ -60,7 +72,7 @@ Figure~\ref{fig:arrivals} groups the inputs from test month A into one-hour inte
 \label{fig:arrivals}
 \end{figure}
 
-The discrete-event simulator assigns two yard cranes to each of 21 blocks. Trucks deliver containers to storage or collect designated containers. Vessel discharge moves containers from quay to yard, and loading reverses this flow. At each decision the policy selects a feasible crane--job pair. Queues and unfinished jobs carry over at midnight.
+Trucks deliver or collect containers. Discharge moves containers from quay to yard, where they become eligible for dispatch. Loading reverses the flow. The policy selects a feasible crane--job pair at each dispatch.
 
 \subsection{Dispatch decisions and the operating objective}
 
@@ -82,11 +94,11 @@ One vessel-minute receives the same weight as 67 truck-minutes. The Korea Mariti
 For identical completed workloads, this objective allows time saved across many truck visits to offset a longer handling time for a vessel. We therefore report both means alongside the weighted cost.
 
 \subsection{Baseline comparison and rule-guided pretraining}
-Figure~\ref{fig:rules} compares seven dispatch rules on one synthetic day per demand level (21 runs). All rules received the same orders at each level and gave mandatory priority to trucks with at least 24 minutes of accumulated waiting. Mean observed dwell includes only admitted trucks and is truncated at 24 hours for unfinished visits. Shortest processing time (SPT) yielded the lowest mean at all three levels and was selected as the pretraining guide. The 30-day tests used SPT without waiting-time promotion as the sole classical reference and measured completed visits.
+Figure~\ref{fig:rules} groups admitted trucks by gate-entry hour on one common day per demand level for seven rules (21 runs). Each point is mean gate-to-exit dwell for that hour's entrants, truncated at midnight for unfinished visits. This cutoff depresses late-hour means. Panels use separate vertical scales. All rules promoted trucks after 24 minutes of accumulated waiting. Shortest processing time (SPT) had the lowest daily means (22.84, 44.72 and 154.30 min) and guided pretraining. The 30-day tests compared completed visits with SPT without promotion.
 
 \begin{figure}[htbp]
 \centering\input{figures/classical-rules}
-\caption{Mean observed truck dwell by dispatch rule in the one-day pilot}
+\caption{Mean truck dwell by gate-entry hour and daily truck demand}
 \label{fig:rules}
 \end{figure}
 
@@ -213,9 +225,9 @@ Weighted cost fell by 0.11\%, 2.75\%, 4.36\%, 9.53\% and 13.41\% across the five
 Because vessel handling time increased on all three test months, we evaluated the follow-up objective in Eq.~\eqref{eq:joint} on the development month. Relative to SPT, mean truck turn time decreased from 101.88 to 93.30 minutes per visit and mean vessel handling time increased from 31.31 to 31.43 hours per call. Weighted cost fell by 5.19\%. The vessel gap narrowed from about 94 minutes under the weighted-cost policy to seven minutes per call. The follow-up missed its joint-improvement criterion, so the three newly reserved months were left unused. The objective, amount of training and demand mix changed together.
 
 \section{Conclusions and Limitations}
-On all three held-out synthetic months, the trained policy incurred a lower weighted cost than both the reference rule and the pretrained policy. Relative to the rule, the largest reduction in truck turn time occurred on pickups. For vessels, mean time to the final discharge move and mean time to the final loading move both increased. The reduction in total truck time outweighed the increase in vessel handling time under the specified weights. The follow-up narrowed the vessel gap on the development month but did not reduce both means.
+Across three held-out months, the trained policy reduced weighted cost relative to SPT and the pretrained policy. Against SPT, savings came mainly from truck pickups. Both loading and discharge finished later on average, but total truck time savings outweighed the vessel penalty. The follow-up narrowed the development-month vessel gap without reducing both means.
 
-We tested one training run and three months from one generator. High volumes are stress tests. The effects of shifting truck peaks, changing the vessel mix or varying crane rates remain untested. Savings apply to the simulated schedules and time weights. The model simplifies vehicle circulation and equipment disruptions.
+These estimates cover one training run and three months from one generator. High volumes are stress tests. Changes in peak hours, vessel mix and crane rates remain untested. Savings depend on the schedules and time weights. Vehicle circulation and equipment disruptions are simplified.
 
 The tested blocks share crane capacity between truck and vessel jobs. In a typical end-loaded perpendicular yard, seaside and landside transfer points sit at opposite block ends\cite{lee2013}, and cranes can be assigned distinct primary roles\cite{kim2021}. Hybrid designs have other feasible assignments. For example, a U-shaped terminal can combine side handovers with separate internal and external truck routes\cite{hybrid2026}. Applying the policy there would require specifying transfer points, vehicle routes and crane service areas for that layout. Its effectiveness in perpendicular and hybrid yards remains untested.
 
