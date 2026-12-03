@@ -27,7 +27,7 @@
 \begin{frontmatter}
 \maketitle
 \begin{abstract}
-In a container terminal with yard blocks parallel to the quay, the same yard crane can handle an external truck or supply a container for vessel loading. We study how dispatch decisions change the time to complete a truck visit and a vessel call. We generate synthetic work schedules with time-varying truck arrivals. A neural policy receives rule-guided pretraining and then learns through an evolution strategy that compares policies on identical schedules. Training minimizes total truck minutes plus 67 times total vessel handling minutes. On three held-out 30-day schedules covering 583,000 visits and 293 calls, weighted cost falls by 7.09\%, 4.86\%, and 6.08\% relative to the reference rule. Mean truck time falls by 10.34--14.72 minutes per visit, mainly through faster pickups. Mean vessel handling time rises by 0.87--2.46 hours per call. A separate objective narrowed the vessel gap to seven minutes per call on the development month, short of the criterion for reducing both means.
+In a container terminal with yard blocks parallel to the quay, the same yard crane can handle an external truck or supply a container for vessel loading. We study how dispatch decisions change the time to complete a truck visit and a vessel call. We generate synthetic time profiles for truck arrivals and planned vessel discharge and loading. A neural policy receives rule-guided pretraining and then learns through an evolution strategy that compares policies on identical schedules. Training minimizes total truck minutes plus 67 times total vessel handling minutes. On three held-out 30-day schedules covering 583,000 visits and 293 calls, weighted cost falls by 7.09\%, 4.86\%, and 6.08\% relative to the reference rule. Mean truck time falls by 10.34--14.72 minutes per visit, mainly through faster pickups. Mean vessel handling time rises by 0.87--2.46 hours per call. A separate objective narrowed the vessel gap to seven minutes per call on the development month, short of the criterion for reducing both means.
 
 \end{abstract}
 \keywords{yard crane dispatching, truck turn time, vessel handling time, policy search, discrete-event simulation}
@@ -52,11 +52,15 @@ Truck arrivals introduce a second difficulty. Two dispatch policies may see diff
 
 \section{Synthetic Scenarios and Policy Learning}
 \subsection{Synthetic workloads and the parallel yard}
-Time-dependent truck arrival rates have been used to model queues at terminal gates and yards\cite{chen2011}. Our simulation generates virtual truck orders using a time-of-day demand curve scaled to the daily workload. The curve and demand levels specify experimental inputs. Figure~\ref{fig:arrivals} shows hourly counts from three generated days. Synthetic vessel schedules specify the start of handling and the containers to discharge or load. Each policy encounters the same orders, gate times, block assignments and vessel plans.
+To represent time-varying gate demand\cite{chen2011}, we combined a baseline rate with peaks centered at 10:00, 15:00 and 21:00. We scaled the curve to the daily total and sampled gate entries from the cumulative distribution. Figure~\ref{fig:arrivals}(a) shows three daily volumes. The test months contained 232,962 drop-offs and 350,038 pickups.
+
+Veenstra and de Waal specified vessel schedules, call sizes and crane assignments in a terminal simulation\cite{veenstra2024}. Our generator schedules two small vessels and one medium vessel daily, adding a large vessel with probability 0.30. Each call receives a workload, a scheduled handling start and two, four or six quay cranes according to class. Block inventory balance, including net truck pickups, determines the loading or discharge direction of each crane stream. Given start \(s\) in seconds and 27.5 moves/h per crane, move \(k\) is planned at \(s+k(3600/27.5)\), beginning at \(k=0\). Hourly counts yield the vessel workload curves. The 293 test calls account for 232,258 discharge and 118,836 loading moves.
+
+On day 4, 580 trucks entered from 14:00 to 15:00 while 166 discharge and 222 loading moves were planned (Fig.~\ref{fig:arrivals}). All policies receive these same inputs. Discharged boxes become eligible at the yard upon physical arrival. Their completion times depend on handling and queues.
 
 \begin{figure}[htbp]
 \centering\input{figures/synthetic-arrivals}
-\caption{Hourly truck arrivals on three synthetic days of test month A. Lines connect counts in consecutive one-hour bins.}
+\caption{Synthetic hourly demand in month A. (a) Gate entries on days 1, 4 and 2 (3,500, 7,500 and 15,000 visits). (b) Scheduled quay moves on day 4, by direction. Lines connect counts in consecutive one-hour bins.}
 \label{fig:arrivals}
 \end{figure}
 
@@ -79,7 +83,7 @@ The maximum records one completion per vessel even when cranes work in parallel.
 \end{equation}
 One vessel-minute receives the same weight as 67 truck-minutes. The Korea Maritime Institute estimated a daily charter cost of KRW 63.87 million for a representative 6,800-TEU vessel at Busan New Port\cite{kmi2023}, equivalent to KRW 2,661,250 per hour. The truck waiting provision specifies KRW 20,000 per additional half hour after a one-hour threshold\cite{molit2026}. Dividing the hourly vessel reference by KRW 40,000 and rounding gives 67. We fixed this weight for all elapsed minutes before training. Equation~\eqref{eq:weighted} measures weighted minutes. Actual payments depend on the contract and time eligible for compensation.
 
-The two definitions assign each completed visit or call one duration. Parallel moves on one vessel contribute only through its final completion. The ship weight therefore applies to one minute of a vessel's handling span, regardless of how many containers its quay cranes handle during that minute.
+Each visit and call contributes one duration. Parallel quay moves affect a call through its last completion.
 
 \begin{figure*}[t]
 \centering\input{figures/policy-learning}
@@ -97,7 +101,7 @@ Let \(\mathcal F(s)\) be the feasible pairs in state \(s\), and let \(f_\theta(s
  a^\star \in \arg\max_{a\in\mathcal F(s)} f_\theta(s,a).
  \label{eq:dispatch}
 \end{equation}
-Candidate features distinguish vessel work, truck waiting, vessel time slack, crane travel, service and rehandling. The job branch relates competing jobs to one another. The crane branch combines information from jobs a crane can serve. The score uses the representations of the job, the crane, and their pairing. The simulator enforces physical feasibility and records the consequences of the assignment. The network is invoked again when the next decision becomes available.
+The network scores each feasible crane--job pair using truck waiting, vessel slack, crane travel, service and rehandling features. It scores the available pairs again at the next decision.
 
 
 
@@ -119,7 +123,7 @@ Candidate schedules were screened before use. SPT completed 78 of 80 candidate t
 \subsection{Paired monthly evaluation}
 We first evaluated the frozen policy on a development month. We then replayed three previously reserved 30-day schedules. For each schedule, we ran SPT, the imitation policy, the trained policy with highest-score selection, and a secondary version sampling from the trained policy's action probabilities. The primary comparison was specified in advance as highest-score selection against SPT. Success required lower monthly weighted cost and a lower daily mean truck turn time on at least 19 of 28 prespecified days, with the workload completed and no stop condition triggered.
 
-The daily criterion in the registered test counts travel from the last yard job to the exit gate. Each truck has the same exit travel time under both policies, so it cancels from their paired difference in minutes. The absolute truck times reported here consistently end at the last yard job. Monthly means include all completed visits and calls. The safeguard compared daily mean truck time with SPT and flagged ratios above three. A series of daily means provides information about consistency within a month, although successive days share queue history.
+The registered daily criterion includes travel to the exit gate. That fixed time cancels in paired differences. Our reported means end at the final yard move and include all completed visits. The stop threshold was a daily truck mean above three times SPT. Successive days share queue history.
 
 \subsection{Incremental value of policy training}
 On the same two three-day validation schedules, weighted cost relative to SPT changed from \(-0.88\%\) at initialization to \(-4.66\%\), \(-5.73\%\), \(-6.89\%\), and \(-8.26\%\) at generations 4, 8, 12, and 16. The denominators are the combined costs of SPT on the two validation schedules. These observations trace one training run. The development month and the three subsequent test months evaluate the final policy on longer and distinct demand sequences.
@@ -158,7 +162,7 @@ C & 208,500 & 100 & 103.75 & 89.04 & 31.39 & 33.84 & \(-6.08\%\) & 25/28\\\botto
 \subsection{Drop-off, pickup, discharge and loading}
 All four policies completed all 583,000 truck visits and 293 vessel calls across the three held-out months. The trained highest-score policy met the registered criterion in each month (Table~\ref{tab:months}). Relative to the imitation policy, it also reduced weighted cost by 6.90\%, 4.62\%, and 5.81\% in months A, B, and C. Learning therefore improved on its starting point on each of these inputs.
 
-The two groups of users experienced opposite changes. Relative to SPT, trucks saved 11.23, 10.34, and 14.72 minutes per visit in months A, B, and C. Vessel handling increased by 0.96, 0.87, and 2.46 hours per call, respectively. These differences use unrounded totals. Action selection also mattered. In month C the secondary policy that sampled actions had a weighted cost 103.27\% above SPT, despite using the same trained network.
+Unrounded differences give truck savings of 11.23, 10.34 and 14.72 minutes per visit in months A, B and C. Vessel time rose by 0.96, 0.87 and 2.46 hours per call. Sampling actions from the same trained network raised month C cost 103.27\% above SPT.
 
 \begin{figure}[htbp]
 \centering\input{figures/work-types}
