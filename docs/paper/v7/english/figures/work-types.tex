@@ -1,20 +1,22 @@
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
 \node[panel] at (0,0) {(a) Truck turn time (min/visit)};
-\foreach \lab/\val/\row in {Drop-off/-0.54/1,Pickup/-19.96/2}{
- \pgfmathsetmacro{\y}{-.51*\row}
- \pgfmathsetmacro{\left}{6.3+.17*\val}
- \node[anchor=east] at (1.13,\y){\lab};
- \fill[land] (\left,\y-.105) rectangle (6.3,\y+.105);
- \node[anchor=east,inner sep=2pt] at (\left,\y){\(\val\)};}
-\draw (6.3,-.2)--(6.3,-1.32);
-\foreach \t in {-20,-10,0}{\pgfmathsetmacro{\x}{6.3+.17*\t}\draw (\x,-1.32)--(\x,-1.40) node[below]{\(\t\)};}
-\node[panel] at (0,-2.18) {(b) Time to last quay move (h/call)};
-\foreach \lab/\val/\row in {Discharge/1.55/1,Loading/0.99/2}{
- \pgfmathsetmacro{\y}{-2.18-.51*\row}
- \pgfmathsetmacro{\right}{1.45+2.38*\val}
- \node[anchor=east] at (1.25,\y){\lab};
- \fill[quay] (1.45,\y-.105) rectangle (\right,\y+.105);
- \node[anchor=west,inner sep=2pt] at (\right,\y){\(+\val\)};}
-\draw (1.45,-2.38)--(1.45,-3.50);
-\foreach \t in {0,1,2}{\pgfmathsetmacro{\x}{1.45+2.38*\t}\draw (\x,-3.50)--(\x,-3.58) node[below]{\(\t\)};}
+\begin{scope}[shift={(4.1,-.86)},x=.118cm]
+  \foreach \name/\y/\v in {Drop-off/.23/-.54,Pickup/-.23/-19.96}{
+    \node[anchor=east] at (-21.5,\y) {\name};
+    \fill[land] (\v,\y-.12) rectangle (0,\y+.12);
+  }
+  \draw (0,.51)--(0,-.57);
+  \draw[black!60] (-20,-.57)--(20,-.57);
+  \foreach \t in {-20,0,20}{\draw (\t,-.57)--++(0,-.07) node[below,inner sep=1pt]{\(\t\)};}
+\end{scope}
+\node[panel] at (0,-2.05) {(b) Time to final quay move (h/call)};
+\begin{scope}[shift={(4.1,-2.91)},x=1.18cm]
+  \foreach \name/\y/\v in {Discharge/.23/1.55,Loading/-.23/.99}{
+    \node[anchor=east] at (-2.15,\y) {\name};
+    \fill[quay] (0,\y-.12) rectangle (\v,\y+.12);
+  }
+  \draw (0,.51)--(0,-.57);
+  \draw[black!60] (-2,-.57)--(2,-.57);
+  \foreach \t in {-2,0,2}{\draw (\t,-.57)--++(0,-.07) node[below,inner sep=1pt]{\(\t\)};}
+\end{scope}
 \end{tikzpicture}
