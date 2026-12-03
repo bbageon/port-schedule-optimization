@@ -52,35 +52,35 @@ We ask whether the learned policy reduces weighted time cost relative to the ref
 \subsection{Synthetic workloads and the parallel yard}
 Truck volumes vary by hour\cite{chen2011,kourounioti2018} and vessel workloads by call size\cite{veenstra2024}. Table~\ref{tab:environment} gives settings and productivity benchmarks\cite{toolkit2007,wbguide2026}.
 
+The 21 blocks lie parallel to the quay. External trucks approach from the gate and yard tractors from the quay (Fig.~\ref{fig:layout}(a)). Two cranes share the handover lane (row~0) in each block. At the start of test month~A, Y11 held 646 containers across 24 bays and 10 rows, up to six tiers high (Fig.~\ref{fig:layout}(b)).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.95\columnwidth}
+\raggedright\sffamily\footnotesize
+(a) Terminal layout\par\smallskip
+\includegraphics[width=\linewidth]{figures/terminal-layout.pdf}\par\medskip
+(b) Yard block Y11\par\smallskip
+\includegraphics[width=\linewidth]{figures/yard-block.pdf}
+\end{minipage}
+\caption{Terminal and yard block layouts}\label{fig:layout}
+\end{figure}
+
+Figure~\ref{fig:demand}(a) gives hourly gate entries on days~1, 4 and~2 of month~A (3,500, 7,500 and 15,000 visits, respectively). Figure~\ref{fig:demand}(b) gives the scheduled discharge and loading moves on day~4. From 14:00 to 15:00, 580 trucks entered and 166 discharge and 222 loading moves were scheduled. Discharged containers become eligible for dispatch upon arrival at the block.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.95\columnwidth}
+\raggedright\sffamily\footnotesize
+(a) Truck gate entries by daily demand\par\smallskip
+\includegraphics[width=\linewidth]{figures/truck-entries.pdf}\par\medskip
+(b) Scheduled discharge and loading moves\par\smallskip
+\includegraphics[width=\linewidth]{figures/quay-workload.pdf}
+\end{minipage}
+\caption{Hourly truck and vessel demand}\label{fig:demand}
+\end{figure}
+
 Across the three test months, we scheduled 232,962 drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balances determined each stream's direction.
-
-The 21 blocks lie parallel to the quay. External trucks approach from the gate and yard tractors from the quay (Fig.~\ref{fig:terminal-layout}).
-
-\begin{figure}[htbp]
-\centering\includegraphics[width=.95\columnwidth]{figures/terminal-layout.pdf}
-\caption{Layout of the simulated terminal}\label{fig:terminal-layout}
-\end{figure}
-
-Two cranes share the handover lane (row~0) in each block. At the start of test month~A, Y11 held 646 containers across 24 bays and 10 rows, up to six tiers high (Fig.~\ref{fig:yard-block}).
-
-\begin{figure}[htbp]
-\centering\includegraphics[width=.95\columnwidth]{figures/yard-block.pdf}
-\caption{Layout of yard block Y11}\label{fig:yard-block}
-\end{figure}
-
-Figure~\ref{fig:truck-entries} gives hourly gate entries on days~1, 4 and~2 of month~A (3,500, 7,500 and 15,000 visits, respectively).
-
-\begin{figure}[htbp]
-\centering\includegraphics[width=.95\columnwidth]{figures/truck-entries.pdf}
-\caption{Hourly truck entries by daily demand}\label{fig:truck-entries}
-\end{figure}
-
-On day~4, 580 trucks entered from 14:00 to 15:00, when 166 discharge and 222 loading moves were scheduled (Fig.~\ref{fig:quay-workload}). Discharged containers become eligible for dispatch upon arrival at the block.
-
-\begin{figure}[htbp]
-\centering\includegraphics[width=.95\columnwidth]{figures/quay-workload.pdf}
-\caption{Scheduled discharge and loading moves by hour}\label{fig:quay-workload}
-\end{figure}
 
 \begin{table}[htbp]
 \caption{Simulation settings and rationale}
