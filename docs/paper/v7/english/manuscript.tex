@@ -52,7 +52,7 @@ We ask whether the learned policy reduces weighted time cost relative to the ref
 \subsection{Yard layout and synthetic workloads}
 We based the simulated terminal in Fig.~\ref{fig:layout}(a) on the layout studied by Lee and Kim\cite{lee2013}, with blocks parallel to the quay and vehicle transfer points beside each bay. In our model, external trucks entering through the gate and yard tractors serving the quay share a transfer lane (row~0). A yard crane can therefore choose between truck and vessel jobs when both are waiting.
 
-Figure~\ref{fig:layout}(b) shows the two cranes in one block and its initial inventory in test month~A. Its 24 bays and 10 rows held 646 containers stacked up to six tiers high.
+We used Hanjin New Port's crane specifications for the ten-row width and six-tier stacking limit\cite{hjncscale} and distributed its reported 42 cranes evenly across 21 modeled blocks. We assumed a block length of 24 bays, as in the parallel layout studied by Shinoda et al.\cite{shinoda2018}. Figure~\ref{fig:layout}(b) shows the 646 containers in the illustrated block's synthetic inventory at the start of test month~A.
 
 \begin{figure}[htbp]
 \centering
@@ -80,7 +80,7 @@ Figure~\ref{fig:demand}(a) gives hourly gate entries on days~1, 4 and~2 of month
 \caption{Hourly truck and vessel demand}\label{fig:demand}
 \end{figure}
 
-We varied truck arrivals by hour\cite{chen2011,kourounioti2018} and vessel workload by call size\cite{veenstra2024}. Planned container flows at each block determined which quay crane streams would discharge or load. Table~\ref{tab:environment} gives the reference crane productivity rates\cite{toolkit2007,wbguide2026} and the published yard capacity used to set the scale of the experiment. We assigned two cranes to each of the 21 blocks.
+We varied truck arrivals by hour\cite{chen2011,kourounioti2018} and vessel workload by call size\cite{veenstra2024}. Planned container flows at each block determined which quay crane streams would discharge or load. Table~\ref{tab:environment} gives the simulation settings and the reference crane productivity rates\cite{toolkit2007,wbguide2026}.
 
 \begin{table}[htbp]
 \caption{Simulation settings and rationale}
