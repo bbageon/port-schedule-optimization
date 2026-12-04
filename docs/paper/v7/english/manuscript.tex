@@ -2,7 +2,7 @@
 \documentclass[review]{JKICS}
 \usepackage{amsmath,array,booktabs}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,plotmarks}
 \definecolor{land}{HTML}{246483}
 \definecolor{quay}{HTML}{9B502D}
 \tikzset{flow/.style={-{Stealth[length=1.8mm]},line width=.65pt},
@@ -118,22 +118,24 @@ One vessel-minute receives the same weight as 67 truck-minutes. The Korea Mariti
 For identical completed workloads, this objective allows time saved across many truck visits to offset a longer handling time for a vessel. We therefore report both means alongside the weighted cost.
 
 \subsection{Baseline comparison and rule-guided pretraining}
-Figure~\ref{fig:rules} groups admitted trucks by gate-entry hour on one common day per demand level for seven rules (21 runs). Each point is mean gate-to-exit dwell for that hour's entrants, truncated at midnight for unfinished visits. This cutoff depresses late-hour means. Panels use separate vertical scales. All rules promoted trucks after 24 minutes of accumulated waiting. Shortest processing time (SPT) had the lowest daily means (22.84, 44.72 and 154.30 min) and guided pretraining. The 30-day tests compared completed visits with SPT without promotion.
-
-\begin{figure}[htbp]
-\centering\input{figures/classical-rules}
-\caption{Mean truck dwell by gate-entry hour and daily truck demand}
-\label{fig:rules}
-\end{figure}
-
-Imitation learning has been used to learn dispatch preferences from labeled schedules\cite{imitation2018}. We used SPT choices as labels and pretrained an existing neural checkpoint using cross-entropy. Agreement with the guide rose from 34.1\% to 98.1\% on 20,286 held-out decisions. This defines an initial policy whose performance can be measured before optimizing the operating objective. The network embeds ten features per candidate in 32 dimensions. Two attention layers with four heads relate competing assignments to one another.
-
 Let \(\mathcal F(s)\) be the feasible pairs in state \(s\), and let \(f_\theta(s,a)\) be the score for pair \(a\) under weights \(\theta\). At a decision epoch, the policy chooses
 \begin{equation}
  a^\star \in \arg\max_{a\in\mathcal F(s)} f_\theta(s,a).
  \label{eq:dispatch}
 \end{equation}
 The network scores each feasible crane--job pair using truck waiting, vessel slack, crane travel, service and rehandling features. It scores the available pairs again at the next decision.
+
+Figure~\ref{fig:rules} compares seven rules on the same day at each demand level (21 runs). Points show mean gate-to-exit dwell by entry hour. Censoring unfinished visits at midnight lowers late-hour means. Each panel has its own vertical scale. All rules promoted trucks after 24 minutes of accumulated waiting.
+
+\begin{figure*}[t]
+\centering\resizebox{\textwidth}{!}{\input{figures/classical-rules}}
+\caption{Mean truck dwell by gate-entry hour for seven dispatch rules}
+\label{fig:rules}
+\end{figure*}
+
+Scheduling studies have used labeled decisions to pretrain dispatch policies\cite{imitation2018}. We chose the rule with the lowest daily mean dwell at all three demand levels as the guide. The 30-day tests used completed visits and removed the 24-minute promotion.
+
+Shortest processing time (SPT) yielded the lowest means in Fig.~\ref{fig:rules} (22.84, 44.72 and 154.30 min). Using SPT choices as labels, we pretrained an existing neural checkpoint with cross-entropy. Agreement rose from 34.1\% to 98.1\% on 20,286 held-out decisions. This defines the starting policy for cost optimization. The network embeds ten features per candidate in 32 dimensions. Two attention layers with four heads relate competing assignments to one another.
 
 \subsection{Policy search on shared schedules}
 \begin{figure}[htbp]
@@ -169,12 +171,17 @@ For an identical completed workload, \(J<0\) requires both means to fall. Lower 
 
 \section{Results and Discussion}
 \subsection{From rule-guided pretraining to the trained policy}
-Figure~\ref{fig:validation} tracks two fixed three-day validation schedules at generations 0, 4, 8, 12 and 16 of one training run. As in earlier scheduling and evolution-strategy studies\cite{zhang2020,salimans2017}, performance is plotted against training progress. Each point is \(100(C_{\rm policy}/C_{\rm SPT}-1)\) for that schedule. Generation 0 denotes the pretrained policy. From generation 0 to 16, cost changed from \( -0.25\%\) to \( -6.91\%\) relative to SPT on schedule 1 and from \( -1.38\%\) to \( -9.31\%\) on schedule 2. The reduction calculated from the two schedules' combined costs increased from 0.88\% to 8.26\%.
+Figure~\ref{fig:validation} tracks cost over training\cite{zhang2020,salimans2017}. Every four generations, starting with the pretrained policy, we evaluated one training run on two fixed three-day schedules. Points show \(100(C_{\rm policy}/C_{\rm SPT}-1)\) on each schedule.
 
-\begin{figure}[htbp]
-\centering\input{figures/validation-cost}
-\caption{Validation cost relative to SPT by training generation}
+\begin{figure}[!htb]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/validation-cost}}
+\caption{Validation cost change relative to SPT}
 \label{fig:validation}
+\par\smallskip
+\begin{minipage}{\linewidth}\normalsize
+Initially, costs were 0.25\% and 1.38\% below SPT. Both fell further by generation 16. Across the two schedules combined, savings rose from 0.88\% to 8.26\%.
+\end{minipage}
 \end{figure}
 
 \begin{table}[htbp]
