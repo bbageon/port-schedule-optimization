@@ -1,4 +1,4 @@
-% Numeric labels are daily mean minutes per admitted visit, censored at midnight.
+% Daily means for the three tested demand levels. Each network point averages three initializations.
 \begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{8.7}{10}\selectfont,
   every node/.style={inner sep=0pt},heading/.style={font=\sffamily\bfseries\fontsize{9.2}{10}\selectfont}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
@@ -19,115 +19,120 @@
   r6/.style={trace,rulegray,dash dot dot,mark=o,mark phase=3}}
 
 
-\path (0,-7) rectangle (468,168);
-\node[heading,anchor=west] at (2,162) {\langlabel{(a) Mean dwell by strategy (min)}{(a) 배차 방식별 평균 체류시간 (분)}};
-\node[heading,anchor=west] at (319,162) {\langlabel{(b) Mean dwell by entry hour (min)}{(b) 진입 시간대별 평균 체류시간 (분)}};
-\node[heading,anchor=west] at (2,147) {\langlabel{Dispatch rules}{배차 규칙}};
-\node[anchor=center] at (140,147) {\langlabel{3,500/day}{3,500건/일}};
-\node[anchor=center] at (207,147) {\langlabel{7,500/day}{7,500건/일}};
-\node[anchor=center] at (274,147) {\langlabel{15,000/day}{15,000건/일}};
-\node[heading,anchor=west] at (2,62) {\langlabel{Network settings (three-run means)}{신경망 설정 (초기값 3개의 평균)}};
-\draw[black!25,line width=.4bp] (1,141)--(306,141);
-\draw[black!25,line width=.4bp] (1,56)--(306,56);
-\draw[black!22,line width=.4bp] (311,0)--(311,166);
-\draw[r1] (2,133.0)--(15,133.0);
-\draw[r1,mark repeat=1,mark phase=1] plot coordinates {(8.5,133.0)};
-\node[anchor=west] at (19,133.0) {\langlabel{Arrival order}{도착순}};
-\fill[black!32] (118,131.45) rectangle (134.075,134.55);
-\node[anchor=east] at (166,133.0) {26.79}; % fcfs_arrival 3500
-\fill[black!32] (185,131.45) rectangle (200.692,134.55);
-\node[anchor=east] at (233,133.0) {52.31}; % fcfs_arrival 7500
-\fill[black!32] (252,131.45) rectangle (269.314,134.55);
-\node[anchor=east] at (300,133.0) {230.85}; % fcfs_arrival 15000
-\draw[r2] (2,122.9)--(15,122.9);
-\draw[r2,mark repeat=1,mark phase=1] plot coordinates {(8.5,122.9)};
-\node[anchor=west] at (19,122.9) {\langlabel{Nearest job}{최단 이동}};
-\fill[black!32] (118,121.35) rectangle (132.794,124.45);
-\node[anchor=east] at (166,122.9) {24.66}; % nearest 3500
-\fill[black!32] (185,121.35) rectangle (199.423,124.45);
-\node[anchor=east] at (233,122.9) {48.08}; % nearest 7500
-\fill[black!32] (252,121.35) rectangle (266.944,124.45);
-\node[anchor=east] at (300,122.9) {199.26}; % nearest 15000
-\draw[r0] (2,112.8)--(15,112.8);
-\draw[r0,mark repeat=1,mark phase=1] plot coordinates {(8.5,112.8)};
-\node[anchor=west,font=\sffamily\bfseries] at (19,112.8) {\langlabel{Shortest job (SPT)}{최단 작업 우선}};
-\fill[ruleblue] (118,111.25) rectangle (131.707,114.35);
-\node[anchor=east,font=\sffamily\bfseries] at (166,112.8) {22.84}; % spt 3500
-\fill[ruleblue] (185,111.25) rectangle (198.415,114.35);
-\node[anchor=east,font=\sffamily\bfseries] at (233,112.8) {44.72}; % spt 7500
-\fill[ruleblue] (252,111.25) rectangle (263.573,114.35);
-\node[anchor=east,font=\sffamily\bfseries] at (300,112.8) {154.30}; % spt 15000
-\draw[r3] (2,102.7)--(15,102.7);
-\draw[r3,mark repeat=1,mark phase=1] plot coordinates {(8.5,102.7)};
-\node[anchor=west] at (19,102.7) {\langlabel{Vessel first, then arrival}{본선 우선·도착순}};
-\fill[black!32] (118,101.15) rectangle (134.863,104.25);
-\node[anchor=east] at (166,102.7) {28.11}; % vessel_fcfs 3500
-\fill[black!32] (185,101.15) rectangle (200.594,104.25);
-\node[anchor=east] at (233,102.7) {51.98}; % vessel_fcfs 7500
-\fill[black!32] (252,101.15) rectangle (269.555,104.25);
-\node[anchor=east] at (300,102.7) {234.07}; % vessel_fcfs 15000
-\draw[r4] (2,92.6)--(15,92.6);
-\draw[r4,mark repeat=1,mark phase=1] plot coordinates {(8.5,92.6)};
-\node[anchor=west] at (19,92.6) {\langlabel{Vessel first, then nearest}{본선 우선·최단 이동}};
-\fill[black!32] (118,91.05) rectangle (133.917,94.15);
-\node[anchor=east] at (166,92.6) {26.53}; % vessel_nearest 3500
-\fill[black!32] (185,91.05) rectangle (201.253,94.15);
-\node[anchor=east] at (233,92.6) {54.18}; % vessel_nearest 7500
-\fill[black!32] (252,91.05) rectangle (267.106,94.15);
-\node[anchor=east] at (300,92.6) {201.42}; % vessel_nearest 15000
-\draw[r5] (2,82.5)--(15,82.5);
-\draw[r5,mark repeat=1,mark phase=1] plot coordinates {(8.5,82.5)};
-\node[anchor=west] at (19,82.5) {\langlabel{One-way}{단방향}};
-\fill[black!32] (118,80.95) rectangle (134.002,84.05);
-\node[anchor=east] at (166,82.5) {26.67}; % unidirectional 3500
-\fill[black!32] (185,80.95) rectangle (199.110,84.05);
-\node[anchor=east] at (233,82.5) {47.03}; % unidirectional 7500
-\fill[black!32] (252,80.95) rectangle (266.801,84.05);
-\node[anchor=east] at (300,82.5) {197.34}; % unidirectional 15000
-\draw[r6] (2,72.4)--(15,72.4);
-\draw[r6,mark repeat=1,mark phase=1] plot coordinates {(8.5,72.4)};
-\node[anchor=west] at (19,72.4) {\langlabel{Distance and wait}{거리·대기}};
-\fill[black!32] (118,70.85) rectangle (133.794,73.95);
-\node[anchor=east] at (166,72.4) {26.32}; % distance_wait 3500
-\fill[black!32] (185,70.85) rectangle (201.156,73.95);
-\node[anchor=east] at (233,72.4) {53.85}; % distance_wait 7500
-\fill[black!32] (252,70.85) rectangle (269.384,73.95);
-\node[anchor=east] at (300,72.4) {231.79}; % distance_wait 15000
-\node[anchor=west] at (2,48.0) {\langlabel{Initial network}{학습 전}};
-\fill[black!32] (118,46.45) rectangle (133.501,49.55);
-\node[anchor=east] at (166,48.0) {25.83}; % initial 3500
-\fill[black!32] (185,46.45) rectangle (200.009,49.55);
-\node[anchor=east] at (233,48.0) {50.03}; % initial 7500
-\fill[black!32] (252,46.45) rectangle (268.427,49.55);
-\node[anchor=east] at (300,48.0) {219.03}; % initial 15000
-\node[anchor=west] at (2,37.6) {\langlabel{Pointwise cost}{개별 비용 학습}};
-\fill[black!32] (118,36.05) rectangle (132.579,39.15);
-\node[anchor=east] at (166,37.6) {24.30}; % pointwise 3500
-\fill[black!32] (185,36.05) rectangle (198.682,39.15);
-\node[anchor=east] at (233,37.6) {45.61}; % pointwise 7500
-\fill[black!32] (252,36.05) rectangle (266.069,39.15);
-\node[anchor=east] at (300,37.6) {187.59}; % pointwise 15000
-\node[anchor=west] at (2,27.2) {\langlabel{Cost differences}{비용 차이 학습}};
-\fill[black!32] (118,25.65) rectangle (131.834,28.75);
-\node[anchor=east] at (166,27.2) {23.06}; % pairwise 3500
-\fill[black!32] (185,25.65) rectangle (198.887,28.75);
-\node[anchor=east] at (233,27.2) {46.29}; % pairwise 7500
-\fill[black!32] (252,25.65) rectangle (266.105,28.75);
-\node[anchor=east] at (300,27.2) {188.07}; % pairwise 15000
-\node[anchor=west] at (2,16.799999999999997) {\langlabel{Expanded pairs}{비교 표본 확대}};
-\fill[black!32] (118,15.25) rectangle (134.018,18.35);
-\node[anchor=east] at (166,16.799999999999997) {26.70}; % coverage 3500
-\fill[black!32] (185,15.25) rectangle (199.794,18.35);
-\node[anchor=east] at (233,16.799999999999997) {49.31}; % coverage 7500
-\fill[black!32] (252,15.25) rectangle (266.659,18.35);
-\node[anchor=east] at (300,16.799999999999997) {195.46}; % coverage 15000
-\node[anchor=west] at (2,6.399999999999999) {\langlabel{Job direction}{작업 방향 추가}};
-\fill[black!32] (118,4.85) rectangle (133.514,7.95);
-\node[anchor=east] at (166,6.399999999999999) {25.86}; % flow 3500
-\fill[black!32] (185,4.85) rectangle (199.358,7.95);
-\node[anchor=east] at (233,6.399999999999999) {47.86}; % flow 7500
-\fill[black!32] (252,4.85) rectangle (267.132,7.95);
-\node[anchor=east] at (300,6.399999999999999) {201.76}; % flow 15000
+
+\path (0,-11) rectangle (468,177);
+\tikzset{net0/.style={black!70,densely dashed,mark=o},net1/.style={teal!73!black,mark=triangle*},net2/.style={purple!80!black,dashed,mark=diamond},net3/.style={brown!85!black,dash dot,mark=square},net4/.style={purple!55!red,densely dotted,mark=x}}
+\node[heading,anchor=west] at (2,170) {\langlabel{(a) Mean dwell by daily demand (min)}{(a) 하루 물량에 따른 평균 체류시간 (분)}};
+\node[heading,anchor=west] at (317,170) {\langlabel{(b) Mean dwell by entry hour (min)}{(b) 진입 시간대별 평균 체류시간 (분)}};
+\draw[black!22,line width=.4bp] (311,0)--(311,175);
+\node[heading,anchor=west] at (22,156) {\langlabel{Dispatch rules}{배차 규칙 7종}};
+\node[heading,anchor=west] at (172,156) {\langlabel{Early neural policies}{초기 신경망 5종}};
+\begin{scope}[shift={(23,83)}]
+\draw[black!19,line width=.45bp] (0,0.0)--(99.475,0.0);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,0.0) {0};
+\draw[black!19,line width=.45bp] (0,25.4)--(99.475,25.4);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,25.4) {100};
+\draw[black!19,line width=.45bp] (0,50.8)--(99.475,50.8);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,50.8) {200};
+\draw[black!19,line width=.45bp] (0,63.5)--(99.475,63.5);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,63.5) {250};
+\draw[black!52,line width=.45bp] (0,63.5)--(0,0)--(99.475,0);
+\draw[black!55,line width=.45bp] (0.000,0)--++(0,-2);
+\node[anchor=north] at (0.000,-3) {3,500};
+\draw[black!55,line width=.45bp] (34.600,0)--++(0,-2);
+\node[anchor=north] at (34.600,-3) {7,500};
+\draw[black!55,line width=.45bp] (99.475,0)--++(0,-2);
+\node[anchor=north] at (99.475,-3) {15,000};
+\begin{scope}[x=8.65bp,y=0.254bp,shift={(-3.5,0)}]
+% daily rules fcfs_arrival
+\draw[r1,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.79088) (7.5,52.30694) (15,230.85092)};
+% daily rules nearest
+\draw[r2,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,24.65589) (7.5,48.07661) (15,199.25944)};
+% daily rules vessel_fcfs
+\draw[r3,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,28.10537) (7.5,51.98083) (15,234.06531)};
+% daily rules vessel_nearest
+\draw[r4,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.52771) (7.5,54.17528) (15,201.41528)};
+% daily rules unidirectional
+\draw[r5,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.67077) (7.5,47.03337) (15,197.34401)};
+% daily rules distance_wait
+\draw[r6,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.32306) (7.5,53.85482) (15,231.79174)};
+% daily rules spt
+\draw[r0,line width=1.25bp,mark size=1.7bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,22.84472) (7.5,44.71755) (15,154.30477)};
+\end{scope}
+\end{scope}
+\begin{scope}[shift={(176,83)}]
+\draw[black!19,line width=.45bp] (0,0.0)--(99.475,0.0);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,0.0) {0};
+\draw[black!19,line width=.45bp] (0,25.4)--(99.475,25.4);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,25.4) {100};
+\draw[black!19,line width=.45bp] (0,50.8)--(99.475,50.8);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,50.8) {200};
+\draw[black!19,line width=.45bp] (0,63.5)--(99.475,63.5);
+\node[anchor=east,font=\sffamily\fontsize{7.8}{9}\selectfont] at (-3,63.5) {250};
+\draw[black!52,line width=.45bp] (0,63.5)--(0,0)--(99.475,0);
+\draw[black!55,line width=.45bp] (0.000,0)--++(0,-2);
+\node[anchor=north] at (0.000,-3) {3,500};
+\draw[black!55,line width=.45bp] (34.600,0)--++(0,-2);
+\node[anchor=north] at (34.600,-3) {7,500};
+\draw[black!55,line width=.45bp] (99.475,0)--++(0,-2);
+\node[anchor=north] at (99.475,-3) {15,000};
+\begin{scope}[x=8.65bp,y=0.254bp,shift={(-3.5,0)}]
+% daily models initial
+\draw[net0,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,25.83481) (7.5,50.02949) (15,219.02609)};
+% daily models pointwise
+\draw[net1,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,24.29848) (7.5,45.60581) (15,187.58749)};
+% daily models pairwise
+\draw[net2,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,23.05692) (7.5,46.29050) (15,188.07183)};
+% daily models coverage
+\draw[net3,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.69631) (7.5,49.31410) (15,195.45831)};
+% daily models flow
+\draw[net4,line width=0.8bp,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,25.85668) (7.5,47.86127) (15,201.75533)};
+% daily models spt
+\draw[r0,line width=1.25bp,mark size=1.7bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,22.84472) (7.5,44.71755) (15,154.30477)};
+\end{scope}
+\node[anchor=west,ruleblue,font=\sffamily\fontsize{8}{9}\selectfont] at (103,36.793) {154.30};
+\node[anchor=west,teal!73!black,font=\sffamily\fontsize{8}{9}\selectfont] at (103,48.547) {187.59};
+\end{scope}
+\node[anchor=center] at (148,65) {\langlabel{Daily truck orders}{하루 트럭 물량 (건)}};
+\draw[r1,line width=.9bp] (2,53.0)--++(13,0);
+\draw[r1,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(8.5,53.0)};
+\node[anchor=west] at (19,53.0) {\langlabel{Arrival order}{도착순}};
+\draw[r2,line width=.9bp] (2,43.4)--++(13,0);
+\draw[r2,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(8.5,43.4)};
+\node[anchor=west] at (19,43.4) {\langlabel{Nearest job}{최단 이동}};
+\draw[r0,line width=.9bp] (2,33.8)--++(13,0);
+\draw[r0,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(8.5,33.8)};
+\node[anchor=west] at (19,33.8) {\langlabel{Shortest job (SPT)}{최단 작업 우선}};
+\draw[r3,line width=.9bp] (2,24.200000000000003)--++(13,0);
+\draw[r3,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(8.5,24.200000000000003)};
+\node[anchor=west] at (19,24.200000000000003) {\langlabel{Vessel first, then arrival}{본선 우선·도착순}};
+\draw[r4,line width=.9bp] (2,14.600000000000001)--++(13,0);
+\draw[r4,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(8.5,14.600000000000001)};
+\node[anchor=west] at (19,14.600000000000001) {\langlabel{Vessel first, then nearest}{본선 우선·최단 이동}};
+\draw[r5,line width=.9bp] (2,5.0)--++(13,0);
+\draw[r5,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(8.5,5.0)};
+\node[anchor=west] at (19,5.0) {\langlabel{One-way}{단방향}};
+\draw[r6,line width=.9bp] (2,-4.599999999999994)--++(13,0);
+\draw[r6,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(8.5,-4.599999999999994)};
+\node[anchor=west] at (19,-4.599999999999994) {\langlabel{Distance and wait}{거리·대기}};
+\draw[net0,line width=.9bp] (154,53.0)--++(13,0);
+\draw[net0,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(160.5,53.0)};
+\node[anchor=west] at (171,53.0) {\langlabel{Initial network}{학습 전}};
+\draw[net1,line width=.9bp] (154,43.4)--++(13,0);
+\draw[net1,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(160.5,43.4)};
+\node[anchor=west] at (171,43.4) {\langlabel{Pointwise cost}{개별 비용 학습}};
+\draw[net2,line width=.9bp] (154,33.8)--++(13,0);
+\draw[net2,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(160.5,33.8)};
+\node[anchor=west] at (171,33.8) {\langlabel{Cost differences}{비용 차이 학습}};
+\draw[net3,line width=.9bp] (154,24.200000000000003)--++(13,0);
+\draw[net3,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(160.5,24.200000000000003)};
+\node[anchor=west] at (171,24.200000000000003) {\langlabel{Expanded pairs}{비교 표본 확대}};
+\draw[net4,line width=.9bp] (154,14.600000000000001)--++(13,0);
+\draw[net4,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(160.5,14.600000000000001)};
+\node[anchor=west] at (171,14.600000000000001) {\langlabel{Job direction}{작업 방향 추가}};
+\draw[r0,line width=.9bp] (154,5.0)--++(13,0);
+\draw[r0,mark size=1.5bp,mark repeat=1,mark phase=1] plot coordinates {(160.5,5.0)};
+\node[anchor=west] at (171,5.0) {\langlabel{Shortest job (reference)}{최단 작업 우선 (비교)}};
 \node[anchor=west] at (339,142) {\langlabel{3,500/day}{3,500건/일}};
 \node[anchor=east] at (336,108.0) {0};
 \draw[black!22,line width=.45bp] (339,108.0)--(464,108.0);

@@ -116,7 +116,7 @@ Summing both intervals in minutes over the completed schedule gives the training
 One vessel-minute receives the same weight as 67 truck-minutes. The Korea Maritime Institute estimated a daily charter cost of KRW 63.87 million for a representative 6,800-TEU vessel at Busan New Port\cite{kmi2023}, equivalent to KRW 2,661,250 per hour. The truck waiting provision specifies KRW 20,000 per additional half hour after a one-hour threshold\cite{molit2026}. Dividing the hourly vessel reference by KRW 40,000 and rounding gives 67. We fixed this weight for all elapsed minutes before training. Equation~\eqref{eq:weighted} measures weighted minutes. Actual payments depend on the contract and time eligible for compensation.
 
 \subsection{Comparing dispatch strategies and selecting a training guide}
-We replayed one day at each of three demand levels using seven rules and five network settings (an initial network and four training variants). Each setting had three initializations, giving 21 rule runs and 45 network runs. Figure~\ref{fig:rules}(a) reports mean minutes from gate entry to exit for each day, averaged across the three runs for each network setting. Panel (b) groups visits by gate-entry hour for each rule. All methods shared the 24-minute waiting promotion. Unfinished visits contributed elapsed time only up to midnight, shortening the observation window for late arrivals.
+We replayed one day at each of three demand levels using seven rules and five network settings (an initial network and four training variants). Three initializations per setting gave 21 rule runs and 45 network runs. In Fig.~\ref{fig:rules}(a), each line connects one strategy's daily mean gate-to-exit dwell across the three demand levels. The rule and network panels share both scales. Each network point averages three runs. Panel (b) groups visits by gate-entry hour for each rule. All methods used the 24-minute waiting promotion. Unfinished visits contributed elapsed time only up to midnight.
 
 \begin{figure*}[t]
 \centering\resizebox{\textwidth}{!}{\input{figures/classical-rules}}
@@ -124,7 +124,7 @@ We replayed one day at each of three demand levels using seven rules and five ne
 \label{fig:rules}
 \end{figure*}
 
-Shortest processing time (SPT) yielded the lowest daily means at 3,500, 7,500 and 15,000 orders (22.84, 44.72 and 154.30 min). A legacy SPT implementation gave the same means. Some networks did better at the two lower volumes, but none of the five settings did so on average. We therefore used the shortest-job choice as the guide. Pretraining and monthly tests omitted the 24-minute promotion. Monthly truck times cover every visit through its final yard job.
+Shortest processing time (SPT) yielded the lowest daily means at 3,500, 7,500 and 15,000 orders (22.84, 44.72 and 154.30 min). A legacy SPT implementation gave the same means. At 15,000 orders, the lowest network mean was 187.59 min (pointwise cost). Some individual networks improved on SPT at the two lower volumes, but no setting did so on average. We therefore used the shortest-job choice as the guide. Pretraining and monthly tests omitted the 24-minute promotion. Monthly truck times cover every visit through its final yard job.
 
 Let \(\mathcal F(s)\) be the feasible pairs in state \(s\), and let \(f_\theta(s,a)\) be the score for pair \(a\) under weights \(\theta\). At a decision epoch, the policy chooses
 \begin{equation}
