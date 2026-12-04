@@ -49,10 +49,10 @@ Kim et al.\ measured truck waiting at yard blocks and transfer delays for termin
 We ask whether the learned policy reduces weighted time cost relative to the reference rule and whether both services benefit. To control for arrival variability\cite{mao2019}, policies share synthetic arrivals, vessel workloads and initial inventories. Each 30-day schedule carries unfinished work across days.
 
 \section{Simulation Environment and Policy Learning}
-\subsection{Synthetic workloads and the parallel yard}
-Truck volumes vary by hour\cite{chen2011,kourounioti2018} and vessel workloads by call size\cite{veenstra2024}. Table~\ref{tab:environment} gives settings and productivity benchmarks\cite{toolkit2007,wbguide2026}.
+\subsection{Yard layout and synthetic workloads}
+We based the simulated terminal in Fig.~\ref{fig:layout}(a) on the layout studied by Lee and Kim\cite{lee2013}, with blocks parallel to the quay and vehicle transfer points beside each bay. In our model, external trucks entering through the gate and yard tractors serving the quay share a transfer lane (row~0). A yard crane can therefore choose between truck and vessel jobs when both are waiting.
 
-The 21 blocks lie parallel to the quay. External trucks enter through the gate, and yard tractors carry containers between the quay and the yard blocks (Fig.~\ref{fig:layout}(a)). Two cranes share the handover lane (row~0) in each block. At the start of test month~A, the block shown in Fig.~\ref{fig:layout}(b) held 646 containers across 24 bays and 10 rows, stacked up to six tiers high.
+Figure~\ref{fig:layout}(b) shows the two cranes in one block and its initial inventory in test month~A. Its 24 bays and 10 rows held 646 containers stacked up to six tiers high.
 
 \begin{figure}[htbp]
 \centering
@@ -80,7 +80,7 @@ Figure~\ref{fig:demand}(a) gives hourly gate entries on days~1, 4 and~2 of month
 \caption{Hourly truck and vessel demand}\label{fig:demand}
 \end{figure}
 
-Across the three test months, we scheduled 232,962 drop-offs, 350,038 pickups and 293 vessel calls with 232,258 discharge and 118,836 loading moves. Block inventory balances determined each stream's direction.
+We varied truck arrivals by hour\cite{chen2011,kourounioti2018} and vessel workload by call size\cite{veenstra2024}. Planned container flows at each block determined which quay crane streams would discharge or load. Table~\ref{tab:environment} gives the reference crane productivity rates\cite{toolkit2007,wbguide2026} and the published yard capacity used to set the scale of the experiment. We assigned two cranes to each of the 21 blocks.
 
 \begin{table}[htbp]
 \caption{Simulation settings and rationale}
@@ -218,7 +218,7 @@ Unrounded differences give truck savings of 11.23, 10.34 and 14.72 minutes per v
 \label{fig:types}
 \end{figure}
 
-Mean truck turn time decreased from 12.03 to 11.49 minutes for drop-offs (232,962 visits) and from 150.74 to 130.78 minutes for pickups (350,038 visits). The bars give the trained policy minus SPT, pooled over the test months. Pickups accounted for most of the total reduction (Fig.~\ref{fig:types}). For each call, we measured the time from the scheduled handling start to the final quay move in each direction. Mean time to final discharge increased from 29.07 to 30.63 hours (273 calls), and mean time to final loading increased from 26.21 to 27.21 hours (191 calls). A call with both types of work contributes to both directional means and enters the objective once. The two intervals can overlap.
+Mean truck turn time decreased from 12.03 to 11.49 minutes for drop-offs (232,962 visits) and from 150.74 to 130.78 minutes for pickups (350,038 visits). The bars give the trained policy minus SPT, pooled over the test months. Pickups accounted for most of the total reduction (Fig.~\ref{fig:types}). For each call, we measured the time from the scheduled handling start to the final quay move in each direction. Mean time to final discharge increased from 29.07 to 30.63 hours across 273 calls (232,258 scheduled moves). Mean time to final loading increased from 26.21 to 27.21 hours across 191 calls (118,836 scheduled moves). A call with both types of work contributes to both directional means and enters the objective once. The two intervals can overlap.
 
 In month C, pickups and drop-offs together saved 3.069 million truck-minutes. The extra vessel time added 0.988 million weighted minutes. The net reduction was 2.081 million weighted minutes. A lower objective thus coexisted with later vessel completion in all three months.
 
