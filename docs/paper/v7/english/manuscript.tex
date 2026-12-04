@@ -157,23 +157,25 @@ Equation~\eqref{eq:weighted} permits small time savings across many truck visits
 \end{align}
 For an identical completed workload, \(J<0\) requires both means to fall. Lower scores rank higher, weighted cost breaks ties, and stopped or incomplete candidates share the lowest rank. The follow-up started from generation 16 and ran for another 16 generations using the monthly demand mix. Both means had to fall on the development month before evaluation on three newly reserved months.
 
+% Keep enlarged plots near the paragraphs discussing them in the two-column body.
+\renewcommand{\floatpagefraction}{0.88}
 \section{Results and Discussion}
 \subsection{Dispatch performance by demand}\label{subsec:screen}
-Shortest processing time (SPT) yielded the lowest daily mean dwell among the seven rules at 3,500, 7,500 and 15,000 orders: 22.84, 44.72 and 154.30 min per visit (Fig.~\ref{fig:rules}). A legacy implementation gave the same means.
+Among seven rules, shortest processing time (SPT) gave the lowest mean dwell at 3,500, 7,500 and 15,000 orders per day (22.84, 44.72 and 154.30 min). Its legacy implementation matched these means. Figure~\ref{fig:rules} enlarges the two lower volumes.
 
 \begin{figure}[tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/classical-rules}}
 \caption{Truck dwell by daily demand under seven dispatch rules}\label{fig:rules}
 \end{figure}
 
-Figure~\ref{fig:networks} compares the five early network settings with SPT on the same days. At 15,000 orders, even the lowest network mean (187.59 min for pointwise cost) exceeded SPT by 33.28 min using unrounded means. Some individual networks improved on SPT at the two lower volumes, but no setting did so on average. These results motivated the choice of SPT as the pretraining guide.
+At 15,000 orders, the best early network setting averaged 187.59 min (pointwise cost), 33.28 min above SPT using unrounded values (Fig.~\ref{fig:networks}). Individual networks sometimes beat SPT at lower volumes, but none of the five settings did so on average. We therefore used SPT to guide initialization.
 
 \begin{figure}[tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/network-screen}}
 \caption{Truck dwell under early neural policies and shortest processing time}\label{fig:networks}
 \end{figure}
 
-The daily means conceal variation by arrival hour (Fig.~\ref{fig:hourly}). At 15,000 orders, visits entering from 16:00 to 17:00 averaged 166.39 min under SPT and 395.46 min under arrival order. Midnight censoring shortens the observation window for late arrivals.
+Figure~\ref{fig:hourly} repeats SPT in both columns for each demand level. At 15,000 orders, trucks entering between 16:00 and 17:00 averaged 166.39 min under SPT and 395.46 min under arrival order. Midnight censoring limits follow-up for late arrivals.
 
 \begin{figure}[tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/hourly-cohorts}}
@@ -181,7 +183,7 @@ The daily means conceal variation by arrival hour (Fig.~\ref{fig:hourly}). At 15
 \end{figure}
 
 \subsection{Rule-guided initialization and policy search}
-After pretraining, agreement with SPT rose from 34.1\% to 98.1\% on 20,286 held-out decisions. Figure~\ref{fig:validation} tracks weighted cost at four-generation intervals on two fixed three-day schedules\cite{zhang2020,salimans2017}. Relative to SPT, pooled savings increased from 0.88\% at initialization to 8.26\% at generation 16.
+Pretraining raised agreement with SPT from 34.1\% to 98.1\% on 20,286 held-out decisions. Pooled savings on two fixed three-day schedules rose from 0.88\% to 8.26\% by generation 16 (Fig.~\ref{fig:validation}, measured every four generations)\cite{zhang2020,salimans2017}.
 
 \begin{figure}[tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/validation-cost}}
@@ -239,11 +241,11 @@ Unrounded differences give truck savings of 11.23, 10.34 and 14.72 minutes per v
 \label{fig:types}
 \end{figure}
 
-Mean truck turn time decreased from 12.03 to 11.49 minutes for drop-offs (232,962 visits) and from 150.74 to 130.78 minutes for pickups (350,038 visits). The bars give the trained policy minus SPT, pooled over the test months. Pickups accounted for most of the total reduction (Fig.~\ref{fig:types}). For each call, we measured the time from the scheduled handling start to the final quay move in each direction. Mean time to final discharge increased from 29.07 to 30.63 hours across 273 calls (232,258 scheduled moves). Mean time to final loading increased from 26.21 to 27.21 hours across 191 calls (118,836 scheduled moves). A call with both types of work contributes to both directional means and enters the objective once. The two intervals can overlap.
+Figure~\ref{fig:types} shows trained-minus-SPT differences pooled across months. Turn time fell from 12.03 to 11.49 min for 232,962 drop-offs and from 150.74 to 130.78 min for 350,038 pickups. The latter accounted for most savings. From scheduled start to final discharge, the mean rose from 29.07 to 30.63 h (273 calls, 232,258 moves). Time to final loading rose from 26.21 to 27.21 h (191 calls, 118,836 moves). For mixed calls these intervals can overlap. Each contributes to its directional mean, and each vessel counts once in the objective.
 
-In month C, pickups and drop-offs together saved 3.069 million truck-minutes. The extra vessel time added 0.988 million weighted minutes. The net reduction was 2.081 million weighted minutes. A lower objective thus coexisted with later vessel completion in all three months.
+In month C, 3.069 million truck-minutes saved outweighed 0.988 million weighted minutes of vessel delay, yielding a net saving of 2.081 million weighted minutes.
 
-Truck means by gate-entry day favored the trained policy on 28, 23 and 25 of 28 measurement days (Table~\ref{tab:months}).
+Table~\ref{tab:months} counts days with shorter truck turn time by gate-entry day.
 
 \begin{table}[tbp]
 \caption{Post hoc breakdown by daily truck demand. Changes are trained policy minus SPT, in minutes per truck visit and hours per vessel call.}

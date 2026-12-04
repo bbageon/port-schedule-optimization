@@ -10,7 +10,7 @@ grid/.style={black!20,line width=.4bp},key/.style={font=\sffamily\fontsize{7.7}{
 \definecolor{ruleochre}{HTML}{827019}
 \definecolor{ruleindigo}{HTML}{6453A4}
 \definecolor{rulegray}{HTML}{414B55}
-\tikzset{trace/.style={line width=.85bp,mark size=1.65bp,mark repeat=4},
+\tikzset{trace/.style={line width=.85bp,mark size=1.65bp,mark repeat=5},
   r0/.style={trace,ruleblue,line width=1.3bp,mark=*,mark phase=1},
   r1/.style={trace,ruleorange,dashed,mark=square,mark phase=2},
   r2/.style={trace,rulegreen,mark=triangle,mark phase=3},
@@ -23,65 +23,140 @@ grid/.style={black!20,line width=.4bp},key/.style={font=\sffamily\fontsize{7.7}{
 
 
 \tikzset{net0/.style={black!70,densely dashed,mark=o},net1/.style={teal!73!black,mark=triangle*},net2/.style={purple!80!black,dashed,mark=diamond},net3/.style={brown!85!black,dash dot,mark=square},net4/.style={purple!55!red,densely dotted,mark=x}}
-\path (0,-1) rectangle (213,112);
-\node[anchor=center] at (106,4) {\lng{Daily truck orders}{하루 트럭 물량 (건)}};
-\node[rotate=90,anchor=center] at (5,66) {\lng{Mean dwell (min)}{평균 체류시간 (분)}};
-\begin{scope}[shift={(30,23)}]
-\draw[grid] (0,0.0)--(170,0.0);
-\node[anchor=east] at (-3,0.0) {0};
-\draw[grid] (0,17.0)--(170,17.0);
-\node[anchor=east] at (-3,17.0) {50};
-\draw[grid] (0,34.0)--(170,34.0);
-\node[anchor=east] at (-3,34.0) {100};
-\draw[grid] (0,51.00000000000001)--(170,51.00000000000001);
-\node[anchor=east] at (-3,51.00000000000001) {150};
-\draw[grid] (0,68.0)--(170,68.0);
-\node[anchor=east] at (-3,68.0) {200};
-\draw[grid] (0,85.0)--(170,85.0);
-\node[anchor=east] at (-3,85.0) {250};
-\draw[axis] (0,85)--(0,0)--(170,0);
-\draw[axis] (0.000,0)--++(0,-2);
-\node[anchor=north] at (0.000,-3) {3,500};
-\draw[axis] (59.130,0)--++(0,-2);
-\node[anchor=north] at (59.130,-3) {7,500};
-\draw[axis] (170.000,0)--++(0,-2);
-\node[anchor=north] at (170.000,-3) {15,000};
-\begin{scope}[x=14.7826087bp,y=.34bp,shift={(-3.5,0)}]
+% Panels use separate linear axes. The right panel repeats the two lower workloads.
+\node[anchor=west] at (0,103) {\lng{Mean dwell (min)}{평균 체류시간 (분)}};
+\node[key,anchor=center] at (59,90) {\lng{All workloads}{전체 물량}};
+\node[key,anchor=center] at (163,90) {\lng{Low-volume detail}{낮은 물량 확대}};
+\draw[grid] (18,11.000)--++(79,0);
+\node[key,anchor=east] at (15,11.000) {0};
+\draw[axis] (18,16.833)--++(-2,0);
+\draw[grid] (18,22.667)--++(79,0);
+\node[key,anchor=east] at (15,22.667) {40};
+\draw[axis] (18,28.500)--++(-2,0);
+\draw[grid] (18,34.333)--++(79,0);
+\node[key,anchor=east] at (15,34.333) {80};
+\draw[axis] (18,40.167)--++(-2,0);
+\draw[grid] (18,46.000)--++(79,0);
+\node[key,anchor=east] at (15,46.000) {120};
+\draw[axis] (18,51.833)--++(-2,0);
+\draw[grid] (18,57.667)--++(79,0);
+\node[key,anchor=east] at (15,57.667) {160};
+\draw[axis] (18,63.500)--++(-2,0);
+\draw[grid] (18,69.333)--++(79,0);
+\node[key,anchor=east] at (15,69.333) {200};
+\draw[axis] (18,75.167)--++(-2,0);
+\draw[grid] (18,81.000)--++(79,0);
+\node[key,anchor=east] at (15,81.000) {240};
+\draw[axis] (18,81)--(18,11)--++(79,0);
+\draw[axis] (18.000,11)--++(0,-2);
+\node[key,anchor=north] at (18.000,7) {3.5};
+\draw[axis] (45.478,11)--++(0,-2);
+\node[key,anchor=north] at (45.478,7) {7.5};
+\draw[axis] (97.000,11)--++(0,-2);
+\node[key,anchor=north] at (97.000,7) {15};
+\begin{scope}[shift={(18,11)}]
+\begin{scope}[x=6.869565217bp,y=0.291666667bp,shift={(-3.5,0)}]
 % daily rules fcfs_arrival
-\draw[r1,line width=0.78bp,mark size=1.55bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.79088) (7.5,52.30694) (15,230.85092)};
+\draw[r1,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.79088) (7.5,52.30694) (15,230.85092)};
 % daily rules nearest
-\draw[r2,line width=0.78bp,mark size=1.55bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,24.65589) (7.5,48.07661) (15,199.25944)};
+\draw[r2,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,24.65589) (7.5,48.07661) (15,199.25944)};
 % daily rules vessel_fcfs
-\draw[r3,line width=0.78bp,mark size=1.55bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,28.10537) (7.5,51.98083) (15,234.06531)};
+\draw[r3,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,28.10537) (7.5,51.98083) (15,234.06531)};
 % daily rules vessel_nearest
-\draw[r4,line width=0.78bp,mark size=1.55bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.52771) (7.5,54.17528) (15,201.41528)};
+\draw[r4,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.52771) (7.5,54.17528) (15,201.41528)};
 % daily rules unidirectional
-\draw[r5,line width=0.78bp,mark size=1.55bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.67077) (7.5,47.03337) (15,197.34401)};
+\draw[r5,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.67077) (7.5,47.03337) (15,197.34401)};
 % daily rules distance_wait
-\draw[r6,line width=0.78bp,mark size=1.55bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.32306) (7.5,53.85482) (15,231.79174)};
+\draw[r6,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.32306) (7.5,53.85482) (15,231.79174)};
 % daily rules spt
-\draw[r0,line width=1.1bp,mark size=1.55bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,22.84472) (7.5,44.71755) (15,154.30477)};
+\draw[r0,line width=.95bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,22.84472) (7.5,44.71755) (15,154.30477)};
 \end{scope}
 \end{scope}
-\draw[r1,line width=.8bp] (35,104.0)--++(13,0);
-\draw[r1,mark repeat=1,mark phase=1,mark size=1.45bp] plot coordinates {(41.5,104.0)};
-\node[key,anchor=west] at (51,104.0) {\lng{Arrival order}{도착순}};
-\draw[r2,line width=.8bp] (35,96.0)--++(13,0);
-\draw[r2,mark repeat=1,mark phase=1,mark size=1.45bp] plot coordinates {(41.5,96.0)};
-\node[key,anchor=west] at (51,96.0) {\lng{Nearest job}{최단 이동}};
-\draw[r0,line width=.8bp] (35,88.0)--++(13,0);
-\draw[r0,mark repeat=1,mark phase=1,mark size=1.45bp] plot coordinates {(41.5,88.0)};
-\node[key,anchor=west] at (51,88.0) {\lng{Shortest job (SPT)}{최단 작업 우선}};
-\draw[r3,line width=.8bp] (35,80.0)--++(13,0);
-\draw[r3,mark repeat=1,mark phase=1,mark size=1.45bp] plot coordinates {(41.5,80.0)};
-\node[key,anchor=west] at (51,80.0) {\lng{Vessel + arrival}{본선 우선·도착순}};
-\draw[r4,line width=.8bp] (35,72.0)--++(13,0);
-\draw[r4,mark repeat=1,mark phase=1,mark size=1.45bp] plot coordinates {(41.5,72.0)};
-\node[key,anchor=west] at (51,72.0) {\lng{Vessel + nearest}{본선 우선·최단 이동}};
-\draw[r5,line width=.8bp] (35,64.0)--++(13,0);
-\draw[r5,mark repeat=1,mark phase=1,mark size=1.45bp] plot coordinates {(41.5,64.0)};
-\node[key,anchor=west] at (51,64.0) {\lng{One-way}{단방향}};
-\draw[r6,line width=.8bp] (35,56.0)--++(13,0);
-\draw[r6,mark repeat=1,mark phase=1,mark size=1.45bp] plot coordinates {(41.5,56.0)};
-\node[key,anchor=west] at (51,56.0) {\lng{Distance and wait}{거리·대기}};
+\draw[grid] (130,11.000)--++(77,0);
+\node[key,anchor=east] at (127,11.000) {20};
+\draw[grid] (130,21.000)--++(77,0);
+\node[key,anchor=east] at (127,21.000) {25};
+\draw[grid] (130,31.000)--++(77,0);
+\node[key,anchor=east] at (127,31.000) {30};
+\draw[grid] (130,41.000)--++(77,0);
+\node[key,anchor=east] at (127,41.000) {35};
+\draw[grid] (130,51.000)--++(77,0);
+\node[key,anchor=east] at (127,51.000) {40};
+\draw[grid] (130,61.000)--++(77,0);
+\node[key,anchor=east] at (127,61.000) {45};
+\draw[grid] (130,71.000)--++(77,0);
+\node[key,anchor=east] at (127,71.000) {50};
+\draw[grid] (130,81.000)--++(77,0);
+\node[key,anchor=east] at (127,81.000) {55};
+\draw[axis] (130,81)--(130,11)--++(77,0);
+\draw[axis] (130.000,11)--++(0,-2);
+\node[key,anchor=north] at (130.000,7) {3.5};
+\draw[axis] (207.000,11)--++(0,-2);
+\node[key,anchor=north] at (207.000,7) {7.5};
+\begin{scope}[shift={(130,11)}]
+\begin{scope}[x=19.250000000bp,y=2.000000000bp,shift={(-3.5,-20)}]
+% zoom rules fcfs_arrival
+\draw[r1,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.79088) (7.5,52.30694)};
+% zoom rules nearest
+\draw[r2,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,24.65589) (7.5,48.07661)};
+% zoom rules vessel_fcfs
+\draw[r3,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,28.10537) (7.5,51.98083)};
+% zoom rules vessel_nearest
+\draw[r4,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.52771) (7.5,54.17528)};
+% zoom rules unidirectional
+\draw[r5,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.67077) (7.5,47.03337)};
+% zoom rules distance_wait
+\draw[r6,line width=.65bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,26.32306) (7.5,53.85482)};
+% zoom rules spt
+\draw[r0,line width=.95bp,mark size=1.3bp,mark repeat=1,mark phase=1] plot coordinates {(3.5,22.84472) (7.5,44.71755)};
+\end{scope}
+\end{scope}
+\node[key,anchor=center] at (109,-7) {\lng{Daily truck orders (thousands)}{하루 트럭 물량 (천 건)}};
+\node[key,anchor=west] at (1,-22) {\lng{Rule}{배차 규칙}};
+\node[key,anchor=east] at (132,-22) {3,500};
+\node[key,anchor=east] at (169,-22) {7,500};
+\node[key,anchor=east] at (208,-22) {15,000};
+\draw[black!42,line width=.45bp] (1,-27)--(209,-27);
+\draw[r1,line width=.8bp] (2,-33)--++(12,0);
+\draw[r1,mark repeat=1,mark phase=1,mark size=1.5bp] plot coordinates {(8,-33)};
+\node[key,anchor=west] at (17,-33) {\lng{Arrival order}{도착순}};
+\node[key,anchor=east] at (132,-33) {26.79};
+\node[key,anchor=east] at (169,-33) {52.31};
+\node[key,anchor=east] at (208,-33) {230.85};
+\draw[r2,line width=.8bp] (2,-42)--++(12,0);
+\draw[r2,mark repeat=1,mark phase=1,mark size=1.5bp] plot coordinates {(8,-42)};
+\node[key,anchor=west] at (17,-42) {\lng{Nearest job}{최단 이동}};
+\node[key,anchor=east] at (132,-42) {24.66};
+\node[key,anchor=east] at (169,-42) {48.08};
+\node[key,anchor=east] at (208,-42) {199.26};
+\draw[r0,line width=.8bp] (2,-51)--++(12,0);
+\draw[r0,mark repeat=1,mark phase=1,mark size=1.5bp] plot coordinates {(8,-51)};
+\node[key,anchor=west] at (17,-51) {\lng{Shortest job (SPT)}{최단 작업 우선}};
+\node[key,anchor=east] at (132,-51) {22.84};
+\node[key,anchor=east] at (169,-51) {44.72};
+\node[key,anchor=east] at (208,-51) {154.30};
+\draw[r3,line width=.8bp] (2,-60)--++(12,0);
+\draw[r3,mark repeat=1,mark phase=1,mark size=1.5bp] plot coordinates {(8,-60)};
+\node[key,anchor=west] at (17,-60) {\lng{Vessel + arrival}{본선 우선·도착순}};
+\node[key,anchor=east] at (132,-60) {28.11};
+\node[key,anchor=east] at (169,-60) {51.98};
+\node[key,anchor=east] at (208,-60) {234.07};
+\draw[r4,line width=.8bp] (2,-69)--++(12,0);
+\draw[r4,mark repeat=1,mark phase=1,mark size=1.5bp] plot coordinates {(8,-69)};
+\node[key,anchor=west] at (17,-69) {\lng{Vessel + nearest}{본선 우선·최단 이동}};
+\node[key,anchor=east] at (132,-69) {26.53};
+\node[key,anchor=east] at (169,-69) {54.18};
+\node[key,anchor=east] at (208,-69) {201.42};
+\draw[r5,line width=.8bp] (2,-78)--++(12,0);
+\draw[r5,mark repeat=1,mark phase=1,mark size=1.5bp] plot coordinates {(8,-78)};
+\node[key,anchor=west] at (17,-78) {\lng{One-way}{단방향}};
+\node[key,anchor=east] at (132,-78) {26.67};
+\node[key,anchor=east] at (169,-78) {47.03};
+\node[key,anchor=east] at (208,-78) {197.34};
+\draw[r6,line width=.8bp] (2,-87)--++(12,0);
+\draw[r6,mark repeat=1,mark phase=1,mark size=1.5bp] plot coordinates {(8,-87)};
+\node[key,anchor=west] at (17,-87) {\lng{Distance and wait}{거리·대기}};
+\node[key,anchor=east] at (132,-87) {26.32};
+\node[key,anchor=east] at (169,-87) {53.85};
+\node[key,anchor=east] at (208,-87) {231.79};
 \end{tikzpicture}
