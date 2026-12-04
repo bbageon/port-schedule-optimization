@@ -10,7 +10,6 @@
 
 | ID | Epic | Title | Priority | Note |
 |---|---|---|---|---|
-| YR-332-cp | RL | **본선을 지킨 뒤 트럭을 줄이는 순위로 같은 입력 재학습** | 🟠 | cn에서 '둘 중 큰 변화율' 순위가 늘 본선 값으로 정해져 트럭 이득이 샜다. 이번에는 본선이 규칙보다 늦지 않은 후보를 앞에 두고 그 안에서 트럭이 짧은 순으로 매긴다(실행 가능 우선). 출발·입력·흔들기·판정은 cn과 같게 두고 순위 한 축만 바꾼다. 착수 전 사용자 승인과 사전등록이 필요하다. [spec](../docs/dashboard-task-specs/YR-332-cp-ship-guard-ranking.md) |
 | YR-332-cm | Exp | **개발 월의 본선 손실(+1.57시간/척)을 컨테이너 작업부터 추적** | 🟡 | 반입·반출·양하·적하의 건당 대기와 서비스, 안벽 멈춤과 선박 완료를 연결한다. 같은 상태에서 첫 배차를 바꿔 원인을 확인한다. [측정 설계](../docs/dashboard-task-specs/YR-332-cm-month-vessel-loss.md) |
 | YR-332-cf | Sim | **한 달 입력 보정 경로 — 여러 상자 방문·실제 예약 오차·반출 비율·본선 시작 지연** | ⚪ | ca 할 일 1·2에서 분리(11/30). build_month에 하루 단위 수요·정보 보정을 선택형으로 연결하고 전후 입력 통계를 낸다. 기존 결과와 비교가 끊겨 사용자 확인 뒤 착수, 학습 축보다 뒤. [spec](../docs/dashboard-task-specs/YR-332-cf-month-input-calibration.md) |
 | YR-332-by | Exp | **예정시각 실험 종료 후 트럭·본선 우선 선택의 이득 대조** | 🟠 | 고정한 네 날짜의 첫 불일치를 재현해 30분 안과 최종 완료의 차이를 확인한다. 종료 후 자동 검토 대기. [3일 작동 검산](../../outputs/reports/yr332_port_decision_review/check/review.json) · [검토 기준](../docs/dashboard-task-specs/YR-332-by-port-decision-review.md) |
