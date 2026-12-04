@@ -54,28 +54,28 @@ We based the simulated terminal in Fig.~\ref{fig:layout}(a) on the layout studie
 
 We used Hanjin New Port's crane specifications for the ten-row width and six-tier stacking limit\cite{hjncscale} and distributed its reported 42 cranes evenly across 21 modeled blocks. We assumed a block length of 24 bays, as in the parallel layout studied by Shinoda et al.\cite{shinoda2018}. Figure~\ref{fig:layout}(b) shows the 646 containers in the illustrated block's synthetic inventory at the start of test month~A.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
 \begin{minipage}{.95\columnwidth}
-\raggedright\sffamily\footnotesize
-(a) Terminal layout\par\smallskip
-\includegraphics[width=\linewidth]{figures/terminal-layout.pdf}\par\medskip
-(b) Yard block layout\par\smallskip
-\includegraphics[width=\linewidth]{figures/yard-block.pdf}
+\centering\sffamily\footnotesize
+\includegraphics[width=\linewidth]{figures/terminal-layout.pdf}\par\smallskip
+(a) Terminal layout\par\medskip
+\includegraphics[width=\linewidth]{figures/yard-block.pdf}\par\smallskip
+(b) Yard block layout
 \end{minipage}
 \caption{Terminal and yard block layouts}\label{fig:layout}
 \end{figure}
 
 The timing of truck arrivals affects gate and yard queues\cite{chen2011}, and the probability of import pickup varies by time of day\cite{kourounioti2018}. To represent demand throughout the day and concentrations of arrivals within it, we combined a constant arrival rate with three Gaussian components centered in the morning, afternoon and evening. We sampled individual gate-entry times from the resulting 24-hour profile.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
 \begin{minipage}{.95\columnwidth}
-\raggedright\sffamily\footnotesize
-(a) Truck gate entries by daily demand\par\smallskip
-\includegraphics[width=\linewidth]{figures/truck-entries.pdf}\par\medskip
-(b) Scheduled discharge and loading moves\par\smallskip
-\includegraphics[width=\linewidth]{figures/quay-workload.pdf}
+\centering\sffamily\footnotesize
+\includegraphics[width=\linewidth]{figures/truck-entries.pdf}\par\smallskip
+(a) Truck gate entries by daily demand\par\medskip
+\includegraphics[width=\linewidth]{figures/quay-workload.pdf}\par\smallskip
+(b) Scheduled discharge and loading moves
 \end{minipage}
 \caption{Hourly truck and vessel demand}\label{fig:demand}
 \end{figure}
@@ -115,26 +115,18 @@ Summing both intervals in minutes over the completed schedule gives the training
 \end{equation}
 One vessel-minute receives the same weight as 67 truck-minutes. The Korea Maritime Institute estimated a daily charter cost of KRW 63.87 million for a representative 6,800-TEU vessel at Busan New Port\cite{kmi2023}, equivalent to KRW 2,661,250 per hour. The truck waiting provision specifies KRW 20,000 per additional half hour after a one-hour threshold\cite{molit2026}. Dividing the hourly vessel reference by KRW 40,000 and rounding gives 67. We fixed this weight for all elapsed minutes before training. Equation~\eqref{eq:weighted} measures weighted minutes. Actual payments depend on the contract and time eligible for compensation.
 
-\subsection{Comparing dispatch strategies and selecting a training guide}
-We replayed one day at each of three demand levels using seven rules and five network settings (an initial network and four training variants). Three initializations per setting gave 21 rule runs and 45 network runs. In Fig.~\ref{fig:rules}(a), each line connects one strategy's daily mean gate-to-exit dwell across the three demand levels. The rule and network panels share both scales. Each network point averages three runs. Panel (b) groups visits by gate-entry hour for each rule. All methods used the 24-minute waiting promotion. Unfinished visits contributed elapsed time only up to midnight.
-
-\begin{figure*}[t]
-\centering\resizebox{\textwidth}{!}{\input{figures/classical-rules}}
-\caption{Truck dwell by dispatch strategy and demand level}
-\label{fig:rules}
-\end{figure*}
-
-Shortest processing time (SPT) yielded the lowest daily means at 3,500, 7,500 and 15,000 orders (22.84, 44.72 and 154.30 min). A legacy SPT implementation gave the same means. At 15,000 orders, the lowest network mean was 187.59 min (pointwise cost). Some individual networks improved on SPT at the two lower volumes, but no setting did so on average. We therefore used the shortest-job choice as the guide. Pretraining and monthly tests omitted the 24-minute promotion. Monthly truck times cover every visit through its final yard job.
+\subsection{Selection of the pretraining guide}
+We replayed the same day at each of three demand levels using seven rules and five neural settings (an initial network and four training variants). Each setting had three initializations, yielding 21 rule runs and 45 network runs. We compared mean gate-to-exit dwell per admitted visit, counting unfinished visits up to midnight. All methods used the same 24-minute waiting promotion. The rule with the lowest daily mean at all three levels supplied the pretraining labels (Sec.~\ref{subsec:screen}). Pretraining and monthly tests omitted the promotion. Monthly truck times cover every visit through its final yard job.
 
 Let \(\mathcal F(s)\) be the feasible pairs in state \(s\), and let \(f_\theta(s,a)\) be the score for pair \(a\) under weights \(\theta\). At a decision epoch, the policy chooses
 \begin{equation}
  a^\star \in \arg\max_{a\in\mathcal F(s)} f_\theta(s,a).
  \label{eq:dispatch}
 \end{equation}
-The pretraining label was \(a_g(s)=\arg\min_{a\in\mathcal F(s)} d(a)\), where \(d\) is planned duration capped at one hour, with ties resolved by candidate index. We minimized the mean negative log probability of the guide's choice over feasible pairs\cite{imitation2018}. Agreement on 20,286 held-out decisions rose from 34.1\% to 98.1\%. The network scores ten features per pair using 32-dimensional embeddings and two four-head attention layers.
+The pretraining label was \(a_g(s)=\arg\min_{a\in\mathcal F(s)} d(a)\), where \(d\) is planned duration capped at one hour, with ties resolved by candidate index. We minimized the mean negative log probability of the guide's choice over feasible pairs\cite{imitation2018}. The network scores ten features per pair using 32-dimensional embeddings and two four-head attention layers.
 
 \subsection{Policy search on shared schedules}
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering\input{figures/policy-learning}
 \caption{Yard crane dispatch and policy training}
 \label{fig:loops}
@@ -166,18 +158,34 @@ Equation~\eqref{eq:weighted} permits small time savings across many truck visits
 For an identical completed workload, \(J<0\) requires both means to fall. Lower scores rank higher, weighted cost breaks ties, and stopped or incomplete candidates share the lowest rank. The follow-up started from generation 16 and ran for another 16 generations using the monthly demand mix. Both means had to fall on the development month before evaluation on three newly reserved months.
 
 \section{Results and Discussion}
-\subsection{From rule-guided pretraining to the trained policy}
-Figure~\ref{fig:validation}(a) tracks one training run on two fixed three-day validation schedules\cite{zhang2020,salimans2017}. Generation zero denotes the rule-guided starting policy. Panel (b) reports the final policy on three separate 30-day tests. Both panels show \(100(C_{\rm policy}/C_{\rm SPT}-1)\).
+\subsection{Dispatch performance by demand}\label{subsec:screen}
+Shortest processing time (SPT) yielded the lowest daily mean dwell among the seven rules at 3,500, 7,500 and 15,000 orders: 22.84, 44.72 and 154.30 min per visit (Fig.~\ref{fig:rules}). A legacy implementation gave the same means.
 
-\begin{figure}[!htb]
-\centering
-\resizebox{\linewidth}{!}{\input{figures/validation-cost}}
-\caption{Weighted cost during training and on held-out months}
-\label{fig:validation}
-\par\smallskip
-\begin{minipage}{\linewidth}\normalsize
-Initially, costs were 0.25\% and 1.38\% below SPT. Both fell further by generation 16. Across the two schedules combined, savings rose from 0.88\% to 8.26\%.
-\end{minipage}
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/classical-rules}}
+\caption{Truck dwell by daily demand under seven dispatch rules}\label{fig:rules}
+\end{figure}
+
+Figure~\ref{fig:networks} compares the five early network settings with SPT on the same days. At 15,000 orders, even the lowest network mean (187.59 min for pointwise cost) exceeded SPT by 33.28 min using unrounded means. Some individual networks improved on SPT at the two lower volumes, but no setting did so on average. These results motivated the choice of SPT as the pretraining guide.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/network-screen}}
+\caption{Truck dwell under early neural policies and shortest processing time}\label{fig:networks}
+\end{figure}
+
+The daily means conceal variation by arrival hour (Fig.~\ref{fig:hourly}). At 15,000 orders, visits entering from 16:00 to 17:00 averaged 166.39 min under SPT and 395.46 min under arrival order. Midnight censoring shortens the observation window for late arrivals.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/hourly-cohorts}}
+\caption{Mean truck dwell by gate-entry hour}\label{fig:hourly}
+\end{figure}
+
+\subsection{Rule-guided initialization and policy search}
+After pretraining, agreement with SPT rose from 34.1\% to 98.1\% on 20,286 held-out decisions. Figure~\ref{fig:validation} tracks weighted cost at four-generation intervals on two fixed three-day schedules\cite{zhang2020,salimans2017}. Relative to SPT, pooled savings increased from 0.88\% at initialization to 8.26\% at generation 16.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/validation-cost}}
+\caption{Weighted cost over training generations on two validation schedules}\label{fig:validation}
 \end{figure}
 
 \begin{table}[htbp]
@@ -198,26 +206,34 @@ Generation 16 & 85.01 & 32.88 & \(-8.63\%\)\\\bottomrule
 On the development month, the 30-minute and one-hour PPO policies exceeded SPT's cost by 5.52\% and 11.95\% (Table~\ref{tab:development}). The guided network went from 0.10\% above SPT to 8.63\% below it. Initialization and training data also differed across algorithms.
 
 \subsection{Performance on three held-out months}
-\begin{table*}[t]
-\caption{Paired results on the three held-out months. Each time column reports the mean for the same workload. The last column counts days on which the trained policy had a lower daily mean truck turn time than SPT.}
-\label{tab:months}
-\centering\small
-\begin{tabular}{@{}crrrrrrrr@{}}\toprule
- & & & \multicolumn{2}{c}{Truck (min/visit)} & \multicolumn{2}{c}{Vessel (h/call)} & Weighted & Truck days\\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Month & Visits & Calls & SPT & Trained & SPT & Trained & cost change & improved\\\midrule
-A & 193,000 & 94 & 74.84 & 63.61 & 29.07 & 30.03 & \(-7.09\%\) & 28/28\\
-B & 181,500 & 99 & 107.38 & 97.04 & 30.28 & 31.14 & \(-4.86\%\) & 23/28\\
-C & 208,500 & 100 & 103.75 & 89.04 & 31.39 & 33.84 & \(-6.08\%\) & 25/28\\\bottomrule
+\begin{table}[tbp]
+\caption{Paired results on three held-out months}\label{tab:months}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Measure & A & B & C\\\midrule
+Truck visits & 193,000 & 181,500 & 208,500\\
+Vessel calls & 94 & 99 & 100\\
+Truck (min/visit), SPT & 74.84 & 107.38 & 103.75\\
+Truck (min/visit), trained & 63.61 & 97.04 & 89.04\\
+Vessel (h/call), SPT & 29.07 & 30.28 & 31.39\\
+Vessel (h/call), trained & 30.03 & 31.14 & 33.84\\
+Cost change (\%) & $-7.09$ & $-4.86$ & $-6.08$\\
+Days with faster trucks & 28/28 & 23/28 & 25/28\\\bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
-All four policies completed all 583,000 truck visits and 293 vessel calls across the three held-out months. The trained highest-score policy met the registered criterion in each month (Table~\ref{tab:months}). Relative to the imitation policy, it also reduced weighted cost by 6.90\%, 4.62\%, and 5.81\% in months A, B, and C. Learning therefore improved on its starting point on each of these inputs.
+All four policies completed 583,000 truck visits and 293 vessel calls (Table~\ref{tab:months}). The trained highest-score policy met the registered criterion in every month. Weighted cost fell by 7.09\%, 4.86\% and 6.08\% relative to SPT (Fig.~\ref{fig:heldout}), and by 6.90\%, 4.62\% and 5.81\% relative to the guided starting policy.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/held-out-cost}}
+\caption{Weighted cost change on the three held-out months}\label{fig:heldout}
+\end{figure}
+
 
 Unrounded differences give truck savings of 11.23, 10.34 and 14.72 minutes per visit in months A, B and C. Vessel time rose by 0.96, 0.87 and 2.46 hours per call. Sampling actions from the same trained network raised month C cost 103.27\% above SPT.
 
 \subsection{Changes by job type and daily demand}
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering\input{figures/work-types}
 \caption{Change in time from SPT by job type}
 \label{fig:types}
