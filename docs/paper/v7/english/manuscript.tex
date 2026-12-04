@@ -66,7 +66,7 @@ We used Hanjin New Port's crane specifications for the ten-row width and six-tie
 \caption{Terminal and yard block layouts}\label{fig:layout}
 \end{figure}
 
-Figure~\ref{fig:demand}(a) gives hourly gate entries on days~1, 4 and~2 of month~A (3,500, 7,500 and 15,000 visits, respectively). Figure~\ref{fig:demand}(b) gives the scheduled discharge and loading moves on day~4. From 14:00 to 15:00, 580 trucks entered and 166 discharge and 222 loading moves were scheduled. Discharged containers become eligible for dispatch upon arrival at the block.
+The timing of truck arrivals affects gate and yard queues\cite{chen2011}, and the probability of import pickup varies by time of day\cite{kourounioti2018}. To represent demand throughout the day and concentrations of arrivals within it, we combined a constant arrival rate with three Gaussian components centered in the morning, afternoon and evening. We sampled individual gate-entry times from the resulting 24-hour profile.
 
 \begin{figure}[htbp]
 \centering
@@ -80,7 +80,9 @@ Figure~\ref{fig:demand}(a) gives hourly gate entries on days~1, 4 and~2 of month
 \caption{Hourly truck and vessel demand}\label{fig:demand}
 \end{figure}
 
-We varied truck arrivals by hour\cite{chen2011,kourounioti2018} and vessel workload by call size\cite{veenstra2024}. Planned container flows at each block determined which quay crane streams would discharge or load. Table~\ref{tab:environment} gives the simulation settings and the reference crane productivity rates\cite{toolkit2007,wbguide2026}.
+Chamchang and Niyomdecha compared gate waiting times under progressively higher truck arrival rates\cite{chamchang2021}. To test how dispatch policies respond to increasing demand, we held the relative hourly profile and yard crane capacity fixed and varied daily truck volume across five levels (Table~\ref{tab:environment}). Figure~\ref{fig:demand}(a) shows the resulting hourly entries for three of these levels.
+
+Veenstra and de Waal showed how larger container exchanges per vessel call can concentrate quay crane workload\cite{veenstra2024}. We assigned move counts and quay cranes by vessel class and scheduled each crane's moves from its planned start time. Figure~\ref{fig:demand}(b) aggregates these scheduled moves by hour and direction for an example day. Planned block flows determined the discharge or loading assignments. Discharged containers became eligible for yard dispatch upon arrival at the block.
 
 \begin{table}[htbp]
 \caption{Simulation settings and rationale}
@@ -89,7 +91,7 @@ We varied truck arrivals by hour\cite{chen2011,kourounioti2018} and vessel workl
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.42\columnwidth}>{\raggedright\arraybackslash}p{.55\columnwidth}@{}}\toprule
 Experimental setting & Rationale and source\\\midrule
 21 parallel blocks, two yard cranes per block & Fixed capacity. HJNC reports 21 blocks and 42 cranes\cite{hjncscale}. Equal allocation is assumed.\\
-3,500--15,000 trucks/day. Peaks: 10, 15, 21 h & Scale a baseline plus three Gaussian peaks to vary volume at fixed shape\cite{chen2011,kourounioti2018}.\\
+Daily visits: 3,500, 5,000, 7,500, 12,500, 15,000 & Assumed component centers: 10:00, 15:00, 21:00. Hourly shares and crane capacity fixed across levels.\\
 Two small calls and one medium daily. Large call probability 0.30 & Vary call size\cite{veenstra2024}: 2/4/6 quay cranes, 450--900/1,125--2,250/2,100--4,200 moves.\\
 27.5 planned moves/h per crane (131 s/move) & Midpoint of 25--30 gross moves/h\cite{toolkit2007}. The 2025 gross mean including delays was 23.5\cite{wbguide2026}.\\
 1-day rule screen, 3-day training, 30-day tests & Compare rules, train across days and retain backlog. Days 2--29 form four weekly summaries.\\\bottomrule
