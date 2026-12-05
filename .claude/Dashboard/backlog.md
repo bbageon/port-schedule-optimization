@@ -10,6 +10,8 @@
 
 | ID | Epic | Title | Priority | Note |
 |---|---|---|---|---|
+| YR-332-cq | Docs | **논문 보강 — 새 실험 없이 기존 기록으로 심사 약점 보완** | 🟠 | 제목에 진화 전략을 명시하고, 물량별 효과와 맞바꿈 곡선·경계 가중치를 넣는다. 트럭 우선 규칙 비교와 PPO 실패 근거도 보강한다. 모두 기존 기록으로 한다. [spec](../docs/dashboard-task-specs/YR-332-cq-paper-strengthening.md) |
+| YR-332-cr | RL | **주 결과 재현 — 다른 시드로 1차 학습을 다시 하고 예약 달에서 평가** | 🟠 | 주 결과가 학습 1회뿐이라는 약점을 메운다. cj와 같은 설정에서 시드만 바꿔 1~2회 다시 학습하고, 쓰지 않은 예약 달 3개에서 평가한다. 착수 전 승인과 사전등록이 필요하다. [spec](../docs/dashboard-task-specs/YR-332-cr-main-result-replication.md) |
 | YR-332-cm | Exp | **개발 월의 본선 손실(+1.57시간/척)을 컨테이너 작업부터 추적** | 🟡 | 반입·반출·양하·적하의 건당 대기와 서비스, 안벽 멈춤과 선박 완료를 연결한다. 같은 상태에서 첫 배차를 바꿔 원인을 확인한다. [측정 설계](../docs/dashboard-task-specs/YR-332-cm-month-vessel-loss.md) |
 | YR-332-cf | Sim | **한 달 입력 보정 경로 — 여러 상자 방문·실제 예약 오차·반출 비율·본선 시작 지연** | ⚪ | ca 할 일 1·2에서 분리(11/30). build_month에 하루 단위 수요·정보 보정을 선택형으로 연결하고 전후 입력 통계를 낸다. 기존 결과와 비교가 끊겨 사용자 확인 뒤 착수, 학습 축보다 뒤. [spec](../docs/dashboard-task-specs/YR-332-cf-month-input-calibration.md) |
 | YR-332-by | Exp | **예정시각 실험 종료 후 트럭·본선 우선 선택의 이득 대조** | 🟠 | 고정한 네 날짜의 첫 불일치를 재현해 30분 안과 최종 완료의 차이를 확인한다. 종료 후 자동 검토 대기. [3일 작동 검산](../../outputs/reports/yr332_port_decision_review/check/review.json) · [검토 기준](../docs/dashboard-task-specs/YR-332-by-port-decision-review.md) |
