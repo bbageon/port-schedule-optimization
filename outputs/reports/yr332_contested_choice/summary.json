@@ -1,0 +1,500 @@
+{
+  "definition": "YR-332-cm (12/05 addition): when a crane can serve either a vessel job or an external-truck job, does the policy change",
+  "policies": {
+    "cj": {
+      "all": {
+        "steps": 101938,
+        "policy_vessel": 0.5420942141301576,
+        "rule_vessel": 0.8176244383841158,
+        "same_as_rule": 0.680344915536895,
+        "slack_at_cap": 0.7790225431144421
+      },
+      "heavy_days": {
+        "steps": 35774,
+        "policy_vessel": 0.3432660591491027,
+        "rule_vessel": 0.8078492760105104,
+        "same_as_rule": 0.48032090344943257,
+        "slack_at_cap": 0.7048974115279253
+      },
+      "by_load": {
+        "None": {
+          "steps": 8,
+          "policy_vessel": 0.125,
+          "rule_vessel": 0.625,
+          "same_as_rule": 0.5,
+          "slack_at_cap": 0.375
+        },
+        "3500": {
+          "steps": 20380,
+          "policy_vessel": 0.6809617271835132,
+          "rule_vessel": 0.8394995093228655,
+          "same_as_rule": 0.8047105004906772,
+          "slack_at_cap": 0.7821884200196271
+        },
+        "5000": {
+          "steps": 28081,
+          "policy_vessel": 0.6656101990669848,
+          "rule_vessel": 0.8265731277376162,
+          "same_as_rule": 0.8012535166126562,
+          "slack_at_cap": 0.8158185249813041
+        },
+        "7500": {
+          "steps": 17695,
+          "policy_vessel": 0.5883017801638881,
+          "rule_vessel": 0.7980785532636337,
+          "same_as_rule": 0.7497033060186493,
+          "slack_at_cap": 0.8670245832155976
+        },
+        "12500": {
+          "steps": 18207,
+          "policy_vessel": 0.41775141429120666,
+          "rule_vessel": 0.8567034657000054,
+          "same_as_rule": 0.53177349371121,
+          "slack_at_cap": 0.808974570220245
+        },
+        "15000": {
+          "steps": 17567,
+          "policy_vessel": 0.2660670575510901,
+          "rule_vessel": 0.7572152331075311,
+          "same_as_rule": 0.4269937951841521,
+          "slack_at_cap": 0.5970285193829339
+        }
+      },
+      "by_slack": {
+        "late 1h+": {
+          "steps": 15639,
+          "policy_vessel": 0.5307244708740968,
+          "rule_vessel": 0.756570113178592,
+          "same_as_rule": 0.6621906771532706,
+          "slack_at_cap": 0.0
+        },
+        "late 0-1h": {
+          "steps": 2098,
+          "policy_vessel": 0.6010486177311726,
+          "rule_vessel": 0.8236415633937083,
+          "same_as_rule": 0.713536701620591,
+          "slack_at_cap": 0.0
+        },
+        "spare 0-1h": {
+          "steps": 2203,
+          "policy_vessel": 0.5242850658193373,
+          "rule_vessel": 0.8542896050839764,
+          "same_as_rule": 0.6150703586019065,
+          "slack_at_cap": 0.0
+        },
+        "spare 1-2h": {
+          "steps": 2586,
+          "policy_vessel": 0.45707656612529,
+          "rule_vessel": 0.8592420726991493,
+          "same_as_rule": 0.5595514307811291,
+          "slack_at_cap": 0.0
+        },
+        "cap (2h+)": {
+          "steps": 79412,
+          "policy_vessel": 0.5460383821084974,
+          "rule_vessel": 0.8271168085427895,
+          "same_as_rule": 0.6887875887775148,
+          "slack_at_cap": 1.0
+        }
+      },
+      "by_queue": {
+        "0-4": {
+          "steps": 9748,
+          "policy_vessel": 0.776364382437423,
+          "rule_vessel": 0.856791136643414,
+          "same_as_rule": 0.8837710299548626,
+          "slack_at_cap": 0.9598892080426754
+        },
+        "5-9": {
+          "steps": 14079,
+          "policy_vessel": 0.7288159670431139,
+          "rule_vessel": 0.8440230129980822,
+          "same_as_rule": 0.8533276511115846,
+          "slack_at_cap": 0.9296825058597912
+        },
+        "10-19": {
+          "steps": 20006,
+          "policy_vessel": 0.6400079976007198,
+          "rule_vessel": 0.7966610016994902,
+          "same_as_rule": 0.8085074477656703,
+          "slack_at_cap": 0.8742877136858942
+        },
+        "20+": {
+          "steps": 58105,
+          "policy_vessel": 0.42383615867825486,
+          "rule_vessel": 0.8118750537819465,
+          "same_as_rule": 0.5601755442732983,
+          "slack_at_cap": 0.6793735478874452
+        }
+      },
+      "heavy_by_slack": {
+        "late 1h+": {
+          "steps": 6311,
+          "policy_vessel": 0.3199176041831722,
+          "rule_vessel": 0.6456979876406275,
+          "same_as_rule": 0.5160830296308033,
+          "slack_at_cap": 0.0
+        },
+        "late 0-1h": {
+          "steps": 1103,
+          "policy_vessel": 0.44514959202175886,
+          "rule_vessel": 0.7379873073436083,
+          "same_as_rule": 0.6246600181323663,
+          "slack_at_cap": 0.0
+        },
+        "spare 0-1h": {
+          "steps": 1420,
+          "policy_vessel": 0.3929577464788732,
+          "rule_vessel": 0.8098591549295775,
+          "same_as_rule": 0.5176056338028169,
+          "slack_at_cap": 0.0
+        },
+        "spare 1-2h": {
+          "steps": 1723,
+          "policy_vessel": 0.3255948926291352,
+          "rule_vessel": 0.8456181079512478,
+          "same_as_rule": 0.4347069065583285,
+          "slack_at_cap": 0.0
+        },
+        "cap (2h+)": {
+          "steps": 25217,
+          "policy_vessel": 0.34306221993099895,
+          "rule_vessel": 0.8487924812626403,
+          "same_as_rule": 0.46607447356941745,
+          "slack_at_cap": 1.0
+        }
+      }
+    },
+    "cp": {
+      "all": {
+        "steps": 99655,
+        "policy_vessel": 0.5941799207265065,
+        "rule_vessel": 0.7847072399779238,
+        "same_as_rule": 0.7374642516682555,
+        "slack_at_cap": 0.8024484471426421
+      },
+      "heavy_days": {
+        "steps": 32700,
+        "policy_vessel": 0.43636085626911314,
+        "rule_vessel": 0.7674923547400612,
+        "same_as_rule": 0.5788073394495413,
+        "slack_at_cap": 0.7330886850152906
+      },
+      "by_load": {
+        "None": {
+          "steps": 7,
+          "policy_vessel": 0.2857142857142857,
+          "rule_vessel": 1.0,
+          "same_as_rule": 0.2857142857142857,
+          "slack_at_cap": 0.7142857142857143
+        },
+        "3500": {
+          "steps": 20549,
+          "policy_vessel": 0.696676237286486,
+          "rule_vessel": 0.8010608788748844,
+          "same_as_rule": 0.8233977322497446,
+          "slack_at_cap": 0.7900627767774587
+        },
+        "5000": {
+          "steps": 28534,
+          "policy_vessel": 0.6924370925912946,
+          "rule_vessel": 0.8010443681222401,
+          "same_as_rule": 0.8305530244620453,
+          "slack_at_cap": 0.8383332165136329
+        },
+        "7500": {
+          "steps": 17865,
+          "policy_vessel": 0.6083403302546879,
+          "rule_vessel": 0.7712286593898685,
+          "same_as_rule": 0.7805205709487826,
+          "slack_at_cap": 0.8863699972012314
+        },
+        "12500": {
+          "steps": 16420,
+          "policy_vessel": 0.5406820950060901,
+          "rule_vessel": 0.7942143727161998,
+          "same_as_rule": 0.6781973203410475,
+          "slack_at_cap": 0.8246650426309379
+        },
+        "15000": {
+          "steps": 16280,
+          "policy_vessel": 0.3311425061425061,
+          "rule_vessel": 0.7405405405405405,
+          "same_as_rule": 0.47856265356265354,
+          "slack_at_cap": 0.6407248157248158
+        }
+      },
+      "by_slack": {
+        "late 1h+": {
+          "steps": 13300,
+          "policy_vessel": 0.4996240601503759,
+          "rule_vessel": 0.6873684210526316,
+          "same_as_rule": 0.6664661654135339,
+          "slack_at_cap": 0.0
+        },
+        "late 0-1h": {
+          "steps": 1999,
+          "policy_vessel": 0.5907953976988495,
+          "rule_vessel": 0.7958979489744873,
+          "same_as_rule": 0.7098549274637319,
+          "slack_at_cap": 0.0
+        },
+        "spare 0-1h": {
+          "steps": 2090,
+          "policy_vessel": 0.6210526315789474,
+          "rule_vessel": 0.8033492822966507,
+          "same_as_rule": 0.7363636363636363,
+          "slack_at_cap": 0.0
+        },
+        "spare 1-2h": {
+          "steps": 2298,
+          "policy_vessel": 0.581810269799826,
+          "rule_vessel": 0.820278503046127,
+          "same_as_rule": 0.6914708442123586,
+          "slack_at_cap": 0.0
+        },
+        "cap (2h+)": {
+          "steps": 79968,
+          "policy_vessel": 0.6096438575430172,
+          "rule_vessel": 0.7991071428571429,
+          "same_as_rule": 0.751313025210084,
+          "slack_at_cap": 1.0
+        }
+      },
+      "by_queue": {
+        "0-4": {
+          "steps": 9409,
+          "policy_vessel": 0.817408863853757,
+          "rule_vessel": 0.8447231374216176,
+          "same_as_rule": 0.9025401211605909,
+          "slack_at_cap": 0.970241258369646
+        },
+        "5-9": {
+          "steps": 13961,
+          "policy_vessel": 0.7508058162022778,
+          "rule_vessel": 0.8078934173769787,
+          "same_as_rule": 0.8736480194828451,
+          "slack_at_cap": 0.9459924074206719
+        },
+        "10-19": {
+          "steps": 19672,
+          "policy_vessel": 0.6776128507523383,
+          "rule_vessel": 0.7700793005286702,
+          "same_as_rule": 0.8399247661651078,
+          "slack_at_cap": 0.8768808458723059
+        },
+        "20+": {
+          "steps": 56613,
+          "policy_vessel": 0.48946355077455705,
+          "rule_vessel": 0.774097822055005,
+          "same_as_rule": 0.6408422093865367,
+          "slack_at_cap": 0.7132990655856428
+        }
+      },
+      "heavy_by_slack": {
+        "late 1h+": {
+          "steps": 5409,
+          "policy_vessel": 0.30097984840081343,
+          "rule_vessel": 0.5731188759474949,
+          "same_as_rule": 0.48715104455537067,
+          "slack_at_cap": 0.0
+        },
+        "late 0-1h": {
+          "steps": 964,
+          "policy_vessel": 0.43568464730290457,
+          "rule_vessel": 0.6970954356846473,
+          "same_as_rule": 0.6203319502074689,
+          "slack_at_cap": 0.0
+        },
+        "spare 0-1h": {
+          "steps": 1028,
+          "policy_vessel": 0.44455252918287935,
+          "rule_vessel": 0.708171206225681,
+          "same_as_rule": 0.6410505836575876,
+          "slack_at_cap": 0.0
+        },
+        "spare 1-2h": {
+          "steps": 1327,
+          "policy_vessel": 0.4566691785983421,
+          "rule_vessel": 0.7739261492087415,
+          "same_as_rule": 0.6028636021100227,
+          "slack_at_cap": 0.0
+        },
+        "cap (2h+)": {
+          "steps": 23972,
+          "policy_vessel": 0.46545970298681794,
+          "rule_vessel": 0.8163690972801602,
+          "same_as_rule": 0.5938177874186551,
+          "slack_at_cap": 1.0
+        }
+      }
+    },
+    "cn": {
+      "all": {
+        "steps": 98661,
+        "policy_vessel": 0.6479865397674867,
+        "rule_vessel": 0.7003577908190673,
+        "same_as_rule": 0.7940219539635722,
+        "slack_at_cap": 0.8432714041009112
+      },
+      "heavy_days": {
+        "steps": 29894,
+        "policy_vessel": 0.5445574362748378,
+        "rule_vessel": 0.6387569411922125,
+        "same_as_rule": 0.7136883655583061,
+        "slack_at_cap": 0.7616913092928347
+      },
+      "by_load": {
+        "None": {
+          "steps": 4,
+          "policy_vessel": 0.5,
+          "rule_vessel": 1.0,
+          "same_as_rule": 0.5,
+          "slack_at_cap": 0.75
+        },
+        "3500": {
+          "steps": 22262,
+          "policy_vessel": 0.7175455933878357,
+          "rule_vessel": 0.7638576947264397,
+          "same_as_rule": 0.8374809091725811,
+          "slack_at_cap": 0.8240499505884467
+        },
+        "5000": {
+          "steps": 28917,
+          "policy_vessel": 0.7076806031054397,
+          "rule_vessel": 0.7366946778711485,
+          "same_as_rule": 0.8378116678770273,
+          "slack_at_cap": 0.8867102396514162
+        },
+        "7500": {
+          "steps": 17584,
+          "policy_vessel": 0.6376251137397634,
+          "rule_vessel": 0.6648657870791629,
+          "same_as_rule": 0.8036282984531392,
+          "slack_at_cap": 0.9348839854413102
+        },
+        "12500": {
+          "steps": 14915,
+          "policy_vessel": 0.6478042239356353,
+          "rule_vessel": 0.7027153871940999,
+          "same_as_rule": 0.7858531679517264,
+          "slack_at_cap": 0.8258129399932953
+        },
+        "15000": {
+          "steps": 14979,
+          "policy_vessel": 0.4417517858335002,
+          "rule_vessel": 0.5750717671406635,
+          "same_as_rule": 0.6418318979905201,
+          "slack_at_cap": 0.6978436477735497
+        }
+      },
+      "by_slack": {
+        "late 1h+": {
+          "steps": 10191,
+          "policy_vessel": 0.473260720243352,
+          "rule_vessel": 0.5517613580610342,
+          "same_as_rule": 0.720341477774507,
+          "slack_at_cap": 0.0
+        },
+        "late 0-1h": {
+          "steps": 1508,
+          "policy_vessel": 0.5377984084880637,
+          "rule_vessel": 0.6644562334217506,
+          "same_as_rule": 0.6863395225464191,
+          "slack_at_cap": 0.0
+        },
+        "spare 0-1h": {
+          "steps": 1740,
+          "policy_vessel": 0.578735632183908,
+          "rule_vessel": 0.7275862068965517,
+          "same_as_rule": 0.7235632183908046,
+          "slack_at_cap": 0.0
+        },
+        "spare 1-2h": {
+          "steps": 2024,
+          "policy_vessel": 0.6225296442687747,
+          "rule_vessel": 0.7228260869565217,
+          "same_as_rule": 0.7564229249011858,
+          "slack_at_cap": 0.0
+        },
+        "cap (2h+)": {
+          "steps": 83198,
+          "policy_vessel": 0.673453688790596,
+          "rule_vessel": 0.7180941849563691,
+          "same_as_rule": 0.8073871968076156,
+          "slack_at_cap": 1.0
+        }
+      },
+      "by_queue": {
+        "0-4": {
+          "steps": 8919,
+          "policy_vessel": 0.8540195089135554,
+          "rule_vessel": 0.854580109877789,
+          "same_as_rule": 0.9206189034645139,
+          "slack_at_cap": 0.9755577979594124
+        },
+        "5-9": {
+          "steps": 12473,
+          "policy_vessel": 0.7917902669766697,
+          "rule_vessel": 0.8038964162591197,
+          "same_as_rule": 0.8936903712017958,
+          "slack_at_cap": 0.9486089954301291
+        },
+        "10-19": {
+          "steps": 18166,
+          "policy_vessel": 0.7034019597049433,
+          "rule_vessel": 0.721677859737972,
+          "same_as_rule": 0.8449851370692503,
+          "slack_at_cap": 0.9178685456347022
+        },
+        "20+": {
+          "steps": 59103,
+          "policy_vessel": 0.5695142378559463,
+          "rule_vessel": 0.6486811160177994,
+          "same_as_rule": 0.7382197181192156,
+          "slack_at_cap": 0.7781500093057881
+        }
+      },
+      "heavy_by_slack": {
+        "late 1h+": {
+          "steps": 4443,
+          "policy_vessel": 0.29642133693450373,
+          "rule_vessel": 0.3569660139545352,
+          "same_as_rule": 0.6018455998199415,
+          "slack_at_cap": 0.0
+        },
+        "late 0-1h": {
+          "steps": 862,
+          "policy_vessel": 0.4419953596287703,
+          "rule_vessel": 0.5672853828306265,
+          "same_as_rule": 0.5939675174013921,
+          "slack_at_cap": 0.0
+        },
+        "spare 0-1h": {
+          "steps": 872,
+          "policy_vessel": 0.40825688073394495,
+          "rule_vessel": 0.5848623853211009,
+          "same_as_rule": 0.6215596330275229,
+          "slack_at_cap": 0.0
+        },
+        "spare 1-2h": {
+          "steps": 947,
+          "policy_vessel": 0.4371700105596621,
+          "rule_vessel": 0.5638859556494192,
+          "same_as_rule": 0.6515311510031679,
+          "slack_at_cap": 0.0
+        },
+        "cap (2h+)": {
+          "steps": 22770,
+          "policy_vessel": 0.6065436978480456,
+          "rule_vessel": 0.7016249451032059,
+          "same_as_rule": 0.746157224418094,
+          "slack_at_cap": 1.0
+        }
+      }
+    }
+  },
+  "cap_share_rule": 0.5,
+  "heavy_day_cap_share_cj": 0.7048974115279253,
+  "decision": "register one added vessel-urgency input (slack saturated on heavy days)"
+}

@@ -10,6 +10,7 @@
 
 | ID | Epic | Title | Priority | Note |
 |---|---|---|---|---|
+| YR-332-ct | RL | **본선 긴급도 입력 한 칸 추가 — 안벽 크레인 멈춤 위험을 정책이 보게 하기** | 🔴 | cm 사전등록 규칙으로 등록했다. 지금 배 여유 입력은 대부분 상한에 붙어 배가 급한지 알려 주지 못한다. 현재 정보로 계산되는 멈춤 위험 하나를 더하고, cp와 같은 설정에서 입력만 바꿔 학습한다. 새 입력 가중치는 0에서 출발한다. 착수 전 승인과 사전등록이 필요하다. [spec](../docs/dashboard-task-specs/YR-332-ct-vessel-urgency-input.md) |
 | YR-332-cq | Docs | **논문 보강 — 새 실험 없이 기존 기록으로 심사 약점 보완** | 🟠 | 제목에 진화 전략을 명시하고, 물량별 효과와 맞바꿈 곡선·경계 가중치를 넣는다. 트럭 우선 규칙 비교와 PPO 실패 근거도 보강한다. 모두 기존 기록으로 한다. [spec](../docs/dashboard-task-specs/YR-332-cq-paper-strengthening.md) |
 | YR-332-cs | Exp | **혼잡도 고정 시험 — 물량 수준별로 학습 정책의 이득과 맞바꿈 재기** | 🟡 | 하루 물량을 다섯 수준으로 고정한 새 입력에서 규칙·출발 망·cj·cp·cn을 돌려, "언제 학습 정책이 이득인가"를 사전등록된 통제 시험으로 정한다. 학습은 하지 않는다. [spec](../docs/dashboard-task-specs/YR-332-cs-fixed-load-test.md) |
 | YR-332-cf | Sim | **한 달 입력 보정 경로 — 여러 상자 방문·실제 예약 오차·반출 비율·본선 시작 지연** | ⚪ | ca 할 일 1·2에서 분리(11/30). build_month에 하루 단위 수요·정보 보정을 선택형으로 연결하고 전후 입력 통계를 낸다. 기존 결과와 비교가 끊겨 사용자 확인 뒤 착수, 학습 축보다 뒤. [spec](../docs/dashboard-task-specs/YR-332-cf-month-input-calibration.md) |
