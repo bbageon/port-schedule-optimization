@@ -213,6 +213,27 @@ def summarize():
         print("reserved months:", report["reserved_months"]["verdicts"], report["reserved_months"]["final"])
 
 
+def reference():
+    """Report-only comparisons, never a verdict: every pair on every reserved month whatever the guards say,
+    and who left work unfinished. Added after the run (12/07) to explain guard failures; summary.json is unchanged."""
+    out = {}
+    for m in MONTHS:
+        arms = {a: read(OUT / "final" / f"{m}-{a}.json") for a in ARMS}
+        row = dict(unfinished={a: dict(trucks=r.get("unfinished_trucks"), ships=r.get("unfinished_ships"),
+                                       complete=r["complete"]) for a, r in arms.items()})
+        for a, b in (("rep", "rule"), ("cj", "rule"), ("rep", "cj")):
+            x, y = arms[a], arms[b]
+            ratios = [(x["days"][str(d)]["turn_min"] / x["days"][str(d)]["trucks"])
+                      / (y["days"][str(d)]["turn_min"] / y["days"][str(d)]["trucks"])
+                      for d in cfj.WINDOW if str(d) in x["days"] and str(d) in y["days"]]
+            row[f"{a}_vs_{b}"] = dict(**cfj.compare(x, y), max_daily_ratio=max(ratios))
+        out[str(m)] = row
+    save(OUT / "reference.json", out)
+    for m, row in out.items():
+        print(m, {k: (f"{100 * v['month_weighted_relative']:+.2f}%", v["days_lower"], v["verdict"])
+                  for k, v in row.items() if k != "unfinished"})
+
+
 def run_all(workers):
     seeds()
     est.inputs(workers)
@@ -228,7 +249,7 @@ def run_all(workers):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["seeds", "inputs", "build", "run", "train", "test", "final", "final-build",
-                                            "final-run", "all", "summarize"])
+                                            "final-run", "all", "summarize", "reference"])
     parser.add_argument("a", nargs="?")
     parser.add_argument("b", nargs="?")
     parser.add_argument("--workers", type=int, default=16)
@@ -255,5 +276,7 @@ if __name__ == "__main__":
         final_run(int(args.a), args.b)
     elif args.command == "all":
         run_all(args.workers)
+    elif args.command == "reference":
+        reference()
     else:
         summarize()
