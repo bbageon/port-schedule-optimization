@@ -33,6 +33,26 @@ def streams_of(month):
     return {r["key"]: r for r in rows}
 
 
+def slot_check(sim, jobs):
+    """Why a released store cannot be placed: free room by stack size class and find_slot per crane."""
+    stk, geom = sim.stacks, sim.stacks.geom
+    free = collections.Counter()
+    bays = sorted({b for cid in sim.fleet.ids() for b in range(sim.fleet.spec(cid).service_bay_min,
+                                                                sim.fleet.spec(cid).service_bay_max + 1)})
+    for bay in bays:
+        for row in range(1, geom.row_count + 1):
+            pile = stk._stacks.get((bay, row), [])
+            if len(pile) < geom.tier_max:
+                kind = "empty" if not pile else str(stk.containers[pile[0]].size)
+                free[kind] += geom.tier_max - len(pile)
+    out = dict(containers=len(stk.containers), free_by_stack=dict(free), checks=[])
+    for j in jobs:
+        if str(j.status).endswith("RELEASED") and getattr(j, "inbound_size", None) is not None:
+            out["checks"].append(dict(job=j.job_id, size=str(j.inbound_size), slot_by_crane={
+                cid: stk.find_slot(j.inbound_size, sim.fleet.spec(cid), 1.0, 1.0) for cid in sim.fleet.ids()}))
+    return out
+
+
 def dump_stream(terminal, key, row):
     sim = terminal.blocks[row["block"]]
     v = sim.vessels.get(key)
@@ -63,6 +83,8 @@ def dump_stream(terminal, key, row):
                      source=terminal.sources.get(c, {}).get("source_job"))
         examples.append(e)
     out["open_job_examples"] = examples
+    if row["work"] == "DISCHARGE":
+        out["slot_check"] = slot_check(sim, jobs)   # added 12/07 after the first 12904901 dump
     if row["work"] == "LOAD":
         missing = [c for c in row["targets"] if c not in terminal.ready_times and c not in terminal.exit_times]
         out["targets_never_produced"] = len(missing)

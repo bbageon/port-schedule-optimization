@@ -1,0 +1,164 @@
+{
+ "month": 13005001,
+ "stop_day": 24,
+ "policy": "r1 g16 (cr replication)",
+ "cargo": {
+  "planned_sources": 171124,
+  "planned_exits": 158848,
+  "ready_sources": 139027,
+  "completed_exits": 125230,
+  "physical_inventory": 13797,
+  "expected_inventory": 13797,
+  "pending_admissions": 16143,
+  "dependent_reroutes": 0,
+  "remote_vessel_handoffs": 0,
+  "completed_jobs": {
+   "GATE_IN": 59424,
+   "GATE_OUT": 88238,
+   "VESSEL_DISCHARGE": 65995,
+   "VESSEL_LOAD": 36992
+  },
+  "active_unfinished_jobs": {
+   "GATE_IN": 528,
+   "GATE_OUT": 2556,
+   "VESSEL_DISCHARGE": 1864,
+   "VESSEL_LOAD": 273
+  },
+  "active_unfinished_vessels": 16,
+  "routing_examples": []
+ },
+ "streams": [
+  {
+   "key": "D19-M1-s0",
+   "block": "Y02",
+   "work": "DISCHARGE",
+   "moves": 529,
+   "vessel": "retired (finished)"
+  },
+  {
+   "key": "D19-M1-s1",
+   "block": "Y17",
+   "work": "LOAD",
+   "moves": 529,
+   "vessel": "retired (finished)"
+  },
+  {
+   "key": "D19-M1-s2",
+   "block": "Y03",
+   "work": "LOAD",
+   "moves": 529,
+   "vessel": "retired (finished)"
+  },
+  {
+   "key": "D19-M1-s3",
+   "block": "Y13",
+   "work": "DISCHARGE",
+   "moves": 529,
+   "vessel": {
+    "started": true,
+    "done": false,
+    "remaining_moves": 60,
+    "buffer_level": 0,
+    "sts_blocked_since_day": 20.54
+   },
+   "block_pipeline": {
+    "D00-M1-s3": 0,
+    "D02-S1-s0": 0,
+    "D04-M1-s0": 0,
+    "D06-L1-s4": 0,
+    "D08-M1-s0": 0,
+    "D12-L1-s0": 0,
+    "D15-M1-s2": 0,
+    "D16-S1-s0": 0,
+    "D19-M1-s3": 3
+   },
+   "handover_cap": 3,
+   "transfer": {
+    "pending": [],
+    "busy_until_day": [
+     20.542,
+     20.544,
+     20.487
+    ]
+   },
+   "open_jobs": {
+    "JobStatus.RELEASED": 3,
+    "JobStatus.PLANNED": 60
+   },
+   "open_job_examples": [
+    {
+     "job": "Y13:J-D19-M1-s3-0465",
+     "status": "JobStatus.RELEASED",
+     "release_day": 19.857,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0467",
+     "status": "JobStatus.RELEASED",
+     "release_day": 19.86,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0468",
+     "status": "JobStatus.RELEASED",
+     "release_day": 19.862,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0469",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.863,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0470",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.865,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0471",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.866,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0472",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.868,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0473",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.869,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0474",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.871,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0475",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.872,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0476",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.874,
+     "target": null
+    },
+    {
+     "job": "Y13:J-D19-M1-s3-0477",
+     "status": "JobStatus.PLANNED",
+     "release_day": 19.875,
+     "target": null
+    }
+   ]
+  }
+ ]
+}
