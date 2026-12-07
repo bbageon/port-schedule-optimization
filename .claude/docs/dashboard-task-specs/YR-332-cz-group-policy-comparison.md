@@ -19,12 +19,16 @@
 
 12월 7일 17:16 한국 시간 사용자 승인에 따라 본선 실험에 최대 16개, 주간 실험에 최대 4개 작업을 배정했다. 입력 검사와 주간 사전등록을 대조한 뒤 대기 프로세스를 교체했고, 공유 기록 96회 중 첫 4개 작업의 동시 실행을 확인했다. 학습률·시드·점수·평가 주간은 기존 등록을 따른다. GPU 갱신은 한 방법씩 진행한다. 두 방법과 출발망·고전 규칙·ES 1세대의 주간 성적은 `comparison-es1.json`에 먼저 저장한다. ES 16세대와 개발 월의 모델·입력 지문 및 완주가 확인되면 그 모델을 같은 주간에 평가해 `comparison.json`을 저장한다.
 
-실행 중인 [병행 실행기](../../../scripts/v7/group_dispatch_week_parallel.py)는 Windows 관리 서비스(WMI)에서 독립 프로세스로 시작했다. [실행 확인 기록](../../../outputs/reports/yr332_group_dispatch/week-pilot/parallel-launch.json)에 본선 실행 설정과 실제 동시 작업 4개의 배차 기록 크기를 남겼다. 상태 확인 및 같은 설정으로 재개하는 명령은 다음과 같다.
+첫 [병행 실행기](../../../scripts/v7/group_dispatch_week_parallel.py)는 Windows 관리 서비스(WMI)에서 독립 프로세스로 시작했다. [실행 확인 기록](../../../outputs/reports/yr332_group_dispatch/week-pilot/parallel-launch.json)에 본선 실행 설정과 실제 동시 작업 4개의 배차 기록 크기를 남겼다.
+
+21:35 자원 배정 변경. 96회 완주 후 GRPO 학습은 20:49:19~21:34:46에 진행됐다. GSPO의 실행 프로세스를 그대로 인계하고 출발망·고전 규칙·ES 1세대를 동시에 평가하기 시작했다. 본선 학습 중 주간 작업 상한은 GPU 학습 1건을 포함해 4개다. ES 마지막 가중치 갱신과 16세대 검증 일정 두 건의 완료 기록이 나오면 상한을 6개로 올린다. 실제 작업 수는 준비된 모델 수에 따른다. ES 16세대 평가에는 기존 개발 월의 완주 및 모델·입력 지문 일치 조건을 적용한다. 결과 파일과 1세대·16세대 판정 기준은 동일하다. [실행 확인](../../../outputs/reports/yr332_group_dispatch/week-pilot/adaptive-launch.json) · [남은 학습·평가 실행기](../../../scripts/v7/group_dispatch_week_remaining.py)
+
+상태 확인과 남은 단계 재개 명령은 다음과 같다. 재개 명령은 담당 프로세스와 GPU 학습 자식이 모두 종료된 상태에서 사용한다.
 
 ```powershell
 ..\yr331-env\Scripts\python.exe -X utf8 scripts/v7/group_dispatch_week.py status
 $gpuPython = (Resolve-Path ..\yr332-cuda\Scripts\python.exe).Path
-..\yr331-env\Scripts\python.exe -X utf8 scripts/v7/group_dispatch_week_parallel.py --update-python $gpuPython
+..\yr331-env\Scripts\python.exe -X utf8 scripts/v7/group_dispatch_week_remaining.py --update-python $gpuPython
 ```
 
 ## 원래 30일 설계의 연구 질문
