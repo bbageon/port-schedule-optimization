@@ -34,12 +34,16 @@ import joint_es_training as jes  # noqa: E402
 import confirmation_judgment as cfj  # noqa: E402
 import month_feasibility as mf  # noqa: E402
 import torch  # noqa: E402
+from yard_rl.v7.stage.initial_stock import InitialStockError  # noqa: E402  (frozen copy on PYTHONPATH)
 
 est = er.est
 REPO, FROZEN = er.REPO, er.FROZEN
 OUT = REPO / "outputs/reports/yr332_replication_reevaluation"
 ROOT = REPO / "build/yr332_joint_turnaround/replication-reevaluation"
-CANDIDATES = (13305301, 13405401, 13505501, 13605601, 13705701, 13805801, 13905901)
+# 1{20+k}0{40+k}01 for k = 13..29, the next numbers after earlier candidate lists. The first seven were the
+# pre-registered list; four of them could not be built (InitialStockError), so before any run the list was
+# extended with the next ten numbers of the same rule and unbuildable months are skipped (12/07 amendment).
+CANDIDATES = tuple(int(f"1{20 + k}0{40 + k}01") for k in range(13, 30))
 NEEDED, SPARES = 3, 2
 USED = dict(jes.USED_MONTHS, **{"cr reserved 1": 12804801, "cr reserved 2": 12904901, "cr reserved 3": 13005001})
 ARMS = ("rule", "cj", "rep")
@@ -83,7 +87,7 @@ def scan(wanted):
 # ---------------------------------------------------------------- months
 def build(month):
     folder = ROOT / "months" / str(month)
-    if (folder / "input.json").exists():
+    if (folder / "input.json").exists() or (folder / "unbuildable.json").exists():
         return
     days = jes.plan_month(month)
     own = {d.seed for d in days}
@@ -94,7 +98,11 @@ def build(month):
     target = folder / "month.json.gz"
     with TemporaryDirectory(dir=folder) as scratch:
         a, b = (Path(scratch) / name / target.name for name in ("first", "second"))
-        first, second = jes.build(month, days, a), jes.build(month, days, b)
+        try:
+            first, second = jes.build(month, days, a), jes.build(month, days, b)
+        except InitialStockError as error:          # the generator cannot place the initial stock: skip the month
+            save(folder / "unbuildable.json", dict(month=month, error=repr(error)))
+            return
         if first != second:
             raise ValueError("Independent month builds disagree")
         a.replace(target)
@@ -125,6 +133,9 @@ def months(workers):
         if row["seed"] not in eligible:
             row["status"] = "excluded before build"
             continue
+        if (ROOT / "months" / str(row["seed"]) / "unbuildable.json").exists():
+            row["status"] = "excluded: unbuildable (InitialStockError)"
+            continue
         doc = json.load(gzip.open(ROOT / "months" / str(row["seed"]) / "month.json.gz", "rt", encoding="utf8"))
         row["capacity"] = mf.check(doc)
         row["status"] = "feasible" if row["capacity"]["ok"] else "infeasible (block capacity)"
@@ -137,7 +148,7 @@ def months(workers):
         row["role"] = "judged" if row["seed"] in judged else "spare" if row["seed"] in spares else None
     save(OUT / "months.json", dict(
         rule=("candidates in order; keep when the month and its 30 day seeds are in no scanned file, share no day seed "
-              "with used months, build identically twice and pass month_feasibility.check (planned block peak <= "
+              "with used months, can be built (unbuildable ones skipped), build identically twice and pass month_feasibility.check (planned block peak <= "
               f"{mf.SHARE:.0%} of 1,440); first {NEEDED} judged, next {SPARES} spares"),
         candidates=rows, judged=judged, spares=spares, used_months=USED, scanned_files=files,
         rep_model_sha256=est.file_sha256(REP_MODEL), cj_model_sha256=er.CJ_SHA,
