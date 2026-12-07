@@ -1,0 +1,132 @@
+{
+  "original_registration": "5227d6ee0d92d77ca00b51a4fc052e2a45354e593bb68c6a8e78fc48c8b1479f",
+  "generation": 1,
+  "training": [
+    9905323,
+    9953451,
+    9918286
+  ],
+  "group_size": 32,
+  "shared_samples": true,
+  "model_sha256": "bcc9c39c7a9a49309e040110fec31b3c546c18a0a31200c2056d5ec63b307bcb",
+  "es1_sha256": "cb1aca5396b71a38dd3145a9c38d8c0ab0465e3c6d0d21d63e6b435ced6050ee",
+  "es16": "frozen final checkpoint identified by CT generation 15 and development replay",
+  "sources": {
+    "group_dispatch_week.py": "618797884c5e6182316a1c96fe745abd5933d7560c8b4b8e622c911004dc8a9b",
+    "group_dispatch_week_input.py": "994fac8b912bd401d2cf5c5a4ec2c6372713f3d423fd29929b7baaab4bddb96f"
+  },
+  "candidates": [
+    17120701,
+    17220701,
+    17320701,
+    17420701,
+    17520701,
+    17620701,
+    17720701,
+    17820701,
+    17920701,
+    18020701,
+    18120701,
+    18220701
+  ],
+  "test": {
+    "path": "week.json.gz",
+    "sha256": "bb5427197ef19bbb1e5c6548d9f28b89502c581d00c5f32e8c09d87aa1eb6cb3",
+    "bytes": 3982746,
+    "content_sha256": "c8e6748642bc90c53fd6f6a97bb983b8120d307a79f326ba18ffe0901c73f477",
+    "uncompressed_bytes": 36951875,
+    "seed": 17120701,
+    "days": [
+      {
+        "index": 0,
+        "load": 3500,
+        "label": "\uc6d0\ud65c",
+        "seed": 17121701,
+        "t0": 0.0,
+        "train": false,
+        "n_days": 7
+      },
+      {
+        "index": 1,
+        "load": 7500,
+        "label": "\ud63c\uc7a1\uc2dc\uc791",
+        "seed": 17122701,
+        "t0": 86400.0,
+        "train": true,
+        "n_days": 7
+      },
+      {
+        "index": 2,
+        "load": 7500,
+        "label": "\ud63c\uc7a1\uc2dc\uc791",
+        "seed": 17123701,
+        "t0": 172800.0,
+        "train": true,
+        "n_days": 7
+      },
+      {
+        "index": 3,
+        "load": 3500,
+        "label": "\uc6d0\ud65c",
+        "seed": 17124701,
+        "t0": 259200.0,
+        "train": true,
+        "n_days": 7
+      },
+      {
+        "index": 4,
+        "load": 3500,
+        "label": "\uc6d0\ud65c",
+        "seed": 17125701,
+        "t0": 345600.0,
+        "train": true,
+        "n_days": 7
+      },
+      {
+        "index": 5,
+        "load": 3500,
+        "label": "\uc6d0\ud65c",
+        "seed": 17126701,
+        "t0": 432000.0,
+        "train": true,
+        "n_days": 7
+      },
+      {
+        "index": 6,
+        "load": 7500,
+        "label": "\ud63c\uc7a1\uc2dc\uc791",
+        "seed": 17127701,
+        "t0": 518400.0,
+        "train": false,
+        "n_days": 7
+      }
+    ],
+    "trucks": 36500,
+    "ships": 23,
+    "attempts": [
+      {
+        "seed": 17120701,
+        "capacity": {
+          "ok": true,
+          "share": 0.9,
+          "cap": 1296,
+          "top_block": "Y07",
+          "top_stock": 1168,
+          "top_share": 0.811,
+          "over": {}
+        }
+      }
+    ]
+  },
+  "arms": [
+    "start",
+    "rule",
+    "es1",
+    "es16",
+    "grpo",
+    "gspo"
+  ],
+  "primary": "weighted cost; complete pairs only",
+  "final_model_selection": "fixed generation, no selection on week",
+  "cap_days_after_arrivals": 5
+}
