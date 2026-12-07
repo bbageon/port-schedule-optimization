@@ -1,0 +1,220 @@
+{
+  "ship": "D01-M1",
+  "stream": "D01-M1-s0",
+  "moves": 431,
+  "reference": "grpo",
+  "policy": "gspo",
+  "finishes": {
+    "grpo": {
+      "kind": "verified",
+      "t": 213594.40606140945,
+      "manifest": "bb5427197ef19bbb1e5c6548d9f28b89502c581d00c5f32e8c09d87aa1eb6cb3",
+      "checkpoint": "f5cfb20a878f936683a9a9e78dce0ba0041152db00a3c2189da3633a8a871331",
+      "streams": {
+        "D01-M1-s1": 202370.49828889247,
+        "D01-M1-s2": 205307.63346107936,
+        "D01-M1-s0": 206921.18133106493,
+        "D01-M1-s3": 213594.40606140945
+      }
+    },
+    "gspo": {
+      "kind": "verified",
+      "t": 254666.17834543908,
+      "manifest": "bb5427197ef19bbb1e5c6548d9f28b89502c581d00c5f32e8c09d87aa1eb6cb3",
+      "checkpoint": "0778998410bee7d529c942d2350e428b9e21da9914cf96a80a6c4ff40e61ede3",
+      "streams": {
+        "D01-M1-s1": 201844.2518128719,
+        "D01-M1-s2": 207907.89670141225,
+        "D01-M1-s3": 213851.93870137757,
+        "D01-M1-s0": 254666.17834543908
+      }
+    }
+  },
+  "moves_done": 428,
+  "quay_move_interval_s": {
+    "grpo": [
+      203465.45115865112,
+      204154.56016248255
+    ],
+    "gspo": [
+      206107.8884986956,
+      250282.3275791555
+    ]
+  },
+  "blocked_from_s": 206238.79758960468,
+  "resumed_at_s": 250282.3275791555,
+  "first_yard_start_s": 249281.28332628193,
+  "skipped_single_crane_decisions": 185,
+  "alternative_flow_counts": {
+    "GATE_IN": 41,
+    "VESSEL_DISCHARGE": 74,
+    "GATE_OUT": 70
+  },
+  "alternative_ship_counts": {
+    "D02-S1-s1": 74
+  },
+  "first_examples": [
+    {
+      "kind": "dispatch",
+      "t": 206661.09711938523,
+      "bid": "Y06",
+      "crane": "YC-W",
+      "n_cranes": 1,
+      "offered": [
+        "Y06:J-D01-M1-s0-0315"
+      ],
+      "action": "SERVE",
+      "job": "D02-D-01557",
+      "flow": "GATE_IN",
+      "ship": null
+    },
+    {
+      "kind": "dispatch",
+      "t": 206822.75688950016,
+      "bid": "Y06",
+      "crane": "YC-W",
+      "n_cranes": 1,
+      "offered": [
+        "Y06:J-D01-M1-s0-0315"
+      ],
+      "action": "SERVE",
+      "job": "Y06:J-D02-S1-s1-0075",
+      "flow": "VESSEL_DISCHARGE",
+      "ship": "D02-S1-s1"
+    }
+  ],
+  "pending_jobs": {
+    "Y06:J-D01-M1-s0-0315": {
+      "grpo": {
+        "kind": "yard",
+        "t": 155008.46018974425,
+        "job": "Y06:J-D01-M1-s0-0315",
+        "box": "IN_D00-D-00460",
+        "bid": "Y06",
+        "crane": "YC-L",
+        "released": 154164.9469626455,
+        "ready": 28188.039464484395,
+        "source": {
+          "container": "IN_D00-D-00460",
+          "block": "Y06",
+          "source_kind": "GATE_IN",
+          "source_job": "D00-D-00460",
+          "planned_source_s": 27597.853016049892,
+          "size": "FT20",
+          "load_status": "FULL"
+        },
+        "start": 154855.8504196293,
+        "rehandles": 0
+      },
+      "gspo": {
+        "kind": "yard",
+        "t": 249812.3275791555,
+        "job": "Y06:J-D01-M1-s0-0315",
+        "box": "IN_D00-D-00460",
+        "bid": "Y06",
+        "crane": "YC-W",
+        "released": 154164.9469626455,
+        "ready": 28188.039464484395,
+        "source": {
+          "container": "IN_D00-D-00460",
+          "block": "Y06",
+          "source_kind": "GATE_IN",
+          "source_job": "D00-D-00460",
+          "planned_source_s": 27597.853016049892,
+          "size": "FT20",
+          "load_status": "FULL"
+        },
+        "start": 249281.28332628193,
+        "rehandles": 3
+      }
+    },
+    "Y06:J-D01-M1-s0-0398": {
+      "grpo": {
+        "kind": "yard",
+        "t": 202524.12685641082,
+        "job": "Y06:J-D01-M1-s0-0398",
+        "box": "Y06-C0392",
+        "bid": "Y06",
+        "crane": "YC-L",
+        "released": 165030.40150810007,
+        "ready": 0.0,
+        "source": {
+          "container": "Y06-C0392",
+          "block": "Y06",
+          "source_kind": "INITIAL",
+          "source_job": null,
+          "planned_source_s": 0.0,
+          "size": "FT40",
+          "load_status": "FULL"
+        },
+        "start": 202001.84754606598,
+        "rehandles": 3
+      },
+      "gspo": {
+        "kind": "yard",
+        "t": 250344.56187034326,
+        "job": "Y06:J-D01-M1-s0-0398",
+        "box": "Y06-C0392",
+        "bid": "Y06",
+        "crane": "YC-W",
+        "released": 165030.40150810007,
+        "ready": 0.0,
+        "source": {
+          "container": "Y06-C0392",
+          "block": "Y06",
+          "source_kind": "INITIAL",
+          "source_job": null,
+          "planned_source_s": 0.0,
+          "size": "FT40",
+          "load_status": "FULL"
+        },
+        "start": 249812.3275791555,
+        "rehandles": 3
+      }
+    },
+    "Y06:J-D01-M1-s0-0430": {
+      "grpo": {
+        "kind": "yard",
+        "t": 202704.18662652577,
+        "job": "Y06:J-D01-M1-s0-0430",
+        "box": "Y06-C0086",
+        "bid": "Y06",
+        "crane": "YC-L",
+        "released": 169219.49241719098,
+        "ready": 0.0,
+        "source": {
+          "container": "Y06-C0086",
+          "block": "Y06",
+          "source_kind": "INITIAL",
+          "source_job": null,
+          "planned_source_s": 0.0,
+          "size": "FT40",
+          "load_status": "FULL"
+        },
+        "start": 202524.12685641082,
+        "rehandles": 0
+      },
+      "gspo": {
+        "kind": "yard",
+        "t": 254160.80775156931,
+        "job": "Y06:J-D01-M1-s0-0430",
+        "box": "Y06-C0086",
+        "bid": "Y06",
+        "crane": "YC-L",
+        "released": 169219.49241719098,
+        "ready": 0.0,
+        "source": {
+          "container": "Y06-C0086",
+          "block": "Y06",
+          "source_kind": "INITIAL",
+          "source_job": null,
+          "planned_source_s": 0.0,
+          "size": "FT40",
+          "load_status": "FULL"
+        },
+        "start": 253987.67298145438,
+        "rehandles": 0
+      }
+    }
+  }
+}
