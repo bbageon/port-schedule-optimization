@@ -182,11 +182,13 @@ def final(workers):
     if not read(OUT / "check.json")["passed"]:
         raise RuntimeError("Stage 2 check did not pass")
     rule, ct = read(CJ["out"] / "evaluation" / "rule.json"), read(OUT / "evaluation" / "es.json")
+    # 12/07 user criteria (before any development or reserved month result): the gate is the total cost
+    lower = ct["weighted"] < rule["weighted"]
     both = (ct["truck_minutes"] / ct["trucks"] < rule["truck_minutes"] / rule["trucks"]
             and ct["ship_minutes"] / ct["ships"] < rule["ship_minutes"] / rule["ships"])
-    save(OUT / "development-gate.json", dict(both_shorter=both))
-    if not both:
-        note("development month: truck and ship are not both shorter than the rule; reserved months not run")
+    save(OUT / "development-gate.json", dict(total_cost_lower_than_rule=lower, both_shorter_report_only=both))
+    if not lower:
+        note("development month: total cost not lower than the rule; reserved months not run")
         return
     plan = read(rr.OUT / "months.json")
     active, spares, dropped = list(plan["judged"]), list(plan["spares"]), []
@@ -228,15 +230,22 @@ def summarize():
                     ct=read(OUT / "evaluation" / "es.json"))
         report["development_month"] = {n: dict(truck_min_per_truck=r["truck_minutes"] / r["trucks"],
                                                ship_h_per_ship=r["ship_minutes"] / r["ships"] / 60,
-                                               vs_rule=(r["weighted"] - rows["rule"]["weighted"]) / rows["rule"]["weighted"])
+                                               vs_rule=(r["weighted"] - rows["rule"]["weighted"]) / rows["rule"]["weighted"],
+                                               vs_cj=(r["weighted"] - rows["cj"]["weighted"]) / rows["cj"]["weighted"])
                                        for n, r in rows.items()}
     if (OUT / "final-months.json").exists():
         months = {}
         for m in read(OUT / "final-months.json")["months"]:
             arms = {a: read(OUT / "final" / f"{m}-{a}.json") for a in ARMS}
             ok = not arms["ct"].get("stopped")
+            verdict = rr.verdict(arms["ct"], arms["rule"])
             months[str(m)] = dict(
-                ct_vs_rule=rr.verdict(arms["ct"], arms["rule"]), cj_vs_rule=rr.verdict(arms["cj"], arms["rule"]),
+                total_cost_lower=ok and verdict["verdict"] != "failed guard"
+                and arms["ct"]["capped"]["weighted"] < arms["rule"]["capped"]["weighted"],
+                ct_vs_rule_total=None if not ok else arms["ct"]["capped"]["weighted"] / arms["rule"]["capped"]["weighted"] - 1,
+                ct_vs_cj_total=None if not ok or arms["cj"].get("stopped")
+                else arms["ct"]["capped"]["weighted"] / arms["cj"]["capped"]["weighted"] - 1,
+                ct_vs_rule=verdict, cj_vs_rule=rr.verdict(arms["cj"], arms["rule"]),
                 ct_vs_cj=cfj.compare(arms["ct"]["capped"], arms["cj"]["capped"]) if ok and not arms["cj"].get("stopped") else None,
                 both_shorter=ok and (arms["ct"]["capped"]["turn_min_per_truck"] < arms["rule"]["capped"]["turn_min_per_truck"]
                                      and arms["ct"]["capped"]["ship_h_per_ship"] < arms["rule"]["capped"]["ship_h_per_ship"]),
@@ -245,8 +254,8 @@ def summarize():
                                                                 unfinished_trucks=r["unfinished_trucks"],
                                                                 unfinished_ships=r["unfinished_ships"])
                           for a, r in arms.items()})
-        hits = sum(v["both_shorter"] and v["ct_vs_rule"]["verdict"] == "better" for v in months.values())
-        report["reserved_months"] = dict(months=months, final=("both reduced" if hits == 3 else
+        hits = sum(v["total_cost_lower"] for v in months.values())     # 12/07 user criterion 1
+        report["reserved_months"] = dict(months=months, final=("lower than the rule" if hits == 3 else
                                                               "partly" if hits == 2 else "not shown"))
     save(OUT / "summary.json", report)
     print(json.dumps({k: v for k, v in report.items() if k != "check"}, indent=1)[:4000])
