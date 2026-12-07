@@ -17,12 +17,14 @@
 
 같은 날 17:11에 대기 상태 파일의 프로세스가 실제로는 종료된 것을 확인했다. 주간 성적·배차 표본은 생성 전이었다. 17:12:59에 Windows 관리 서비스(WMI)를 통해 터미널 세션과 독립적으로 기존 순차 예약을 재시작하고, 상태 파일에 적힌 프로세스의 생존과 명령행을 대조했다. 본선 입력 검사 통과와 ES 8세대 완료를 확인했다. 첫 세대의 96개 표본은 ES의 최종 가중치를 사용하지 않아 앞당길 수 있다. ES 16세대 비교는 기존 계약대로 최종 모델의 개발 월 실행 기록을 확인한 뒤에 가능하다.
 
-현재 상태 확인과 재시작 명령은 다음과 같다.
+12월 7일 17:16 한국 시간 사용자 승인에 따라 본선 실험에 최대 16개, 주간 실험에 최대 4개 작업을 배정했다. 입력 검사와 주간 사전등록을 대조한 뒤 대기 프로세스를 교체했고, 공유 기록 96회 중 첫 4개 작업의 동시 실행을 확인했다. 학습률·시드·점수·평가 주간은 기존 등록을 따른다. GPU 갱신은 한 방법씩 진행한다. 두 방법과 출발망·고전 규칙·ES 1세대의 주간 성적은 `comparison-es1.json`에 먼저 저장한다. ES 16세대와 개발 월의 모델·입력 지문 및 완주가 확인되면 그 모델을 같은 주간에 평가해 `comparison.json`을 저장한다.
+
+실행 중인 [병행 실행기](../../../scripts/v7/group_dispatch_week_parallel.py)는 Windows 관리 서비스(WMI)에서 독립 프로세스로 시작했다. [실행 확인 기록](../../../outputs/reports/yr332_group_dispatch/week-pilot/parallel-launch.json)에 본선 실행 설정과 실제 동시 작업 4개의 배차 기록 크기를 남겼다. 상태 확인 및 같은 설정으로 재개하는 명령은 다음과 같다.
 
 ```powershell
 ..\yr331-env\Scripts\python.exe -X utf8 scripts/v7/group_dispatch_week.py status
 $gpuPython = (Resolve-Path ..\yr332-cuda\Scripts\python.exe).Path
-..\yr331-env\Scripts\python.exe -X utf8 scripts/v7/group_dispatch_week.py queue --workers 16 --update-python $gpuPython
+..\yr331-env\Scripts\python.exe -X utf8 scripts/v7/group_dispatch_week_parallel.py --update-python $gpuPython
 ```
 
 ## 원래 30일 설계의 연구 질문
