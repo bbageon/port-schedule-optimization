@@ -14,6 +14,8 @@ python -m yard_rl.cli run-exp1          # Exp-1 예비 PoC (합성 시나리오)
 python -m yard_rl.cli run-exp1-direct-costq --quick  # YR-027 외부트럭 직접선택 smoke
 ```
 
+GSPO 16세대 학습은 `python scripts/v7/train_gspo16.py`로 시작하거나 이어서 실행한다. 저장된 본 학습 및 예비 모델을 검사하고, 완료된 세대 다음부터 진행한다. GPU 갱신용 Python 지정과 읽기 전용 확인 방법은 [실험 명세](.claude/docs/dashboard-task-specs/YR-332-da-gspo-16-generations.md)에 있다.
+
 ### 검증 replay UI (읽기 전용, 04 문서)
 
 ```bash
