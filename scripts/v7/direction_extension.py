@@ -173,8 +173,8 @@ def noise(arm, gen):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     net = e.ct.est.restore(model, device=device)[0]
     params = e.ct.est.policy_params(net)
-    samples = []
-    for seed in cfg["training"][gen]:
+    scores, gains, groups = [], [], []
+    for group, seed in enumerate(cfg["training"][gen]):
         folders = [directory / f"g{gen:02}" / str(seed) / str(i) for i in range(cfg["group_size"])]
         rows = [read(f / "receipt.json") for f in folders]
         for f, row, adv in zip(folders, rows, advantages([r["weighted"] for r in rows]), strict=True):
@@ -185,9 +185,20 @@ def noise(arm, gen):
             for chunk in log_ratios(net, f / "actions.gz"):
                 chunk.sum().backward()
             grads = [torch.zeros_like(p) if p.grad is None else p.grad for p in params]
-            samples.append(torch.cat([g.reshape(-1) for g in grads]).cpu() * (adv / row["choices"]))
+            scores.append(torch.cat([g.reshape(-1) for g in grads]).cpu() / row["choices"])   # h = mean score
+            gains.append(adv)
+            groups.append(group)
+    h = torch.stack(scores).double()
+    a = torch.tensor(gains, dtype=torch.float64)[:, None]
+    g = torch.tensor(groups)
+    (ROOT / "noise").mkdir(parents=True, exist_ok=True)
+    torch.save(dict(h=h.float(), advantage=a.squeeze(1), group=g), ROOT / "noise" / f"{arm}-g{gen:02}.pt")
+    # Within a schedule the advantages sum to zero, so the shared part of h cancels in the batch gradient but
+    # splits with opposite signs between halves. Subtracting the schedule mean of h keeps the batch gradient
+    # exactly and removes that artefact (12/09 amendment; the plain samples are reported too).
+    centred = h - torch.stack([h[g == k].mean(0) for k in range(int(g.max()) + 1)])[g]
     save(OUT / "noise" / f"{arm}-g{gen:02}.json", dict(arm=arm, generation=gen, model_sha256=e.sha(model),
-                                                       **stats(torch.stack(samples), 1)))
+                                                       plain=stats(a * h, 1), group_centred=stats(a * centred, 1)))
 
 
 def noise_es():
@@ -224,8 +235,10 @@ def summarize():
     for path in sorted((OUT / "noise").glob("*.json")):
         out[f"noise_{path.stem}"] = read(path)
     es, gspo0 = out.get("noise_es"), out.get("noise_gspo-g00")
-    if es and gspo0 and es["pooled_0_3"]["noise_scale_runs"] and gspo0["noise_scale_runs"]:
-        out["noise_ratio_R"] = gspo0["noise_scale_runs"] / es["pooled_0_3"]["noise_scale_runs"]
+    if es and gspo0:
+        b = gspo0["group_centred"]["noise_scale_runs"]
+        out["noise_ratio_R"] = None if b is None else b / es["pooled_0_3"]["noise_scale_runs"]
+        out["noise_ratio_note"] = "None = no detectable signal in 96 runs (noise scale above any finite batch)"
     save(OUT / "summary.json", out)
 
 
