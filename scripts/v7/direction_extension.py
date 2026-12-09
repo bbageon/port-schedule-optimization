@@ -231,6 +231,8 @@ if __name__ == "__main__":
     parser.add_argument("args", nargs="*")
     parser.add_argument("--workers", type=int, default=4)
     a = parser.parse_args()
+    import torch
+    torch.set_num_threads(1)                      # like the campaign runners; other trainings share the CPU
     if a.command == "build":
         build(a.args[0])
     elif a.command == "run":
