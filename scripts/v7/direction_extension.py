@@ -64,18 +64,22 @@ def names(arm):
 def build(arm):
     e = engine(arm)
     est, start = e.ct.est, e.ct.START
-    v0 = vector(e, start)
-    learned = vector(e, CACHE / f"{arm}16/{arm}/theta-16.pt") - v0
-    es = vector(e, e.ct.ROOT / "models/theta-16.pt") - v0
-    rows = {}
-    for k in FACTORS[arm]:
-        rows[f"{arm}-k{k:02d}"] = (k, v0 + k * learned)
-    rows[f"es-at-{arm}"] = (float(learned.norm() / es.norm()), v0 + (learned.norm() / es.norm()) * es)
+    # float64, then one rounding to float32: start + 1 x (theta16 - start) must equal theta16 bit for bit
+    # (a float32 version differed in 180 of 39,521 weights by <= 4.7e-10 and failed the k = 1 check on 12/09).
+    v0 = vector(e, start).double()
+    learned = vector(e, CACHE / f"{arm}16/{arm}/theta-16.pt").double() - v0
+    es = vector(e, e.ct.ROOT / "models/theta-16.pt").double() - v0
+    shrink = float(learned.norm() / es.norm())
+    rows = {f"{arm}-k{k:02d}": (k, (v0 + k * learned).float()) for k in FACTORS[arm]}
+    rows[f"es-at-{arm}"] = (shrink, (v0 + shrink * es).float())
+    v0 = v0.float()
     info = {}
     for name, (k, v) in rows.items():
         path = MODELS / f"{name}.pt"
         est.write_checkpoint(path, v, template=start)
-        info[name] = dict(factor=k, distance=float((v - v0).norm()), sha256=e.sha(path))
+        info[name] = dict(factor=k, distance=float((v - v0).double().norm()), sha256=e.sha(path))
+    if not bool((vector(e, MODELS / f"{arm}-k01.pt") == vector(e, CACHE / f"{arm}16/{arm}/theta-16.pt")).all()):
+        raise ValueError("k = 1 checkpoint is not generation 16")
     info["_reference"] = dict(start_sha256=e.sha(start), learned_distance=float(learned.norm()),
                               es_distance=float(es.norm()), cosine_learned_es=float(learned @ es / learned.norm() / es.norm()))
     save(OUT / f"checkpoints-{arm}.json", info)
