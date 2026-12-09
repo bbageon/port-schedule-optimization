@@ -10,7 +10,6 @@
 
 | ID | Epic | Title | Priority | Note |
 |---|---|---|---|---|
-| YR-332-df | RL | **GSPO 보폭 키우기 — 학습률만 진화 전략 이동 거리에 맞춰 16세대 재학습** | 🟡 | de가 '보폭 부족'일 때만. Adam 3e-4 → 5e-3(세대당 최대 이동을 진화 전략과 같게) 외에는 da와 같다. 판정은 12/07 기준. 약 20~26시간. [명세](../docs/dashboard-task-specs/YR-332-df-gspo-larger-step.md) |
 | YR-332-dh | RL | **GSPO 학습량 늘리기 — 같은 설정으로 세대를 늘려 이어 학습** | 🟡 | 사용자 의견(12/09) "탐색이 느린 거라면 학습 일수를 늘리면 해결". de가 '신호 부족'이고 기울기 잡음 규모 비 R ≤ 4일 때만. da 16세대 가중치·Adam 상태에서 새 3일 일정으로 세대 수만 16×R(최대 64)로 늘린다. [명세](../docs/dashboard-task-specs/YR-332-dh-gspo-more-generations.md) |
 | YR-332-dg | RL | **GSPO 탐색을 드물게 — 결정의 3%만 무작위, 나머지는 1순위로 운영해 16세대 재학습** | 🟡 | de가 '신호 부족'일 때만. 판당 무작위 선택을 약 1,500번에서 약 45번으로 줄여 결정별 몫을 키우고, 학습 판을 평가 방식에 맞춘다. 탐색 방식 외에는 da와 같다. 배차기 실행 패치 필요. [명세](../docs/dashboard-task-specs/YR-332-dg-gspo-sparse-exploration.md) |
 | YR-332-dc | 평가 | **같은 배차 정책의 연속 30·60·90일 성능 비교** | 🟡 | 16세대 모델로 월말 대기열과 야드 재고를 이어서 운용한다. 세 달의 구간별·누적 성적을 함께 비교해 한 달의 비용 절감이 다음 달에도 유지되는지 확인한다. [명세](../docs/dashboard-task-specs/YR-332-dc-continuous-90-day-evaluation.md) |
