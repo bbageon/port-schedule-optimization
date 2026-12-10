@@ -1,0 +1,89 @@
+{
+  "task": "YR-332-dl",
+  "df_registration_sha256": "1b6270dd9a24eb44b5845f8d106bb8cfdccf9c432e71045119dd5e4d02353d30",
+  "start_sha256": "4d3fa6f21dc83f8fbb2666829dc45ac7e32c01f91b21557e8aaa96b32e2ef2f7",
+  "start_generation": 16,
+  "generations": 20,
+  "arms": [
+    "fresh",
+    "fresh_block"
+  ],
+  "lr": 0.005,
+  "optimizer": "fresh Adam (zero moments, step 0) every generation",
+  "epochs": 2,
+  "clip": 0.02,
+  "group_size": 32,
+  "seed": 332120700,
+  "score": "truck_minutes + 67 * ship_minutes",
+  "block_scope": "block trucks (gate to finish) + 67 x minutes of every port call with a stream at the block",
+  "training": [
+    [
+      9925088,
+      9976319,
+      9983610
+    ],
+    [
+      9953578,
+      9908437,
+      9986343
+    ],
+    [
+      9953523,
+      9984939,
+      9989021
+    ],
+    [
+      9925641,
+      9922357,
+      9913699
+    ],
+    [
+      9945367,
+      9975290,
+      9959937
+    ]
+  ],
+  "validation": [
+    9924921,
+    9923372
+  ],
+  "validation_generations": [
+    16,
+    20
+  ],
+  "manifests": {
+    "9925088": "511bc077dc8b57d244e8dbbf9a39f08440883a3335c641db2574f95727191055",
+    "9976319": "481cbeb60d2196ad135a66ff3153d1de8596c878e4461134dde89552905ba1db",
+    "9983610": "7283aa500c4c64104dbdfc6f7e97fd683f90fae7b6754a242e89f7722f603768",
+    "9953578": "9a88764ba146fe6052e0e5d6654cfb048c06d94967915906e14b9f79908c3a34",
+    "9908437": "345ec7cb1ebab12992fd0e131ce3b1dced4738c9de89da77c2219a1dffce6279",
+    "9986343": "64bacc47818fa9469a82efb89d8a2a3e70bd3ba808ea17879d081d37fdc01226",
+    "9953523": "fbcd23647b3d0a16d51c7deb390ca6b248bf941ba23b753730c0a885203cb6c5",
+    "9984939": "c69a14ac66fa5d8484e1323154c3f8c91d8e3b635ea8cc562d5849cc514d8b81",
+    "9989021": "28d96d15456d12a81793c07d3865663235d46b721937e27956a5d9a0959ecd89",
+    "9925641": "6968bfe487192de46ae1223927de70990e99327eeeaed42f085514caa198a1c3",
+    "9922357": "3f79788a72e55dcd8349189bb5219c4c4194206440f680f464f675d5b67992c4",
+    "9913699": "6df1950c47072de0f37bceac5c1bf383bd232a7b12a4644c29f85eb305397368",
+    "9945367": "c2e7c99051a50022d4d96d6c0904e50ee6cf62bd775f746879e0e87ddb71caba",
+    "9975290": "1eefe4e5ccd31371ee9b64a110c896df5eef70b1e1b46e2b2437bd3a2a1f707a",
+    "9959937": "b53e631f6c52ddb288b462fd85a665fefc0254c9e5bc7e1927d32c0f5162eab7",
+    "9924921": "650f125e0296bb8f0866405873ff05d2665dc78b1906f5f66406a57c4bd22207",
+    "9923372": "fb6f65c73350cd1301fc3fbb2733c67b5596f7cb85fdd2b0912e3e85868c8e9b"
+  },
+  "code": {
+    "gspo_fixes.py": "2fd0b90a4c7a3ecb58ee980d788a5300e2578a5e343c46957639ca8b8a3d5bc5",
+    "gspo_step.py": "57348875e17e960db68c9e54f032e595abb494f8231809e4fbf28d7aef878cc2",
+    "group_dispatch_objective.py": "be5288ff8453d34895b720f9f2b0e1e1309607f9e749cbdf25ae06f712cc56d3",
+    "group_dispatch_training.py": "0786dbb44aa59d9fd078b81eba50776abe44e21dacdadd8696aad2f6660cf8bb",
+    "after_ship_margin.py": "f81291e89ecae5f0f44cfb5792615c550a16360eae24985ad74ead41d3af7ea5",
+    "ship_margin_es.py": "20deef89fd0dfe16ef71cb792013947e558a30734081eb736af10c41a30cef29",
+    "ship_margin_feature.py": "721f97a76bee63c2ecd45f16c6339cc5e8921e9ecae248be783dedd82159a146",
+    "es_training.py": "aeade01c9e68e8506a4cf958baa9e0d6b15d7f8daef07564cdcd12d6bf885422",
+    "policy_level_search.py": "d7fefa8d61008ef34cdbe10066eec37d9688f3bed6177eede8516866b8593219",
+    "joint_es_training.py": "9f9fcd781c09a7ef84640ef3d8514b09b474b29decb48dda5d207e8aa095fb8c",
+    "replication_reevaluation.py": "7766646fa5edf2071b31767fce938c522fc0187dd1ff29a15a1c377f90f52233",
+    "confirmation_judgment.py": "4f02ad06ad74c2d2160224f8dc49f021f0dc8205065655965c3fc9ff00d7fd6f"
+  },
+  "frozen": "fa00b1f9eb422fecd26c87f877aa087ede8ea4fa",
+  "criteria": "held-out greedy (theta_g on generation g's schedules, g = 17..20; 12 schedules, % vs rule): J1 fresh - df <= -1 point 'effect', >= +1 'worse', else 'unclear'; J2 fresh_block - fresh likewise; J3 each arm - start likewise ('learned'); report: validation at 20, epoch-2 gain, behaviour change, confident share"
+}
