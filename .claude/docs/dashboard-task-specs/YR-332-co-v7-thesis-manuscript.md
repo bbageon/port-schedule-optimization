@@ -3,6 +3,7 @@
 ## 현재 국·영문 원고 · 2026-12-10 (진화 전략 중심 개정, [[YR-332-cq]])
 
 - 제목을 「진화 전략을 이용한 야드크레인의 트럭·본선 작업 우선순위 결정」, "Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies"로 바꿨다. 국·영문 각 9쪽, 그림 9개, 표 5개, 번호 수식 5개, 문헌 23건이다.
+- 12/10 사용자 점검 반영 후: 국·영문 각 10쪽, 문헌 27건. 시험 단위를 '달'에서 '시나리오'로 바꿨고, 표 1에 설계값 표시와 관측 비교를 넣었다. 상세는 [[YR-332-cq]] '1~17번 반영 결과'.
 - 바뀐 내용과 검증은 [[YR-332-cq]] 명세의 '2026-12-10 결과'에 있다. 새 수치의 출처는 [수치 파일](../../../docs/paper/v7/es-manuscript-numbers.json)과 [재계산 스크립트](../../../scripts/paper/v7_es_manuscript_numbers.py)다.
 - 그림 7은 [방법별 검증 곡선](../../../docs/paper/v7/korean/method-validation.pdf)으로 바뀌었다(영문 원본 `figures/method-validation.tex`).
 - 아래 12/04 이전 기록의 그림 7(validation-cost) 설명, 표 번호(옛 표 4는 지금 표 5), 참고문헌 번호는 이전 판 기준이다.

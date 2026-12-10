@@ -149,10 +149,40 @@ def behaviour():
                 by_queue={k: {x: v[x] for x in keep} for k, v in cj.get("by_queue", {}).items()})
 
 
+def single_decision_ripple():
+    """Changing one SPT decision (247 paired branches, YR-332 rule headroom): how far the change spreads."""
+    s = read(R / "yr332_rule_headroom/effect-duration.json")["summary"]["all"]
+    return dict(pairs=s["pairs"], trucks_changed_median=s["trucks_changed_median"],
+                trucks_after_decision_median=s["trucks_after_decision_median"],
+                last_truck_change_h_median=round(s["last_truck_change_h"]["median"], 2))
+
+
+def demand_groups():
+    """Weighted cost change by daily truck demand in scenarios A-C (added 2026-12-10 user review).
+
+    Run-result day keys are 0-based. The judge scored keys 2-29 (days 3-30); the registration named days
+    2-29 (keys 1-28). Both are reported; the manuscript tables use the judged window.
+    """
+    out = {}
+    for name, window in (("judged_keys_2_29", range(2, 30)), ("registered_keys_1_28", range(1, 29))):
+        es_cost, rule_cost, days = {}, {}, {}
+        for m in MONTHS_ABC:
+            es, rule = (read(R / f"yr332_confirmation/runs/{m}-{a}.json")["days"] for a in ("es", "rule"))
+            for k in window:
+                load = rule[str(k)]["trucks"]
+                es_cost[load] = es_cost.get(load, 0) + es[str(k)]["truck_min"] + WEIGHT * es[str(k)]["ship_min"]
+                rule_cost[load] = rule_cost.get(load, 0) + rule[str(k)]["truck_min"] + WEIGHT * rule[str(k)]["ship_min"]
+                days[load] = days.get(load, 0) + 1
+        out[name] = {str(load): dict(days=days[load], cost_pct=pct(es_cost[load] / rule_cost[load] - 1))
+                     for load in sorted(days)}
+    return out
+
+
 def main():
     numbers = dict(validation_vs_spt_pct=validation_curves(), development_month=development_month(),
                    months_abc=months_abc(), month_d_12804801=month_d(), months_efg=months_efg(),
-                   diagnosis=diagnosis(), contested_choice_cj=behaviour())
+                   diagnosis=diagnosis(), contested_choice_cj=behaviour(),
+                   single_decision_ripple=single_decision_ripple(), demand_groups_abc=demand_groups())
     OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}")
 

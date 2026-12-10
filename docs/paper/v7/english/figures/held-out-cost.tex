@@ -3,11 +3,11 @@ every node/.style={inner sep=0pt},axis/.style={black!65,line width=.5bp},
 grid/.style={black!20,line width=.4bp},key/.style={font=\sffamily\fontsize{7.7}{8.4}\selectfont}]
 \ifdefined\KoreanCharts \def\lng#1#2{#2}\else \def\lng#1#2{#1}\fi
 \definecolor{schedone}{HTML}{174E77}
-\path (0,-90) rectangle (218,-32);
+\path (0,-93) rectangle (218,-32);
 \node[anchor=west] at (2,-38) {\lng{Weighted cost change vs. SPT (\%)}{SPT 대비 가중 비용 변화율 (\%)}};
 \foreach \name/\value/\row in {A/-7.09/0,B/-4.86/1,C/-6.08/2}{
   \pgfmathsetmacro{\yy}{-52-12*\row}
-  \node[anchor=west] at (2,\yy) {\lng{Month \name}{\name 월}};
+  \node[anchor=west] at (2,\yy) {\lng{Scenario \name}{시나리오 \name}};
   \fill[schedone] ({178+14*\value},\yy-2.9) rectangle (178,\yy+2.9);
   \node[anchor=west] at (183,\yy) {\(\value\%\)};}
 \draw[black!60,line width=.5bp] (178,-47)--(178,-82);
