@@ -1,0 +1,38 @@
+% Pooled weighted cost of the two fixed validation schedules relative to SPT, by training generation.
+% Values: docs/paper/v7/es-manuscript-numbers.json (validation_vs_spt_pct), from scripts/paper/v7_es_manuscript_numbers.py.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
+  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
+\ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\definecolor{esshared}{HTML}{174E77}
+\definecolor{esmain}{HTML}{7A7A7A}
+\definecolor{gspo}{HTML}{C0581F}
+\definecolor{grpo}{HTML}{6B4C9A}
+\path[use as bounding box] (0,-29) rectangle (222,110);
+\node[anchor=west] at (0,104)
+  {\langlabel{Validation cost vs.\ SPT (\%)}{SPT 대비 검증 비용 변화율 (\%)}};
+\begin{scope}[shift={(20,89)}]
+  \foreach \y in {0,-2,-4,-6,-8,-10}{
+    \draw[black!19,line width=.45bp] (0,{8.9*\y})--(128,{8.9*\y});
+    \node[tick,anchor=east] at (-4,{8.9*\y}) {\(\y\)};}
+  \draw[black!60,line width=.6bp] (0,0)--(128,0);
+  \draw[black!60,line width=.5bp] (0,0)--(0,-89)--(128,-89);
+  \foreach \x in {0,4,8,12,16}{
+    \draw[black!60] ({8*\x},-89)--++(0,-2.5);
+    \node[tick,anchor=north] at ({8*\x},-93) {\x};}
+  \begin{scope}[x=8bp,y=8.9bp]
+    \draw[esmain,line width=1.1bp,mark=o,mark size=1.9bp] plot coordinates
+      {(0,-0.8841) (4,-4.6606) (8,-5.7309) (12,-6.8882) (16,-8.2566)};
+    \draw[esshared,line width=1.35bp,mark=*,mark size=2.1bp] plot coordinates
+      {(0,-1.8132) (4,-5.5641) (8,-5.6247) (12,-7.1133) (16,-7.9412)};
+    \draw[gspo,line width=1.35bp,mark=triangle*,mark size=2.4bp] plot coordinates
+      {(0,-1.8132) (4,-1.6428) (8,0.0649) (12,-1.6949) (16,-1.7902)};
+    \draw[grpo,dashed,line width=1.35bp,mark=diamond*,mark size=2.4bp] plot coordinates
+      {(0,-1.8132) (4,-1.5439) (8,-0.8544) (12,-0.4665) (16,-0.4071)};
+  \end{scope}
+  \node[grpo,anchor=west] at (134,{8.9*-0.35}) {GRPO\(^\dagger\) \(-0.41\)};
+  \node[gspo,anchor=west] at (134,{8.9*-2.05}) {GSPO\(^\dagger\) \(-1.79\)};
+  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at (134,{8.9*-7.25}) {ES\(^\dagger\) \(-7.94\)};
+  \node[esmain,anchor=west] at (134,{8.9*-9.05}) {ES \(-8.26\)};
+\end{scope}
+\node at (84,-23) {\langlabel{Training generation}{학습 세대}};
+\end{tikzpicture}

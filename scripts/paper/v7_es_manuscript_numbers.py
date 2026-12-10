@@ -1,0 +1,161 @@
+"""Recompute every number that the evolution-strategy rewrite of the v7 manuscript adds (YR-332-cq, 2026-12-10).
+
+Reads only committed records under outputs/reports, except two optional counts that need the local run
+ledgers under build/ (trucks capped at 24 h in months E-G, decisions per three-day schedule); those are
+written as null when the ledgers are absent.
+
+    python scripts/paper/v7_es_manuscript_numbers.py   ->  docs/paper/v7/es-manuscript-numbers.json
+"""
+import glob
+import gzip
+import itertools
+import json
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+R = REPO / "outputs/reports"
+OUT = REPO / "docs/paper/v7/es-manuscript-numbers.json"
+VALIDATION = (9924921, 9923372)
+GENERATIONS = (0, 4, 8, 12, 16)
+MONTHS_ABC = ("12304301", "12404401", "12504501")
+MONTHS_EFG = ("13505501", "13805801", "14006001")
+WEIGHT = 67
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def pct(x):
+    return round(100 * x, 4)
+
+
+def validation_curves():
+    """Pooled cost of the two validation schedules relative to SPT, by generation (Fig. 7)."""
+    ct_sum = read(R / "yr332_ship_margin_es/summary.json")["validation"]
+    es_main = read(R / "yr332_es_training/summary.json")["validation"]
+    group = {arm: read(R / f"yr332_{arm}16/summary.json")["development"]["validation"] for arm in ("gspo", "grpo")}
+    rows = {}
+    for g in GENERATIONS:
+        es = {s: read(R / f"yr332_ship_margin_es/runs/{s}-final-{g:02}.json") for s in VALIDATION}
+        es_total = sum(es[s]["weighted"] for s in VALIDATION)
+        rule_total = es_total / (1 + ct_sum[str(g)]["ct_vs_rule"])
+        row = dict(es_main=pct(es_main[str(g)]["vs_rule"]), es_vessel_input=pct(es_total / rule_total - 1))
+        for arm, val in group.items():
+            by_seed = {v["seed"]: v["vs_es"]["cost_pct"] for v in val[str(g)]}
+            total = sum(es[s]["weighted"] * (1 + by_seed[s] / 100) for s in VALIDATION)
+            row[arm] = pct(total / rule_total - 1)
+        rows[g] = row
+    return rows
+
+
+def development_month():
+    es = read(R / "yr332_es_training/summary.json")["test_month"]["costs"]
+    rule = es["rule"]
+
+    def row(r):
+        return dict(truck_min=r["truck_minutes"] / r["trucks"], vessel_h=r["ship_minutes"] / r["ships"] / 60,
+                    cost_pct=pct(r["weighted"] / rule["weighted"] - 1))
+    out = dict(spt=row(rule), imitation=row(es["start"]), es_main=row(es["es"]))
+    spt24 = read(R / "yr332_unguarded_spt/comparison.json")["arms"]["SF_SPT"]
+    out["spt_24min_promotion"] = dict(truck_min=spt24["truck_minutes"], vessel_h=spt24["ship_hours"],
+                                      cost_pct=pct(spt24["weighted_minutes"] / rule["weighted"] - 1))
+    ct = read(R / "yr332_ship_margin_es/summary.json")
+    d = ct["development_month"]["ct"]
+    out["es_vessel_input"] = dict(truck_min=d["truck_min_per_truck"], vessel_h=d["ship_h_per_ship"],
+                                  cost_pct=pct(d["vs_rule"]))
+    out["shared_start_of_marked_runs"] = dict(cost_pct=pct(ct["check"]["weighted"] / ct["check"]["rule_weighted"] - 1))
+    for arm in ("gspo", "grpo"):
+        r = read(R / f"yr332_{arm}16/summary.json")["development"]["development"]
+        out[arm] = row(r)
+    rep = read(R / "yr332_es_replication/r1/summary.json")["development_month"]["rep"]
+    out["es_second_seed"] = dict(truck_min=rep["truck_min_per_truck"], vessel_h=rep["ship_h_per_ship"],
+                                 cost_pct=pct(rep["vs_rule"]))
+    return out
+
+
+def months_abc():
+    rows = {}
+    for m in MONTHS_ABC:
+        rule, es = (read(R / f"yr332_confirmation/runs/{m}-{a}.json") for a in ("rule", "es"))
+        saved = rule["truck_minutes"] - es["truck_minutes"]
+        added = es["ship_minutes"] - rule["ship_minutes"]
+        rows[m] = dict(trucks=rule["trucks"], ships=rule["ships"],
+                       cost_pct=pct((es["truck_minutes"] + WEIGHT * es["ship_minutes"])
+                                    / (rule["truck_minutes"] + WEIGHT * rule["ship_minutes"]) - 1),
+                       truck_minutes_saved=saved, vessel_minutes_added=added, break_even_weight=saved / added)
+    return rows
+
+
+def months_efg():
+    ct = read(R / "yr332_ship_margin_es/summary.json")["reserved_months"]["months"]
+    group = {arm: read(R / f"yr332_{arm}16/summary.json")["reserved"]["months"] for arm in ("gspo", "grpo")}
+    rows = {}
+    for m in MONTHS_EFG:
+        rule = read(R / f"yr332_ship_margin_es/final/{m}-rule.json")
+        cj, vi = ct[m]["cj_vs_rule"], ct[m]["ct_vs_rule"]
+        rows[m] = dict(trucks=rule["trucks"], ships=rule["ships"],
+                       es_main=dict(cost_pct=pct(cj["month_weighted_relative"]), days_lower=cj["days_lower"],
+                                    truck_min=cj["turn_min_per_truck"], vessel_h=cj["ship_h_per_ship"]),
+                       es_vessel_input=dict(cost_pct=pct(vi["month_weighted_relative"]), days_lower=vi["days_lower"]),
+                       **{arm: dict(cost_pct=pct(group[arm][m]["vs_rule_total"]),
+                                    days_lower=group[arm][m]["d_rule"]["days_lower"]) for arm in group})
+        capped = {}
+        folders = {arm: REPO / f"build/yr332_joint_turnaround/ship-margin-es/final-runs/{m}-{arm}" for arm in ("rule", "cj", "ct")}
+        folders.update({arm: REPO / f"build/yr332_joint_turnaround/{arm}16/{arm}/reserved/{m}" for arm in ("gspo", "grpo")})
+        for arm, folder in folders.items():
+            if (folder / "trucks.jsonl.gz").exists():
+                trucks = sum(1 for x in gzip.open(folder / "trucks.jsonl.gz", "rt", encoding="utf8")
+                             if json.loads(x)["seconds"] > 86400)
+                ships = sum(1 for x in read(folder / "ships.json") if x["seconds"] > 72 * 3600)
+                capped[arm] = dict(trucks_over_24h=trucks, ships_over_72h=ships)
+        rows[m]["capped"] = capped or None
+    return rows
+
+
+def month_d():
+    ref = read(R / "yr332_es_replication/r1/reference.json")["12804801"]
+    return dict(es_main=pct(ref["cj_vs_rule"]["month_weighted_relative"]), es_second_seed=pct(ref["rep_vs_rule"]["month_weighted_relative"]),
+                days_lower_main=ref["cj_vs_rule"]["days_lower"], days_lower_second=ref["rep_vs_rule"]["days_lower"])
+
+
+def diagnosis():
+    out = {}
+    for arm in ("gspo", "grpo"):
+        ck = read(R / f"yr332_direction_extension/checkpoints-{arm}.json")["_reference"]
+        part = read(R / f"yr332_direction_extension/part-a-{arm}.json")
+        out[arm] = dict(distance=ck["learned_distance"], es_distance=ck["es_distance"],
+                        extension={k: dict(distance=v["distance"], vs_rule_pct=v["vs_rule_pct"])
+                                   for k, v in part["rows"].items()})
+    base = read(R / "yr332_input_baseline/summary.json")["variants"]
+    out["ppo_direction_agreement"] = {k: v["agreement"] for k, v in base.items()}
+    fr = read(R / "yr332_future_resample/summary.json")["pairs"]
+    out["future_resample_pairs"] = len(fr)
+    out["future_resample_predictor"] = sum(p["predictor"] for p in fr) / len(fr)
+    agree = [float((a > 0) == (b > 0)) for p in fr for a, b in itertools.combinations(p["futures"], 2)]
+    out["two_futures_agree"] = sum(agree) / len(agree)
+    receipts = glob.glob(str(REPO / "build/yr332_joint_turnaround/gspo16/gspo/g00/*/[0-9]*/receipt.json"))
+    choices = [read(f)["choices"] for f in receipts]
+    out["decisions_per_three_day_schedule"] = dict(n=len(choices), mean=sum(choices) / len(choices),
+                                                   low=min(choices), high=max(choices)) if choices else None
+    return out
+
+
+def behaviour():
+    cj = read(R / "yr332_contested_choice/summary.json")["policies"]["cj"]
+    keep = ("steps", "policy_vessel", "rule_vessel")
+    return dict(all={k: cj["all"][k] for k in keep},
+                by_load={k: {x: v[x] for x in keep} for k, v in cj["by_load"].items() if k != "None"},
+                by_queue={k: {x: v[x] for x in keep} for k, v in cj.get("by_queue", {}).items()})
+
+
+def main():
+    numbers = dict(validation_vs_spt_pct=validation_curves(), development_month=development_month(),
+                   months_abc=months_abc(), month_d_12804801=month_d(), months_efg=months_efg(),
+                   diagnosis=diagnosis(), contested_choice_cj=behaviour())
+    OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {OUT.relative_to(REPO)}")
+
+
+if __name__ == "__main__":
+    main()

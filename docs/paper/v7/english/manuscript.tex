@@ -11,9 +11,9 @@
 \usepackage[hidelinks]{hyperref}
 \renewcommand*{\bibfont}{\small}
 \AtBeginBibliography{\setlength{\bibitemsep}{0pt}\setlength{\emergencystretch}{1.5em}}
-\title{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Reinforcement Learning}
+\title{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies}
 \shorttitle{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes}
-\hypersetup{pdftitle={Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Reinforcement Learning},pdfauthor={}}
+\hypersetup{pdftitle={Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies},pdfauthor={}}
 \addbibresource{references.bib}
 
 % English running heads for the anonymous manuscript, before issue assignment.
@@ -31,22 +31,22 @@
 \begin{frontmatter}
 \maketitle
 \begin{abstract}
-External trucks and vessel operations share yard cranes in terminals with blocks parallel to the quay. We compared seven dispatch rules and five neural policy settings on common synthetic schedules. Shortest processing time (SPT) yielded the lowest daily mean truck dwell at all three demand levels when network results were averaged across initializations. We used its dispatch choices to initialize a neural policy, then optimized total truck minutes plus 67 times total vessel minutes by comparing candidate policies on identical schedules. Across three held-out months (583,000 truck visits and 293 vessel calls), weighted cost fell by 7.09\%, 4.86\%, and 6.08\% relative to SPT. Mean truck turn time fell by 10.34--14.72 minutes per visit, mainly for pickups. Mean vessel handling time rose by 0.87--2.46 hours per call.
+External trucks and vessel operations share yard cranes in terminals with blocks parallel to the quay. We initialize a neural dispatch policy to imitate shortest processing time (SPT), the best of seven rules, and improve it with an evolution strategy. The strategy ranks perturbed copies of the whole policy on identical three-day schedules by total truck minutes plus 67 times total vessel minutes. In three pre-registered held-out months, weighted cost fell by 7.09\%, 4.86\% and 6.08\% relative to SPT, and in four further months by 5.43--6.66\%. Truck turn time fell by 10.34--14.72 minutes per visit, while vessel handling time rose by 0.87--2.46 hours per call. Savings grew with daily demand, from 0.11\% at 3,500 visits to 13.41\% at 15,000. With the same start, schedules and budget, two group-relative policy-gradient methods saved at most 1.49\%. A schedule has about 24,000 decisions but one final cost, whereas comparisons of whole policies were reproducible across schedules.
 
 \end{abstract}
-\keywords{yard crane dispatching, truck turn time, vessel handling time, policy search, discrete-event simulation}
+\keywords{yard crane dispatching, evolution strategies, truck turn time, vessel handling time, discrete-event simulation}
 \end{frontmatter}
 
 \section{Introduction}
 In terminals with yard blocks parallel to the quay\cite{lee2013}, external trucks and vessel operations can compete for the same yard crane. Serving a waiting truck releases it sooner but may delay delivery of a container to the quay.
 
-Waiting extends an individual truck visit directly. Late delivery to the quay extends vessel handling time only if it postpones the final quay move. We therefore report both mean times and value their aggregate change using truck waiting charges\cite{molit2026} and vessel charter rates\cite{kmi2023}.
+Waiting extends an individual truck visit directly. Late delivery to the quay extends vessel handling time only if it postpones the final quay move. We therefore report both mean times and value their aggregate change using truck waiting charges\cite{molit2026} and vessel charter rates\cite{kmi2023}. To capture how yard decisions affect the completion of each service, we follow each truck from gate entry to its last yard job and each vessel from its scheduled handling start to its last quay move.
 
-We hypothesized that a policy which adjusts priorities as work progresses could lower the combined time cost of the two services. Zhang et al.\ learned dispatch priorities from schedule completion times in job shops\cite{zhang2020}, and Wang et al.\ learned a shared yard crane policy across terminal blocks using proximal policy optimization (PPO)\cite{wang2026}. We use the weighted cost of simulated schedules to train a policy to choose between truck and vessel work.
+Dispatching policies for yard cranes have been searched by simulation. Wu et al.\ tuned the dispatch criteria of two stacking cranes with a genetic algorithm\cite{wu2012}, and Kim et al.\ optimized the criterion weights of a crane dispatching policy with a noise-tolerant search over simulated scenarios\cite{kim2021}. Evolutionary search is also an established way to design dispatching rules for production scheduling\cite{branke2016}. Deep reinforcement learning instead credits individual decisions. Zhang et al.\ learned job-shop dispatching in this way\cite{zhang2020}, and Wang et al.\ trained a yard crane policy shared across blocks with proximal policy optimization (PPO)\cite{schulman2017,wang2026}.
 
-Kim et al.\ measured truck waiting at yard blocks and transfer delays for terminal vehicles\cite{kim2021}. Wu et al.\ optimized dispatch criteria for two stacking cranes\cite{wu2012}. To capture how yard decisions affect the completion of each service, we follow each truck from gate entry to its last yard job and each vessel from its scheduled handling start to its last quay move.
+Crediting individual decisions is difficult here. A three-day schedule involves about 24,000 crane decisions, and a decision affects turn and handling times only after queues interact over hours or days. External arrivals also change the outcome regardless of the policy\cite{mao2019}. Evolution strategies avoid per-decision credit by perturbing all policy weights together and comparing the costs of complete schedules\cite{salimans2017}.
 
-We compare rules and early neural policies under matched demand, then test whether a policy initialized from the leading rule can further reduce weighted cost and shorten both services. Policies share arrivals, vessel workloads and initial inventories\cite{mao2019}. Queues carry across days.
+We initialize a neural policy from the best dispatch rule and improve it with an evolution strategy on schedules shared by all candidates. The contributions are threefold. First, the policy reduced weighted cost relative to the shortest processing time rule (SPT) in seven held-out months, three of them pre-registered. Second, from the same start and with the same budget, two group-relative policy-gradient methods\cite{shao2024,zheng2025} barely improved the policy, and our measurements explain why. Third, we show what the policy learned and how it trades truck time against vessel time.
 
 \section{Simulation Environment and Policy Learning}
 \subsection{Yard layout and synthetic workloads}
@@ -125,7 +125,7 @@ Let \(\mathcal F(s)\) be the feasible pairs in state \(s\), and let \(f_\theta(s
 \end{equation}
 The pretraining label was \(a_g(s)=\arg\min_{a\in\mathcal F(s)} d(a)\), where \(d\) is planned duration capped at one hour, with ties resolved by candidate index. We minimized the mean negative log probability of the guide's choice over feasible pairs\cite{imitation2018}. The network scores ten features per pair using 32-dimensional embeddings and two four-head attention layers.
 
-\subsection{Policy search on shared schedules}
+\subsection{Evolution strategy on shared schedules}\label{subsec:es}
 \begin{figure}[tbp]
 \centering\input{figures/policy-learning}
 \caption{Yard crane dispatch and policy training}
@@ -133,29 +133,26 @@ The pretraining label was \(a_g(s)=\arg\min_{a\in\mathcal F(s)} d(a)\), where \(
 \end{figure}
 An evolution strategy updates the neural policy weights from the cost of complete schedules\cite{salimans2017} (Fig.~\ref{fig:loops}). At each generation, 16 independent Gaussian directions in the 39,521-dimensional parameter space give 32 candidates \(\theta\pm0.032\epsilon_k\). All candidates run on the same three new three-day schedules (7,500 truck orders per day), for 96 rollouts per generation. We rank candidates by summed cost and use the paired rank differences in one Adam update (learning rate 0.01). We evaluate the policy after 16 generations.
 
-In a pilot at 16 directions, schedules agreed on the lower-cost candidate in 83.3\% of pairs that changed about 20\% of dispatch choices, versus 45.8\% when about 5\% changed.
+Three choices adapt the method to dispatching. Shared schedules remove arrival differences from each comparison of candidates. Ranks keep one congested schedule from dominating an update. Each candidate selects jobs deterministically under Eq.~\eqref{eq:dispatch}, so training scores the same greedy policy that is deployed. The perturbation size followed a pilot at 16 directions: schedules agreed on the lower-cost candidate in 83.3\% of pairs that changed about 20\% of dispatch choices, versus 45.8\% when about 5\% changed.
 
 The mirror construction changes all eligible network weights together. Let \(u_k^+\) and \(u_k^-\) be the rank utilities of the two candidates along direction \(k\). The best candidate has utility \(0.5\), the worst has utility \(-0.5\), ranks are evenly spaced, and ties receive their mean rank. The direction passed to Adam is
 \begin{equation}
  d=\frac{1}{K\sigma}\sum_{k=1}^K (u_k^+ - u_k^-)\epsilon_k ,
  \label{eq:update}
 \end{equation}
-where \(K=16\) and \(\sigma=0.032\). Tied candidates contribute zero along their shared direction. Each candidate uses the same perturbed weights throughout a rollout and selects jobs deterministically under Eq.~\eqref{eq:dispatch}.
+where \(K=16\) and \(\sigma=0.032\). Tied candidates contribute zero along their shared direction. Each candidate uses the same perturbed weights throughout a rollout.
 
 Training drew from the 78 of 80 schedules SPT completed. One candidate in the eighth generation had an incomplete rollout and was ranked using its recorded cost. All monthly comparisons had identical completion counts.
 
+\subsection{Policy-gradient comparison}
+To test whether the optimizer matters, we trained two policy-gradient methods that, like the evolution strategy, use only the final cost of each schedule. Group relative policy optimization (GRPO) standardizes the costs of a group of rollouts on the same schedule and applies the result to every decision through a clipped per-decision probability ratio\cite{shao2024}. Group sequence policy optimization (GSPO) applies it through one ratio for the whole rollout\cite{zheng2025}. Both began from the initial network of a second evolution-strategy run, ES\(^\dagger\), and used its 48 training schedules. ES\(^\dagger\) differed from the main run only in the definition of one vessel input, whose first-layer weights were reset (Sec.~\ref{subsec:why}). Each schedule was replayed 32 times with actions sampled from the policy, giving the same 96 rollouts per update. Each update took two Adam epochs (learning rate \(3\times10^{-4}\), clipping range 0.02). Both methods were evaluated with highest-score selection after 16 updates. Two earlier PPO policies\cite{schulman2017} credited each decision with block costs over the next 30 minutes or with one-hour discounting, and started from a different initialization and training month.
+
 \subsection{Evaluation protocol}
-We first evaluated the frozen policy on a development month. We then replayed three previously reserved 30-day schedules. For each schedule, we ran SPT, the imitation policy, the trained policy with highest-score selection, and a secondary version sampling from the trained policy's action probabilities. The primary comparison was specified in advance as highest-score selection against SPT. Success required lower monthly weighted cost and a lower daily mean truck turn time on at least 19 of 28 prespecified days, with the workload completed and no stop condition triggered.
+We first evaluated the frozen policy on a development month. We then replayed three previously reserved 30-day schedules (months A--C). For each schedule, we ran SPT, the imitation policy, the trained policy with highest-score selection, and a secondary version sampling from the trained policy's action probabilities. The primary comparison was specified in advance as highest-score selection against SPT. Success required lower monthly weighted cost and a lower daily mean truck turn time on at least 19 of 28 prespecified days, with the workload completed and no stop condition triggered.
 
 The registered daily criterion includes travel to the exit gate. That fixed time cancels in paired differences. Our reported means end at the final yard move and include all completed visits. The stop threshold was a daily truck mean above three times SPT. Successive days share queue history.
 
-Equation~\eqref{eq:weighted} permits small time savings across many truck visits to offset a delay to a few vessels. For the separate joint-improvement experiment, each policy was scored against SPT on both services. For each candidate policy \(\pi\), let \(S_T^\pi\) and \(S_V^\pi\) denote total truck and vessel minutes pooled across the same three training schedules. Define
-\begin{align}
- r_T &= S_T^\pi/S_T^{\rm SPT}-1,\quad
- r_V = S_V^\pi/S_V^{\rm SPT}-1, \label{eq:relative}\\
- J(\pi)&=\max(r_T,r_V). \label{eq:joint}
-\end{align}
-For an identical completed workload, \(J<0\) requires both means to fall. Lower scores rank higher, weighted cost breaks ties, and stopped or incomplete candidates share the lowest rank. The follow-up started from generation 16 and ran for another 16 generations using the monthly demand mix. Both means had to fall on the development month before evaluation on three newly reserved months.
+Later studies reused the frozen policy on four further months. A replication study reserved three months. In two of them the generated plans exceeded block capacity, and no policy, including SPT, completed the workload. We report the remaining month as D. Subsequent months were screened before any run: every block's planned peak inventory had to stay within 90\% of its 1,440 slots. The first three months that passed (E--G) were used to compare ES\(^\dagger\), GSPO and GRPO with SPT. Their registered ledgers cap truck times at 24 h and vessel times at 72 h. The truck cap applied to at most 0.33\% of visits under any policy, and the vessel cap to one GRPO call in month G.
 
 % Keep enlarged plots near the paragraphs discussing them in the two-column body.
 \renewcommand{\floatpagefraction}{0.88}
@@ -182,30 +179,35 @@ Figure~\ref{fig:hourly} repeats SPT in both columns for each demand level. At 15
 \caption{Mean truck dwell by gate-entry hour}\label{fig:hourly}
 \end{figure}
 
-\subsection{Rule-guided initialization and policy search}
-Pretraining raised agreement with SPT from 34.1\% to 98.1\% on 20,286 held-out decisions. Pooled savings on two fixed three-day schedules rose from 0.88\% to 8.26\% by generation 16 (Fig.~\ref{fig:validation}, measured every four generations)\cite{zhang2020,salimans2017}.
+\subsection{Rule-guided initialization and evolution-strategy training}
+Pretraining raised agreement with SPT from 34.1\% to 98.1\% on 20,286 held-out decisions. On two fixed three-day validation schedules, pooled cost relative to SPT fell from \(-0.88\%\) after pretraining to \(-8.26\%\) by generation 16 (Fig.~\ref{fig:validation}, measured every four generations).
 
 \begin{figure}[tbp]
-\centering\resizebox{\linewidth}{!}{\input{figures/validation-cost}}
-\caption{Weighted cost over training generations on two validation schedules}\label{fig:validation}
+\centering\resizebox{\linewidth}{!}{\input{figures/method-validation}}
+\caption{Weighted cost on two validation schedules by training generation. ES is the main run. Runs marked \(\dagger\) share one start, the training schedules and 96 simulations per update.}\label{fig:validation}
 \end{figure}
 
 \begin{table}[htbp]
-\caption{Development month with 206,500 truck visits and 97 vessel calls. Cost change is relative to SPT.}
+\caption{Development month with 206,500 truck visits and 97 vessel calls. Cost change is relative to SPT. Runs marked \(\dagger\) share one start, schedules and budget.}
 \label{tab:development}
 \centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}\toprule
 Policy & Truck & Vessel & Cost change\\
  & min/visit & h/call & \\\midrule
 SPT & 101.88 & 31.31 & Ref.\\
+SPT, 24-min promotion & 94.19 & 37.49 & \(+2.47\%\)\\
 PPO (30 min) & 107.39 & 33.10 & \(+5.52\%\)\\
 PPO (1 h) & 117.15 & 33.41 & \(+11.95\%\)\\
 Imitation & 101.81 & 31.43 & \(+0.10\%\)\\
-Generation 16 & 85.01 & 32.88 & \(-8.63\%\)\\\bottomrule
+ES, generation 16 & 85.01 & 32.88 & \(-8.63\%\)\\
+ES, second seed & 85.67 & 33.40 & \(-7.62\%\)\\
+ES\(^\dagger\) & 85.90 & 33.63 & \(-7.20\%\)\\
+GSPO\(^\dagger\) & 98.97 & 31.74 & \(-1.31\%\)\\
+GRPO\(^\dagger\) & 101.29 & 31.45 & \(-0.20\%\)\\\bottomrule
 \end{tabular}
 \end{table}
 
-On the development month, the 30-minute and one-hour PPO policies exceeded SPT's cost by 5.52\% and 11.95\% (Table~\ref{tab:development}). The guided network went from 0.10\% above SPT to 8.63\% below it. Initialization and training data also differed across algorithms.
+On the development month, the guided network went from 0.10\% above SPT to 8.63\% below it (Table~\ref{tab:development}). A replication with new perturbation and schedule seeds reached \(-7.62\%\), and ES\(^\dagger\) reached \(-7.20\%\). SPT with the 24-minute waiting promotion shortened truck time to 94.19 min but lengthened vessel time to 37.49 h, raising cost by 2.47\%. The trained policy shortened truck time to 85.01 min with a smaller vessel increase. The earlier PPO policies exceeded SPT's cost by 5.52\% and 11.95\%.
 
 \subsection{Performance on three held-out months}
 \begin{table}[tbp]
@@ -232,7 +234,32 @@ All four policies completed 583,000 truck visits and 293 vessel calls (Table~\re
 \end{figure}
 
 
-Unrounded differences give truck savings of 11.23, 10.34 and 14.72 minutes per visit in months A, B and C. Vessel time rose by 0.96, 0.87 and 2.46 hours per call. Sampling actions from the same trained network raised month C cost 103.27\% above SPT.
+Unrounded differences give truck savings of 11.23, 10.34 and 14.72 minutes per visit in months A, B and C. Vessel time rose by 0.96, 0.87 and 2.46 hours per call.
+
+\begin{table}[tbp]
+\caption{Cost change relative to SPT on months E--G (576,000 truck visits and 293 vessel calls). Truck times above 24 h are capped as registered.}\label{tab:further}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Policy & E & F & G\\\midrule
+ES & \(-5.43\%\) & \(-6.66\%\) & \(-6.15\%\)\\
+ES\(^\dagger\) & \(-5.90\%\) & \(-6.05\%\) & \(-5.31\%\)\\
+GSPO\(^\dagger\) & \(-0.39\%\) & \(-1.49\%\) & \(-0.72\%\)\\
+GRPO\(^\dagger\) & \(-0.30\%\) & \(-0.60\%\) & \(+0.24\%\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+The same frozen policy also cost less than SPT in the four further months: 6.20\% less in month D, and 5.43\%, 6.66\% and 6.15\% less in months E--G (Table~\ref{tab:further}). In E--G, truck turn time fell by 9.52--10.91 minutes per visit and vessel handling time rose by 0.55--1.91 hours per call. Daily truck means were shorter on 24--27 of 28 measurement days. The replication run reduced month D cost by 6.72\%.
+
+\subsection{Why the evolution strategy improved the policy}\label{subsec:why}
+From the same start, ES\(^\dagger\) lowered validation cost from \(-1.81\%\) to \(-7.94\%\), whereas GSPO ended at \(-1.79\%\) and GRPO at \(-0.41\%\) (Fig.~\ref{fig:validation}). On the development month the shared start was 0.68\% below SPT, and GSPO and GRPO reached \(-1.31\%\) and \(-0.20\%\) (Table~\ref{tab:development}). In months E--G the group methods saved at most 1.49\% (Table~\ref{tab:further}).
+
+The group methods moved the weights 0.47 (GSPO) and 0.15 (GRPO) from the start, against 9.53 for ES\(^\dagger\). The clipping range bounds how far action probabilities may change in one update. At GSPO's distance, even the evolution strategy's direction left validation cost at \(-1.54\%\), close to the start, so the updates were too short to show a gain. Step length alone does not explain the gap, however. Extending GSPO's direction 20 times, to a distance of 9.34, gave \(-3.31\%\), against \(-7.94\%\) for ES\(^\dagger\), and extending GRPO's direction 60 times raised cost by 9.35\%. Exploratory GSPO runs with larger or adaptive learning rates and sparser sampling were stopped before their registered evaluation.
+
+The underlying difficulty is credit for single decisions. In the group rollouts, a three-day schedule involved 20,881--26,087 decisions but returned one cost. In an earlier test that changed one SPT decision and resampled the noise of later truck arrivals, the mean outcome of three resampled futures ordered the two alternatives correctly in 60.0\% of 150 pairs, against 50\% by chance. Two equally plausible futures agreed in 56\%. Within one group update of 96 rollouts, the mean gradient estimate was smaller than its sampling noise. For PPO from the rule-initialized network, gradient directions estimated on different schedules were uncorrelated (mean cosine \(-0.09\) to \(0.01\)) under six combinations of baseline and credit window. These included a same-schedule baseline that reduced the spread of returns 40-fold.
+
+The evolution strategy faces the same noise but compares whole policies. A perturbation that changes about 20\% of choices shifts the final cost consistently across schedules (Sec.~\ref{subsec:es}), and each update moves the weights far along the ranked directions. Training also scores the deterministic policy that is deployed. Because ranking ignores the probabilities of other actions, the trained network is not a usable stochastic policy: sampling from it raised month C cost 103.27\% above SPT.
+
+The trained policy changes its priority with the truck queue. In the development month, 101,938 decisions, about a third of the total, offered both a vessel job and a truck job. With at most four trucks queued at the block, the policy chose the vessel job 77.6\% of the time, and with 20 or more, 42.4\%. SPT's choice in the same states stayed between 79.7\% and 85.7\%. The vessel share fell from 68.1\% on 3,500-visit days to 26.6\% on 15,000-visit days. The policy did not respond to its vessel-slack input, which sat at its two-hour cap in 78\% of these decisions. ES\(^\dagger\) redefined that input as the time until a quay crane would stall, yet still raised development-month vessel time by 2.32 h per call, against 1.57 h for the main run.
 
 \subsection{Changes by job type and daily demand}
 \begin{figure}[tbp]
@@ -265,14 +292,14 @@ Table~\ref{tab:demand} groups the 84 prespecified measurement days by daily truc
 
 Weighted cost fell by 0.11\%, 2.75\%, 4.36\%, 9.53\% and 13.41\% across the five demand groups, respectively. Cost also fell in all 12 successive seven-day blocks of the three measurement windows. These are descriptive comparisons because queues carry over between days.
 
-\subsection{Joint improvement on the development month}
+Equation~\eqref{eq:weighted} lets small savings across many truck visits offset delays to a few vessels, so the result depends on the time weight. In months A--C, 399, 365 and 208 truck-minutes were saved per added vessel-minute. The policy therefore stays cheaper than SPT as long as a vessel-minute is worth less than about 208 truck-minutes, three times the training weight. A follow-up evolution-strategy run ranked candidates by the larger of the relative truck and vessel changes. On the development month it narrowed the vessel gap from about 94 to 7 minutes per call, with truck time at 93.30 minutes and cost 5.19\% below SPT. It did not shorten both means, so it was not evaluated on held-out months.
 
-Because vessel handling time increased on all three test months, we evaluated the follow-up objective in Eq.~\eqref{eq:joint} on the development month. Relative to SPT, mean truck turn time decreased from 101.88 to 93.30 minutes per visit and mean vessel handling time increased from 31.31 to 31.43 hours per call. Weighted cost fell by 5.19\%. The vessel gap narrowed from about 94 minutes under the weighted-cost policy to seven minutes per call. The follow-up missed its joint-improvement criterion, so the three newly reserved months were left unused. The objective, amount of training and demand mix changed together.
+\section{Conclusions, Scope and Limitations}
+An evolution strategy that compares whole policies on shared schedules improved a rule-initialized neural dispatcher beyond SPT. In seven held-out months, the trained policy reduced weighted cost by 4.86--7.09\%. It did so mainly by serving trucks first when their queues were long, and vessel handling time rose in every month. The savings grew with daily demand, from 0.11\% at 3,500 visits per day to 13.41\% at 15,000.
 
-\section{Conclusions and Limitations}
-Across three held-out months, the trained policy reduced weighted cost relative to SPT and the pretrained policy. Against SPT, savings came mainly from truck pickups. Both loading and discharge finished later on average, but total truck time savings outweighed the vessel penalty. The follow-up narrowed the development-month vessel gap without reducing both means.
+Our main claim is the comparison with SPT. The comparison of optimizers holds for this problem and budget: one network, a terminal cost, deterministic deployment, 96 simulations per update and 16 updates. Per-decision rewards, a value function trained on many more schedules or a larger budget may change it. We did not train PPO from the rule-initialized start, because its gradient directions were uncorrelated across schedules.
 
-These estimates cover one training run and three months from one generator. High volumes are stress tests. Changes in peak hours, vessel mix and crane rates remain untested. Savings depend on the schedules and time weights. Vehicle circulation and equipment disruptions are simplified.
+All methods faced identical schedules, and the seven held-out months vary arrivals, demand and vessel mix. Crane and vehicle operations in the simulator are deterministic, so robustness to random operating delays remains untested. The months come from one generator, and high volumes are stress tests. Changes in peak hours, vessel mix, crane rates and time weights remain untested. Vehicle circulation and equipment disruptions are simplified.
 
 The tested blocks share crane capacity between truck and vessel jobs. In a typical end-loaded perpendicular yard, seaside and landside transfer points sit at opposite block ends\cite{lee2013}, and cranes can be assigned distinct primary roles\cite{kim2021}. Hybrid designs have other feasible assignments. For example, a U-shaped terminal can combine side handovers with separate internal and external truck routes\cite{hybrid2026}. Applying the policy there would require specifying transfer points, vehicle routes and crane service areas for that layout. Its effectiveness in perpendicular and hybrid yards remains untested.
 

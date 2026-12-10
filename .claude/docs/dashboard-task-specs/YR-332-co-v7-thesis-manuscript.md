@@ -1,6 +1,13 @@
 # YR-332-co · 야드크레인 배차 영문 논문
 
-## 현재 국·영문 원고 · 2026-12-04
+## 현재 국·영문 원고 · 2026-12-10 (진화 전략 중심 개정, [[YR-332-cq]])
+
+- 제목을 「진화 전략을 이용한 야드크레인의 트럭·본선 작업 우선순위 결정」, "Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies"로 바꿨다. 국·영문 각 9쪽, 그림 9개, 표 5개, 번호 수식 5개, 문헌 23건이다.
+- 바뀐 내용과 검증은 [[YR-332-cq]] 명세의 '2026-12-10 결과'에 있다. 새 수치의 출처는 [수치 파일](../../../docs/paper/v7/es-manuscript-numbers.json)과 [재계산 스크립트](../../../scripts/paper/v7_es_manuscript_numbers.py)다.
+- 그림 7은 [방법별 검증 곡선](../../../docs/paper/v7/korean/method-validation.pdf)으로 바뀌었다(영문 원본 `figures/method-validation.tex`).
+- 아래 12/04 이전 기록의 그림 7(validation-cost) 설명, 표 번호(옛 표 4는 지금 표 5), 참고문헌 번호는 이전 판 기준이다.
+
+## 이전 국·영문 원고 · 2026-12-04
 
 - [국문 Word](../../../docs/paper/v7/korean/manuscript.docx) · [국문 PDF](../../../docs/paper/v7/korean/manuscript.pdf) · [영문 PDF](../../../docs/paper/v7/english/manuscript.pdf) · [영문 소스 묶음](../../../docs/paper/v7/jkics-english-source.zip). 기존 J-KICS 국·영문 양식으로 각각 7쪽, 본문 4절, 그림 9개, 표 4개, 번호 수식 7개, 문헌 19건.
 - Ⅰ 서론의 도입부는 수평형 터미널의 육·해측 작업 수요와 크레인 공유, 트럭 체류와 본선 작업시간에 지연이 반영되는 경로, 평가 지표 순으로 서술한다. 개별 작업 사례의 시간순 나열을 두 문단의 연구 배경과 평가 근거로 대체하였다. 방문당·척당 평균시간의 비교와 총 소요시간을 이용한 가중 비용 산정을 구분한다.
