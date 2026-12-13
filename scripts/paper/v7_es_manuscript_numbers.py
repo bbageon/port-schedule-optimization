@@ -310,6 +310,38 @@ def es_noise_scale():
     return dict(pooled_0_3_runs=d["pooled_0_3"]["noise_scale_runs"], runs_per_generation=96)
 
 
+# ---------------------------------------------------------------- added for comparison items 47-49 (2026-12-13, YR-332-dp)
+def scenario_statistics():
+    """Items 47-49: the seven held-out scenarios as paired replications of the main run (cj) against SPT.
+
+    Cost changes are 30-day weighted cost relative to SPT: A-C from the confirmation ledgers, D from the
+    replication reference, E-G on the registered capped ledgers and, separately, uncapped. The interval is a
+    paired-t 95% interval over scenarios; the sign and Wilcoxon signed-rank p-values are exact and two-sided.
+    Scenario variation only: the second seed's shift from the main run is reported where both were evaluated.
+    """
+    from scipy import stats
+    abc, d, efg, unc, dev = months_abc(), month_d(), months_efg(), efg_uncapped(), development_month()
+    capped = ([abc[m]["cost_pct"] for m in MONTHS_ABC] + [d["es_main"]]
+              + [efg[m]["es_main"]["cost_pct"] for m in MONTHS_EFG])
+    uncapped = capped[:4] + [unc[m]["cj"]["uncapped_pct"] for m in MONTHS_EFG]
+
+    def summary(values):
+        n = len(values)
+        mean = sum(values) / n
+        sd = (sum((v - mean) ** 2 for v in values) / (n - 1)) ** 0.5
+        half = float(stats.t.ppf(0.975, n - 1)) * sd / n ** 0.5
+        lower = sum(v < 0 for v in values)
+        return dict(n=n, values_pct=values, mean_pct=mean, sd_pct_points=sd, ci95_pct=[mean - half, mean + half],
+                    lower_than_spt=lower, sign_p_two_sided=float(stats.binomtest(lower, n, 0.5).pvalue),
+                    wilcoxon_p_two_sided=float(stats.wilcoxon(values, alternative="two-sided", method="exact").pvalue))
+    return dict(order=list(MONTHS_ABC) + ["12804801"] + list(MONTHS_EFG),
+                seven_capped_efg=summary(capped), seven_uncapped_efg=summary(uncapped),
+                registered_abc=summary(capped[:3]),
+                second_seed_minus_main_pct_points=dict(
+                    development=dev["es_second_seed"]["cost_pct"] - dev["es_main"]["cost_pct"],
+                    d_12804801=d["es_second_seed"] - d["es_main"]))
+
+
 def main():
     numbers = dict(validation_vs_spt_pct=validation_curves(), development_month=development_month(),
                    months_abc=months_abc(), month_d_12804801=month_d(), months_efg=months_efg(),
@@ -318,7 +350,7 @@ def main():
                    vessel_handling_vs_plan=vessel_handling_vs_plan(), pilot_agreement=pilot_agreement(),
                    guide_screen=guide_screen(), pretraining=pretraining(), training_wall_clock=training_wall_clock(),
                    sampled_arm=sampled_arm(), break_even=break_even_all(), efg_uncapped=efg_uncapped(),
-                   es_noise_scale=es_noise_scale())
+                   es_noise_scale=es_noise_scale(), scenario_statistics=scenario_statistics())
     OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}")
 
