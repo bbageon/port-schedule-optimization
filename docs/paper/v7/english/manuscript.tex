@@ -1,4 +1,6 @@
-% Compile with pdfLaTeX, Biber, then pdfLaTeX twice.
+% Official J-KICS LaTeX template (JKICS_latex_v2.zip; template and JKICS.cls version 2026/10/08, pdfLaTeX revision).
+% Compile with pdfLaTeX, Biber, then pdfLaTeX twice, or run latexmk with the template's latexmkrc.
+% Use [review] for an anonymous, separate title/abstract page.
 \documentclass[review]{JKICS}
 \usepackage{amsmath,array,booktabs}
 \usepackage{tikz}
@@ -9,24 +11,28 @@
   panel/.style={font=\sffamily\bfseries\footnotesize,anchor=west},
   labeltext/.style={font=\sffamily\footnotesize,align=center}}
 \usepackage[hidelinks]{hyperref}
-\renewcommand*{\bibfont}{\small}
-\AtBeginBibliography{\setlength{\bibitemsep}{0pt}\setlength{\emergencystretch}{1.5em}}
+
+% set distance between text columns (template setting)
+\setlength\columnsep{0.39in}
+
+% control footnote indentation and alignment (template setting)
+\makeatletter
+\renewcommand\@makefntext[1]{\leftskip=2em\hskip-2em\@makefnmark \hspace{1em}#1}
+\makeatother
+
+% paper metadata (template placeholders; the journal assigns the values)
+\def\pubyear{xx} % last 2 digit of publication year
+\def\pubmonth{xx} % publication month
+\def\pubvol{xx} % volume
+\def\pubiss{xx} % issue no
+\def\artidx{xx} % article index
+\def\paperdoi{xx.xxxx/kics.xxxx.xx.x.x} % template placeholder only
+
 \title{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies}
 \shorttitle{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes}
 \hypersetup{pdftitle={Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies},pdfauthor={}}
 \addbibresource{references.bib}
 
-% English running heads for the anonymous manuscript, before issue assignment.
-\makeatletter
-\fancyhead[LE]{\jkics@headfont\jkics@journal}
-\fancyhead[RO]{\jkics@headfont\jkics@shorttitle}
-\fancypagestyle{jkicsfirst}{\fancyhf{}\fancyhead[L]{\jkics@headfont\jkics@journal}
-  \fancyfoot[LE,RO]{\jkics@footer}}
-\makeatother
-
-\setlength{\floatsep}{6pt plus 1pt minus 1pt}
-\setlength{\intextsep}{6pt plus 1pt minus 1pt}
-\setlength{\textfloatsep}{8pt plus 1pt minus 1pt}
 \begin{document}
 \begin{frontmatter}
 \maketitle
@@ -161,8 +167,6 @@ The registered daily criterion runs to the exit gate; each visit's exit travel i
 
 Later studies reused the frozen policy on four further scenarios. A replication study reserved three scenarios. In two of them the generated plans exceeded block capacity, and no policy, including SPT, completed the workload, so its registered verdict was a failed replication. We report the remaining scenario as D. Subsequent scenarios were screened before any run: every block's planned peak inventory had to stay within 90\% of its 1,440 slots. A later audit found that scenario C also planned one block, Y17, at 101\% of capacity. The first three scenarios that passed (E--G) were used to compare ES\(^\dagger\), GSPO and GRPO with SPT. Their registered ledgers cap truck times at 24 h and vessel times at 72 h. The truck cap applied to at most 0.33\% of visits under any policy, and the vessel cap to one GRPO call in scenario G.
 
-% Keep enlarged plots near the paragraphs discussing them in the two-column body.
-\renewcommand{\floatpagefraction}{0.88}
 \section{Results and Discussion}
 \subsection{Dispatch performance by demand}\label{subsec:screen}
 Among seven rules, shortest processing time (SPT) gave the lowest mean dwell at 3,500, 7,500 and 15,000 orders per day (22.84, 44.72 and 154.30 min). At 15,000 orders, 15\% of admitted trucks under SPT and 30\% under arrival order had not left by midnight, so these means are lower bounds and understate the gaps between rules. Figure~\ref{fig:rules} enlarges the two lower volumes.
@@ -305,5 +309,7 @@ All methods faced identical schedules, and the seven held-out scenarios vary arr
 
 The tested blocks share crane capacity between truck and vessel jobs. In a typical end-loaded perpendicular yard, seaside and landside transfer points sit at opposite block ends\cite{lee2013}, and cranes can be assigned distinct primary roles\cite{kim2021}. Hybrid designs have other feasible assignments. For example, a U-shaped terminal can combine side handovers with separate internal and external truck routes\cite{hybrid2026}. Applying the policy there would require specifying transfer points, vehicle routes and crane service areas for that layout. Its effectiveness in perpendicular and hybrid yards remains untested.
 
+% Flush pending figures/tables before starting the reference list (template setting).
+\FloatBarrier
 \printbibliography
 \end{document}
