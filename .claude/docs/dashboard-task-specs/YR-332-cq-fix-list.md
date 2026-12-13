@@ -167,7 +167,7 @@
   - 참고문헌 [16] Hanjin New Port Co.(설비 쪽), [24] Busan Port Authority(터미널별 처리량)가 이름을 드러낸다. 안: (가) 본문만 바꾸고 참고문헌은 둔다(권장, 근거 유지) / (나) 두 건을 빼고 21블록·42대·처리량 비교를 설계값으로만 둔다(2.2 타당성 약해짐).
 - **하네스 점검**: 사용자 수준에 설치된 thesis-writing-harness의 가이드 7개(논리 구성·어감·문체·그림·표·용어와 수치·최종 대조)로 국·영문을 읽었다. 프로젝트 설정 파일(`.claude/rules/thesis-writing-harness.md`)은 없어 가이드를 직접 적용했다.
 - **꼭 고칠 것**
-  - 53 · 한 대상에 이름이 여럿: 모방 정책이 imitation / guided starting policy / guided network / rule-initialized, 국문 가이드 정책 / 사전학습 정책 / 규칙 초기화 신경망. 국문 3.3의 '가이드'는 SPT인데 3.6·4.2의 '가이드 정책'은 사전학습 정책이고, 4.2 첫 문장은 16세대 정책까지 '가이드 정책'이라 부른다. 운영 방식(highest-score selection / deterministic / greedy, 최고점 선택 / 결정적), 실행 단위(rollouts / simulations, generation / update)도 하나로.
+  - 53 · 한 대상에 이름이 여럿: 모방 정책이 imitation / guided starting policy / guided network / rule-initialized, 국문 가이드 정책 / 사전학습 정책 / 규칙 초기화 신경망. 국문 3.3의 '가이드'는 SPT인데 3.6·4.2의 '가이드 정책'은 사전학습 정책이고, 4.2 첫 문장은 16세대 정책까지 '가이드 정책'이라 부른다. 운영 방식(highest-score selection / deterministic / greedy, 최고점 선택 / 결정적), 실행 단위(rollouts / simulations, generation / update)도 하나로. 지표 이름도 섞여 있다: 영문 turn time 5곳·truck time 7곳, 국문 턴타임 7곳·트럭 시간 11곳·방문시간 1곳, 본선 시간 7곳·본선 작업시간 6곳. 정의(식 1·2)의 이름을 쓰고 줄임말은 처음에 한 번 밝힌다. ('유의'·significant는 0곳이라 문제없다.)
   - 54 · 정의보다 먼저 쓴 용어: '개발 시나리오'(초록·2.4)와 '판정일'(2.4)이 3.6에서야 정의된다. 2.2에 시나리오 역할(개발·예약 시험 A~C·추가 D~G)과 판정일(3~30일째)을 한 문장씩.
   - 55 · 규칙 이름: 국문 서론 '한 방향 이동·가까운 트럭 먼저', 2.4 '단방향·최근접', 표 2 영어. 영문 서론 nearest truck first, 2.4 nearest job.
   - 56 · 단위 '건'의 혼용(국문): 트럭 방문(하루 3,500건), 배차 결정(20,286건), 본선 작업(232,258건)이 모두 '건'이고 2.2·표 1은 '회'. 영문 3.4의 truck orders도 visits로.
