@@ -342,6 +342,44 @@ def scenario_statistics():
                     d_12804801=d["es_second_seed"] - d["es_main"]))
 
 
+def other_rules():
+    """YR-332-dr (2026-12-13): six other classical rules without the 24-minute promotion, 30-day replays.
+
+    Development scenario (Sec. 2.4 of the restructured manuscript) and reserved scenarios A-C (best other rule).
+    Null until outputs/reports/yr332_other_rules_30day/summary.json exists.
+    """
+    path = R / "yr332_other_rules_30day/summary.json"
+    if not path.exists():
+        return None
+    s = read(path)
+    out = {}
+    for scenario, entry in s["scenarios"].items():
+        rules = {r: (None if v is None else dict(cost_pct=pct(v["cost_vs_spt"]), truck_min=v["truck_min_per_visit"],
+                                                  vessel_h=v["ship_h_per_call"], complete=v["complete"],
+                                                  unfinished_trucks=v["unfinished_trucks"],
+                                                  unfinished_ships=v["unfinished_ships"], days_lower=v["days_lower"],
+                                                  max_daily_ratio=v["max_daily_ratio"],
+                                                  stop_first_key=v["stop_condition_first_key"],
+                                                  by_load=None if not v.get("by_load") else
+                                                  {k: dict(days=g["days"], cost_pct=pct(g["cost_vs_spt"]),
+                                                           truck_min=g["truck_min_per_visit_minus_spt"],
+                                                           vessel_h=g["ship_h_per_call_minus_spt"])
+                                                   for k, g in v["by_load"].items()}))
+                 for r, v in entry["rules"].items()}
+        row = dict(spt=entry["spt"], rules=rules)
+        if "control_reproduces_stored_spt" in entry:
+            row["control_reproduces_stored_spt"] = entry["control_reproduces_stored_spt"]
+        if "trained_vs_spt" in entry:
+            row["trained_vs_spt_pct"] = pct(entry["trained_vs_spt"])
+            row["rules_below_spt_pct"] = {r: pct(x) for r, x in entry["rules_below_spt"].items()}
+        if entry.get("best_other_rule"):
+            b = entry["best_other_rule"]
+            row["best_other_rule"] = dict(rule=b["rule"], cost_pct=pct(b["cost_vs_spt"]),
+                                          trained_vs_best_pct=pct(b["trained_vs_best"]))
+        out[scenario] = row
+    return out
+
+
 def main():
     numbers = dict(validation_vs_spt_pct=validation_curves(), development_month=development_month(),
                    months_abc=months_abc(), month_d_12804801=month_d(), months_efg=months_efg(),
@@ -350,7 +388,8 @@ def main():
                    vessel_handling_vs_plan=vessel_handling_vs_plan(), pilot_agreement=pilot_agreement(),
                    guide_screen=guide_screen(), pretraining=pretraining(), training_wall_clock=training_wall_clock(),
                    sampled_arm=sampled_arm(), break_even=break_even_all(), efg_uncapped=efg_uncapped(),
-                   es_noise_scale=es_noise_scale(), scenario_statistics=scenario_statistics())
+                   es_noise_scale=es_noise_scale(), scenario_statistics=scenario_statistics(),
+                   other_rules=other_rules())
     OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}")
 
