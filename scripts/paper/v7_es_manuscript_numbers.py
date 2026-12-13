@@ -178,11 +178,147 @@ def demand_groups():
     return out
 
 
+# ---------------------------------------------------------------- added for review items 18-40 (2026-12-13)
+def vessel_handling_vs_plan():
+    """Item 18: realized vessel handling time against the planned duration (moves x cadence), scenarios A-C.
+
+    Needs the local ledgers under build/; null when absent.
+    """
+    base = REPO / "build/yr332_joint_turnaround/confirmation"
+    if not (base / f"{MONTHS_ABC[0]}/month.json.gz").exists():
+        return None
+    out, rates = {}, []
+    for m in MONTHS_ABC:
+        doc = json.load(gzip.open(base / f"{m}/month.json.gz", "rt", encoding="utf8"))
+        streams = {}
+        for rows in doc["vessels_by_day"].values():
+            for r in rows:
+                streams.setdefault(r["ship"], []).append(r)
+        out[m] = {}
+        for arm in ("rule", "es"):
+            ships = read(base / f"runs/{m}-{arm}/ships.json")
+            planned = [max(r["moves"] * r["cadence_s"] for r in streams[s["ship"]]) for s in ships]
+            ratio = sorted(s["seconds"] / p for s, p in zip(ships, planned))
+            out[m][arm] = dict(calls=len(ships), mean_h=sum(s["seconds"] for s in ships) / len(ships) / 3600,
+                               planned_mean_h=sum(planned) / len(planned) / 3600, median_ratio=ratio[len(ratio) // 2])
+            if arm == "rule":
+                for s in ships:
+                    for r, finish in zip(streams[s["ship"]], s["stream_finishes"]):
+                        rates.append(r["moves"] / ((finish - r["start_s"]) / 3600))
+    rates.sort()
+    out["spt_quay_crane_moves_per_h_median"] = rates[len(rates) // 2]
+    out["planned_moves_per_h"] = 3600 / doc["vessels_by_day"]["0"][0]["cadence_s"]
+    return out
+
+
+def pilot_agreement():
+    """Item 21: perturbation-size pilot, sign agreement of mirrored-pair differences between schedules."""
+    s = read(R / "yr332_policy_level_search/summary.json")
+    out = {}
+    for name, key in (("judged", "levels"), ("all_inputs", "levels_all_inputs")):
+        for level, v in s[key].items():
+            k = len(v["inputs"])
+            n = len(v["differences"]) * k * (k - 1) // 2
+            out[f"{name}_{level}"] = dict(inputs=k, comparisons=n, agree=round(v["same_sign_share"] * n),
+                                          share=v["same_sign_share"])
+    out["excluded_input_rule_complete"] = {str(i): s["base_vs_rule"][str(i)]["rule_complete"] for i in s["inputs"]}
+    return out
+
+
+def guide_screen():
+    """Items 22 and 37: one-day rule screen conditions and midnight censoring at 15,000 orders."""
+    ev = R / "yr332_classical_eval/evaluation"
+    rules = ("fcfs_arrival", "spt", "nearest", "vessel_fcfs", "vessel_nearest", "unidirectional", "distance_wait")
+    out = {}
+    for load in (3500, 7500, 15000):
+        docs = {r: json.load(gzip.open(ev / f"{r}-0-{load}.json.gz", "rt", encoding="utf8")) for r in rules}
+        meta = docs["spt"]["probe"]["metadata"]
+        out[str(load)] = dict(day_seed=docs["spt"]["seed"],
+                              initial_occupancy=meta["initial_containers"] / (meta["blocks"] * 1440),
+                              not_admitted={r: load - d["result"]["admitted"] for r, d in docs.items()},
+                              censored={r: d["result"]["n_censored"] for r, d in docs.items()},
+                              admitted={r: d["result"]["admitted"] for r, d in docs.items()})
+    return out
+
+
+def pretraining():
+    """Item 27: start network and decisions used for rule imitation."""
+    im = read(R / "yr332_policy_level_search/imitation.json")
+    return dict(start=im["start"], train_decisions=im["train_steps"], validation_decisions=im["validation_steps"],
+                epochs=len(im["history"]) - 1, optimizer=im["optimizer"])
+
+
+def training_wall_clock():
+    """Item 28: wall-clock hours of the 16 main-run generations (16 parallel rollouts); needs the local log."""
+    log = REPO / "build/yr332_joint_turnaround/es-training/main.log"
+    if not log.exists():
+        return None
+    lines = log.read_text(encoding="utf-8").splitlines()
+    first = next(x for x in lines if " generation 0: " in x and "runs pending" in x)[:8]
+    last = next(x for x in lines if " generation 15: center vs rule" in x)[:8]
+
+    def sec(t):
+        h, m, s = map(int, t.split(":"))
+        return 3600 * h + 60 * m + s
+    return dict(start=first, end=last, hours=(sec(last) - sec(first)) / 3600, parallel_rollouts=16)
+
+
+def sampled_arm():
+    """Item 31: sampling from the trained policy in A-C, and the over-capacity block in C."""
+    s = read(R / "yr332_confirmation/summary.json")["months"]
+    out = {}
+    for m in MONTHS_ABC:
+        v = s[m]["sampled_vs_rule"]
+        out[m] = dict(cost_pct=pct(v["month_weighted_relative"]), days_lower=v["days_lower"],
+                      window_days=v["window_days"], max_daily_ratio=s[m]["stop_rule"]["es-sampled"]["max_ratio"])
+    sa, ru = (read(R / f"yr332_confirmation/runs/12504501-{a}.json")["days"] for a in ("es-sampled", "rule"))
+    ratio = {int(k): sa[k]["turn_min"] / ru[k]["turn_min"] for k in sorted(ru, key=int) if ru[k]["turn_min"]}
+    cap = read(R / "yr332_block_capacity/summary.json")["12504501"]
+    out["c_daily_turn_ratio_by_key"] = {str(k): round(v, 3) for k, v in ratio.items()}
+    out["c_block_plan"] = dict(block=cap["plan"]["top_block"], planned_peak=cap["plan"]["top_stock"],
+                               planned_peak_day_0based=cap["plan"]["top_day"], share=cap["plan"]["top_share"])
+    out["c_block_runs"] = cap["runs"]
+    return out
+
+
+def break_even_all():
+    """Item 34: truck-minutes saved per added vessel-minute, all seven scenarios (E-G on the capped ledgers)."""
+    out = {m: v["break_even_weight"] for m, v in months_abc().items()}
+    rd = {a: read(R / f"yr332_es_replication/r1/final/12804801-{a}.json") for a in ("rule", "cj")}
+    out["12804801"] = ((rd["rule"]["truck_minutes"] - rd["cj"]["truck_minutes"])
+                       / (rd["cj"]["ship_minutes"] - rd["rule"]["ship_minutes"]))
+    for m in MONTHS_EFG:
+        rule, cj = (read(R / f"yr332_ship_margin_es/final/{m}-{a}.json")["capped"] for a in ("rule", "cj"))
+        out[m] = (rule["truck_minutes"] - cj["truck_minutes"]) / (cj["ship_minutes"] - rule["ship_minutes"])
+    return out
+
+
+def efg_uncapped():
+    """Item 35: E-G cost change without the registered 24 h / 72 h caps."""
+    out = {}
+    for m in MONTHS_EFG:
+        led = {a: read(R / f"yr332_ship_margin_es/final/{m}-{a}.json") for a in ("rule", "cj", "ct")}
+        out[m] = {a: dict(uncapped_pct=pct(led[a]["weighted"] / led["rule"]["weighted"] - 1),
+                          capped_pct=pct(led[a]["capped"]["weighted"] / led["rule"]["capped"]["weighted"] - 1))
+                  for a in ("cj", "ct")}
+    return out
+
+
+def es_noise_scale():
+    """Item 36: gradient noise scale of the evolution strategy, generations 0-3 pooled (YR-332-de)."""
+    d = read(R / "yr332_direction_extension/noise/es.json")
+    return dict(pooled_0_3_runs=d["pooled_0_3"]["noise_scale_runs"], runs_per_generation=96)
+
+
 def main():
     numbers = dict(validation_vs_spt_pct=validation_curves(), development_month=development_month(),
                    months_abc=months_abc(), month_d_12804801=month_d(), months_efg=months_efg(),
                    diagnosis=diagnosis(), contested_choice_cj=behaviour(),
-                   single_decision_ripple=single_decision_ripple(), demand_groups_abc=demand_groups())
+                   single_decision_ripple=single_decision_ripple(), demand_groups_abc=demand_groups(),
+                   vessel_handling_vs_plan=vessel_handling_vs_plan(), pilot_agreement=pilot_agreement(),
+                   guide_screen=guide_screen(), pretraining=pretraining(), training_wall_clock=training_wall_clock(),
+                   sampled_arm=sampled_arm(), break_even=break_even_all(), efg_uncapped=efg_uncapped(),
+                   es_noise_scale=es_noise_scale())
     OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}")
 

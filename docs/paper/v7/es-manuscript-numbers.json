@@ -420,5 +420,330 @@
     "cost_pct": -13.4268
    }
   }
+ },
+ "vessel_handling_vs_plan": {
+  "12304301": {
+   "rule": {
+    "calls": 94,
+    "mean_h": 29.068875887580607,
+    "planned_mean_h": 13.567117988394584,
+    "median_ratio": 1.8910814879362927
+   },
+   "es": {
+    "calls": 94,
+    "mean_h": 30.03204515432216,
+    "planned_mean_h": 13.567117988394584,
+    "median_ratio": 2.0831915210379366
+   }
+  },
+  "12404401": {
+   "rule": {
+    "calls": 99,
+    "mean_h": 30.27516786323064,
+    "planned_mean_h": 13.861157024793389,
+    "median_ratio": 1.9415515904440805
+   },
+   "es": {
+    "calls": 99,
+    "mean_h": 31.141121413235314,
+    "planned_mean_h": 13.861157024793389,
+    "median_ratio": 2.0345735516891623
+   }
+  },
+  "12504501": {
+   "rule": {
+    "calls": 100,
+    "mean_h": 31.385018272140623,
+    "planned_mean_h": 14.053454545454548,
+    "median_ratio": 1.9760099100221906
+   },
+   "es": {
+    "calls": 100,
+    "mean_h": 33.841775939508445,
+    "planned_mean_h": 14.053454545454548,
+    "median_ratio": 2.215293720748754
+   }
+  },
+  "spt_quay_crane_moves_per_h_median": 15.555175315971757,
+  "planned_moves_per_h": 27.5
+ },
+ "pilot_agreement": {
+  "judged_5%": {
+   "inputs": 3,
+   "comparisons": 48,
+   "agree": 22,
+   "share": 0.4583333333333333
+  },
+  "judged_20%": {
+   "inputs": 3,
+   "comparisons": 48,
+   "agree": 40,
+   "share": 0.8333333333333334
+  },
+  "all_inputs_5%": {
+   "inputs": 4,
+   "comparisons": 96,
+   "agree": 49,
+   "share": 0.5104166666666666
+  },
+  "all_inputs_20%": {
+   "inputs": 4,
+   "comparisons": 96,
+   "agree": 73,
+   "share": 0.7604166666666666
+  },
+  "excluded_input_rule_complete": {
+   "9980301": true,
+   "9984302": true,
+   "9988303": false,
+   "9992304": true
+  }
+ },
+ "guide_screen": {
+  "3500": {
+   "day_seed": 9913900,
+   "initial_occupancy": 0.65,
+   "not_admitted": {
+    "fcfs_arrival": 0,
+    "spt": 0,
+    "nearest": 0,
+    "vessel_fcfs": 0,
+    "vessel_nearest": 0,
+    "unidirectional": 0,
+    "distance_wait": 0
+   },
+   "censored": {
+    "fcfs_arrival": 27,
+    "spt": 19,
+    "nearest": 25,
+    "vessel_fcfs": 29,
+    "vessel_nearest": 25,
+    "unidirectional": 22,
+    "distance_wait": 30
+   },
+   "admitted": {
+    "fcfs_arrival": 3500,
+    "spt": 3500,
+    "nearest": 3500,
+    "vessel_fcfs": 3500,
+    "vessel_nearest": 3500,
+    "unidirectional": 3500,
+    "distance_wait": 3500
+   }
+  },
+  "7500": {
+   "day_seed": 9913910,
+   "initial_occupancy": 0.65,
+   "not_admitted": {
+    "fcfs_arrival": 0,
+    "spt": 0,
+    "nearest": 0,
+    "vessel_fcfs": 0,
+    "vessel_nearest": 0,
+    "unidirectional": 0,
+    "distance_wait": 0
+   },
+   "censored": {
+    "fcfs_arrival": 118,
+    "spt": 78,
+    "nearest": 124,
+    "vessel_fcfs": 111,
+    "vessel_nearest": 108,
+    "unidirectional": 61,
+    "distance_wait": 93
+   },
+   "admitted": {
+    "fcfs_arrival": 7500,
+    "spt": 7500,
+    "nearest": 7500,
+    "vessel_fcfs": 7500,
+    "vessel_nearest": 7500,
+    "unidirectional": 7500,
+    "distance_wait": 7500
+   }
+  },
+  "15000": {
+   "day_seed": 9913920,
+   "initial_occupancy": 0.65,
+   "not_admitted": {
+    "fcfs_arrival": 561,
+    "spt": 594,
+    "nearest": 716,
+    "vessel_fcfs": 578,
+    "vessel_nearest": 703,
+    "unidirectional": 704,
+    "distance_wait": 556
+   },
+   "censored": {
+    "fcfs_arrival": 4261,
+    "spt": 2209,
+    "nearest": 3476,
+    "vessel_fcfs": 4314,
+    "vessel_nearest": 3552,
+    "unidirectional": 3476,
+    "distance_wait": 4303
+   },
+   "admitted": {
+    "fcfs_arrival": 14439,
+    "spt": 14406,
+    "nearest": 14284,
+    "vessel_fcfs": 14422,
+    "vessel_nearest": 14297,
+    "unidirectional": 14296,
+    "distance_wait": 14444
+   }
+  }
+ },
+ "pretraining": {
+  "start": "outputs\\reports\\yr332_vessel_turnaround\\models\\9951101\\update-5.pt",
+  "train_decisions": 336184,
+  "validation_decisions": 20286,
+  "epochs": 6,
+  "optimizer": "Adam lr 0.001, batch 256"
+ },
+ "training_wall_clock": {
+  "start": "08:15:15",
+  "end": "21:47:56",
+  "hours": 13.544722222222223,
+  "parallel_rollouts": 16
+ },
+ "sampled_arm": {
+  "12304301": {
+   "cost_pct": -6.2417,
+   "days_lower": 27,
+   "window_days": 28,
+   "max_daily_ratio": 1.0025204873803577
+  },
+  "12404401": {
+   "cost_pct": -2.0179,
+   "days_lower": 19,
+   "window_days": 28,
+   "max_daily_ratio": 1.3303059005793316
+  },
+  "12504501": {
+   "cost_pct": 103.2744,
+   "days_lower": 7,
+   "window_days": 28,
+   "max_daily_ratio": 7.131160316942725
+  },
+  "c_daily_turn_ratio_by_key": {
+   "0": 0.858,
+   "1": 0.87,
+   "2": 0.802,
+   "3": 0.936,
+   "4": 0.945,
+   "5": 0.887,
+   "6": 0.948,
+   "7": 0.875,
+   "8": 0.826,
+   "9": 3.08,
+   "10": 2.106,
+   "11": 3.726,
+   "12": 3.88,
+   "13": 3.875,
+   "14": 2.572,
+   "15": 4.716,
+   "16": 3.568,
+   "17": 7.131,
+   "18": 3.836,
+   "19": 4.657,
+   "20": 3.66,
+   "21": 1.553,
+   "22": 2.541,
+   "23": 3.041,
+   "24": 2.847,
+   "25": 2.154,
+   "26": 1.43,
+   "27": 3.076,
+   "28": 4.311,
+   "29": 1.256
+  },
+  "c_block_plan": {
+   "block": "Y17",
+   "planned_peak": 1459,
+   "planned_peak_day_0based": 9.01,
+   "share": 1.013
+  },
+  "c_block_runs": {
+   "rule": {
+    "full_blocks": [],
+    "first_full_day": null,
+    "top_block": "Y17",
+    "top_stock": 1396,
+    "top_day": 10,
+    "unfinished_last": 0
+   },
+   "start": {
+    "full_blocks": [],
+    "first_full_day": null,
+    "top_block": "Y17",
+    "top_stock": 1386,
+    "top_day": 10,
+    "unfinished_last": 0
+   },
+   "es": {
+    "full_blocks": [],
+    "first_full_day": null,
+    "top_block": "Y17",
+    "top_stock": 1387,
+    "top_day": 10,
+    "unfinished_last": 0
+   },
+   "es-sampled": {
+    "full_blocks": [
+     "Y17"
+    ],
+    "first_full_day": 12,
+    "top_block": "Y17",
+    "top_stock": 1440,
+    "top_day": 12,
+    "unfinished_last": 0
+   }
+  }
+ },
+ "break_even": {
+  "12304301": 398.9511458296192,
+  "12404401": 364.7521532705848,
+  "12504501": 208.17825154082846,
+  "12804801": 290.18835699898665,
+  "13505501": 209.22009788784814,
+  "13805801": 585.3682851856744,
+  "14006001": 363.0689864769777
+ },
+ "efg_uncapped": {
+  "13505501": {
+   "cj": {
+    "uncapped_pct": -6.0162,
+    "capped_pct": -5.4272
+   },
+   "ct": {
+    "uncapped_pct": -6.4972,
+    "capped_pct": -5.8997
+   }
+  },
+  "13805801": {
+   "cj": {
+    "uncapped_pct": -7.0627,
+    "capped_pct": -6.6592
+   },
+   "ct": {
+    "uncapped_pct": -6.4545,
+    "capped_pct": -6.0529
+   }
+  },
+  "14006001": {
+   "cj": {
+    "uncapped_pct": -6.7236,
+    "capped_pct": -6.1517
+   },
+   "ct": {
+    "uncapped_pct": -5.855,
+    "capped_pct": -5.3109
+   }
+  }
+ },
+ "es_noise_scale": {
+  "pooled_0_3_runs": 13704.143654042906,
+  "runs_per_generation": 96
  }
 }
