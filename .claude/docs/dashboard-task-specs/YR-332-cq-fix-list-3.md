@@ -3,7 +3,7 @@
 - 상위: [[YR-332-cq]] · [수정 목록 1](YR-332-cq-fix-list.md)(1~65) · [수정 목록 2](YR-332-cq-fix-list-2.md)(66~83) · 점검 작업 [[YR-332-dy]]. 상태 표기와 반영 규칙은 목록 1과 같다.
 - 사용자 지시(12/15) "일단 기본적인 다 고치고, 다시 한번 각 목차별로 소목차별로 읽으면서 점검해봐".
 - **대상**: 66~83 반영본(커밋 `10de5b25`). 영문 tex와 국문 Word의 글을 초록부터 참고문헌까지 절 단위로 읽었다. 기준은 [규칙 파일](../../rules/thesis-writing-harness.md)과 하네스 가이드 7개다.
-- 원고는 고치지 않았다. 아래는 모두 '제안'이다.
+- 원고는 고치지 않았다. 아래는 모두 '제안'이다. 항목별 바꿀 문장과 75의 원 기록은 [반영 계획](YR-332-cq-fix-list-3-plan.md)에 있다.
 
 ## 절별 결과 한눈에
 
@@ -22,15 +22,13 @@
 
 ## 꼭 고칠 것
 
-- **84 · 'replication / 재현'이 세 가지를 가리킨다 (국·영)**
-  - (가) 새 시드로 다시 학습한 실행: 표 3 'ES, replication', 4.2·4.5·Ⅴ의 'replication run / 재현 실행'. 국문 4.2 첫 언급은 '다시 학습한 실행'이다.
-  - (나) 3.6의 시나리오 세 곳을 예약한 연구: "A replication study … its registered verdict was a failed replication / 재현 실험 … 재현 실패". 시나리오 D가 여기서 나왔다.
-  - (다) 4.2의 통계 표현: "Treating each scenario as one paired replication [33]". 국문은 '반복'이라 겹치지 않는다.
-  - 표 3 캡션 "the replication used new seeds" 바로 다음에 3.6의 "failed replication"을 읽으면, 독자는 같은 실행이 실패했다고 읽을 수 있다.
-  - 제안
-    - (가)만 replication / 재현 실행으로 남긴다. 국문 4.2 첫 언급: "새 섭동·일정 시드로 다시 학습한 재현 실행(표 3의 ES, replication)은 −7.62%".
-    - (나): "A second confirmation study reserved three scenarios. In two of them …, so its registered verdict was failure." / "두 번째 확증 연구는 시나리오 세 곳을 예약했으나, … 등록 판정은 실패였다."
-    - (다): "Treating each scenario as one paired observation [33]".
+- **84 · '재현 실패'가 다시 학습한 정책의 실패로 읽힌다 (국·영) — 12/15 정정**
+  - 점검 때는 (가)와 (나)를 다른 것으로 적었다. [반영 계획](YR-332-cq-fix-list-3-plan.md)을 쓰며 YR-332-cr 명세를 확인해 보니 같은 연구다. 아래가 정정한 내용이다.
+  - (가) 4.2·표 3·4.5·Ⅴ의 'replication run / 재현 실행'은 새 섭동·일정 시드로 다시 학습한 실행이다.
+  - (나) 3.6의 "A replication study … its registered verdict was a failed replication / 재현 실험 … 재현 실패"는 (가)를 만든 연구다. 예약한 시나리오 셋 중 둘은 SPT를 포함한 어느 정책도 끝내지 못했고, 남은 하나가 D다.
+  - 원고는 (가)와 (나)를 잇지 않는다. 그래서 '재현 실패'가 '다시 학습한 정책이 결과를 재현하지 못했다'로 읽힌다. 실제로 그 정책은 비교할 수 있었던 개발 시나리오와 D에서 SPT보다 쌌다.
+  - (다) 4.2 "Treating each scenario as one paired replication [33]"은 통계 용어라 뜻이 또 다르다.
+  - 제안: 3.6에서 재현 연구가 재현 실행을 만들었음을 밝히고, 실패 판정은 정책을 비교할 수 없었던 탓임을 적는다. (다)는 'paired observation / 짝지은 관측'으로 바꾼다. 문장은 반영 계획 84에 있다.
 - **85 · 4.4 '가중치를 움직인 거리'가 어떤 거리인지 없다 (국·영)**
   - "moved the weights 0.47 (GSPO) and 0.15 (GRPO) … against 9.53". 뒤의 "a distance of 9.34"도 같다.
   - 기록상 정책 가중치 39,521개의 변화 벡터 길이(유클리드 길이, L2 노름)다. 근거: `scripts/v7/direction_extension.py`의 `learned.norm()`, 수치 파일 `diagnosis/gspo/distance` 0.467·`es_distance` 9.529.
