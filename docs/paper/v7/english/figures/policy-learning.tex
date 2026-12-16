@@ -16,9 +16,9 @@
 \node[panel] at (0,-1.94) {\langlabel{(b) Policy training}{(b) 정책 학습}};
 \node[learn] (guide) at (.99,-2.65) {\langlabel{SPT\\choices}{SPT의\\선택}};
 \node[learn] (init) at (3.43,-2.65) {\langlabel{Pretrained\\weights \(\theta_0\)}{사전학습\\가중치 \(\theta_0\)}};
-\node[learn] (pairs) at (5.87,-2.65) {\langlabel{Paired policies\\\(\theta\pm\sigma\epsilon_k\)}{대칭 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
+\node[learn] (pairs) at (5.87,-2.65) {\langlabel{Mirrored pairs\\\(\theta\pm\sigma\epsilon_k\)}{대칭 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
 \node[learn] (roll) at (5.87,-3.93) {\langlabel{Shared training\\schedules}{공유\\학습 일정}};
-\node[learn] (rank) at (3.43,-3.93) {\langlabel{Rank policies\\by total cost}{총비용으로\\정책 순위}};
+\node[learn] (rank) at (3.43,-3.93) {\langlabel{Rank by\\summed cost}{합산 비용\\기준 순위}};
 \node[learn] (update) at (.99,-3.93) {\langlabel{Updated\\weights \(\theta\)}{갱신된\\가중치 \(\theta\)}};
 \draw[flow] (guide)--(init); \draw[flow] (init)--(pairs);
 \draw[flow] (pairs)--(roll); \draw[flow] (roll)--(rank); \draw[flow] (rank)--(update);

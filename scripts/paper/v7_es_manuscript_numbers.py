@@ -140,8 +140,12 @@ def ppo_rows():
 
 def month_d():
     ref = read(R / "yr332_es_replication/r1/reference.json")["12804801"]
+    plan = read(R / "yr332_block_capacity/summary.json")["12804801"]["plan"]
     return dict(es_main=pct(ref["cj_vs_rule"]["month_weighted_relative"]), es_second_seed=pct(ref["rep_vs_rule"]["month_weighted_relative"]),
-                days_lower_main=ref["cj_vs_rule"]["days_lower"], days_lower_second=ref["rep_vs_rule"]["days_lower"])
+                days_lower_main=ref["cj_vs_rule"]["days_lower"], days_lower_second=ref["rep_vs_rule"]["days_lower"],
+                # item 188: conclusion 'vessel time rose in every scenario' and 'D-G plan every block within 90%'
+                truck_min_main=ref["cj_vs_rule"]["turn_min_per_truck"], vessel_h_main=ref["cj_vs_rule"]["ship_h_per_ship"],
+                planned_peak_share=plan["top_share"], planned_peak_block=plan["top_block"])
 
 
 def diagnosis():
