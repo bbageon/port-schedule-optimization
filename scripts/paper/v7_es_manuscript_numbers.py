@@ -530,19 +530,27 @@ def weekly_blocks_abc():
     return dict(blocks=len(values), lower_than_spt=sum(v < 0 for v in values), cost_pct=rows)
 
 
+def break_even_range(be):
+    """Item 148: one range for the seven scenarios (the text quotes min and max, E-G capped)."""
+    lo, hi = min(be, key=be.get), max(be, key=be.get)
+    return dict(min=be[lo], max=be[hi], scenario_min=lo, scenario_max=hi, scenarios=len(be))
+
+
 def main():
+    be = break_even_all()
     numbers = dict(validation_vs_spt_pct=validation_curves(), development_month=development_month(),
                    months_abc=months_abc(), month_d_12804801=month_d(), months_efg=months_efg(),
                    diagnosis=diagnosis(), contested_choice_cj=behaviour(),
                    single_decision_ripple=single_decision_ripple(), demand_groups_abc=demand_groups(),
                    vessel_handling_vs_plan=vessel_handling_vs_plan(), pilot_agreement=pilot_agreement(),
                    guide_screen=guide_screen(), pretraining=pretraining(), training_wall_clock=training_wall_clock(),
-                   sampled_arm=sampled_arm(), break_even=break_even_all(), efg_uncapped=efg_uncapped(),
+                   sampled_arm=sampled_arm(), break_even=be, efg_uncapped=efg_uncapped(),
                    es_noise_scale=es_noise_scale(), scenario_statistics=scenario_statistics(),
                    other_rules=other_rules(), ppo_rows=ppo_rows(),
                    job_type_change_abc=job_type_change_abc(), imitation_agreement=imitation_agreement(),
                    es_vs_imitation_abc=es_vs_imitation_abc(), faster_truck_days_abc=faster_truck_days_abc(),
-                   contested_share=contested_share(), weekly_blocks_abc=weekly_blocks_abc())
+                   contested_share=contested_share(), weekly_blocks_abc=weekly_blocks_abc(),
+                   break_even_range=break_even_range(be))
     OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}")
 

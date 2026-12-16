@@ -9,14 +9,14 @@
 \node[panel] at (0,0) {\langlabel{(a) Yard crane dispatch}{(a) 야드크레인 배차}};
 \node[op] (state) at (.99,-.68) {\langlabel{Feasible crane--job pairs}{가능한\\크레인·작업\\조합}};
 \node[op] (score) at (3.43,-.68) {\langlabel{Attention\\network \(f_\theta\)}{어텐션\\신경망 \(f_\theta\)}};
-\node[op] (act) at (5.87,-.68) {\langlabel{Highest-score\\assignment}{최고점\\배정}};
+\node[op] (act) at (5.87,-.68) {\langlabel{Greedy\\assignment}{탐욕적\\배정}};
 \draw[flow] (state)--(score);
 \draw[flow] (score)--(act);
 \draw[flow,land] (act.south)--++(0,-.32) -| (state.south);
 \node[panel] at (0,-1.94) {\langlabel{(b) Policy training}{(b) 정책 학습}};
 \node[learn] (guide) at (.99,-2.65) {\langlabel{SPT\\choices}{SPT의\\선택}};
 \node[learn] (init) at (3.43,-2.65) {\langlabel{Pretrained\\weights \(\theta_0\)}{사전학습\\가중치 \(\theta_0\)}};
-\node[learn] (pairs) at (5.87,-2.65) {\langlabel{Paired policies\\\(\theta\pm\sigma\epsilon_k\)}{거울 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
+\node[learn] (pairs) at (5.87,-2.65) {\langlabel{Paired policies\\\(\theta\pm\sigma\epsilon_k\)}{대칭 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
 \node[learn] (roll) at (5.87,-3.93) {\langlabel{Shared training\\schedules}{공유\\학습 일정}};
 \node[learn] (rank) at (3.43,-3.93) {\langlabel{Rank policies\\by total cost}{총비용으로\\정책 순위}};
 \node[learn] (update) at (.99,-3.93) {\langlabel{Updated\\weights \(\theta\)}{갱신된\\가중치 \(\theta\)}};
