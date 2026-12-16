@@ -230,7 +230,7 @@ Pretraining raised agreement with SPT from 34.1\% to 98.1\% on 20,286 held-out d
 
 \subsection{Performance against the Baseline Rule}\label{subsec:spt}
 \begin{table}[htbp]
-\caption{Development scenario with 206,500 truck visits and 97 vessel calls. The replication run used new seeds. PPO labels give the per-decision credit window (block cost over the next 30 min, or one-hour discounting). Runs marked \(\dagger\) share one initial policy, schedules and budget; the shared initial policy cost 0.68\% less than SPT.}
+\caption{Development scenario with 206,500 truck visits and 97 vessel calls. The replication run used new seeds. PPO labels give the per-decision credit window (block cost over the next 30 min, or one-hour discounting). Runs marked \(\dagger\) share one initial policy, schedules and budget. This initial policy is the imitation policy with the first-layer weights of the vessel-slack input set to zero; it cost 0.68\% less than SPT.}
 \label{tab:development}
 \centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}\toprule
