@@ -10,6 +10,7 @@ import glob
 import gzip
 import itertools
 import json
+import math
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -420,6 +421,115 @@ def other_rules():
     return out
 
 
+# ---------------------------------------------------------------- added for fix item 134 (2026-12-16)
+def job_type_change_abc():
+    """Item 134, 그림 5 막대 끝 값: trained policy minus SPT by job type, scenarios A-C pooled.
+
+    Trucks by flow (GATE_IN drop-off, GATE_OUT pickup), minutes per visit. Vessels per call from the scheduled
+    start to the last quay finish of each work type (as in scripts/v7/es_reference_replay.py); a call with both
+    discharge and loading counts in both. Needs the local ledgers under build/; null when absent.
+    """
+    base = REPO / "build/yr332_joint_turnaround/confirmation"
+    if not (base / f"{MONTHS_ABC[0]}/month.json.gz").exists():
+        return None
+    kinds = (("drop_off", "GATE_IN"), ("pickup", "GATE_OUT"), ("discharge", "DISCHARGE"), ("loading", "LOAD"))
+    acc = {arm: {k: [0, 0.0] for _, k in kinds} for arm in ("rule", "es")}
+    moves = dict(DISCHARGE=0, LOAD=0)
+    for m in MONTHS_ABC:
+        doc = json.load(gzip.open(base / f"{m}/month.json.gz", "rt", encoding="utf8"))
+        streams = {}
+        for rows in doc["vessels_by_day"].values():
+            for r in rows:
+                streams.setdefault(r["ship"], []).append(r)
+        for arm in ("rule", "es"):
+            folder = base / f"runs/{m}-{arm}"
+            truck_min = 0.0
+            for line in gzip.open(folder / "trucks.jsonl.gz", "rt", encoding="utf8"):
+                t = json.loads(line)
+                acc[arm][t["flow"]][0] += 1
+                acc[arm][t["flow"]][1] += t["seconds"] / 60
+                truck_min += t["seconds"] / 60
+            ships = read(folder / "ships.json")
+            stored = read(R / f"yr332_confirmation/runs/{m}-{arm}.json")  # the ledger must be the committed run
+            assert math.isclose(truck_min, stored["truck_minutes"], rel_tol=1e-9)
+            assert math.isclose(sum(s["seconds"] for s in ships) / 60, stored["ship_minutes"], rel_tol=1e-9)
+            for s in ships:
+                last = {}
+                for r, finish in zip(streams[s["ship"]], s["stream_finishes"]):
+                    last[r["work"]] = max(last.get(r["work"], finish), finish)
+                    if arm == "rule":
+                        moves[r["work"]] += r["moves"]
+                assert max(last.values()) == s["finish"]
+                for work, finish in last.items():
+                    acc[arm][work][0] += 1
+                    acc[arm][work][1] += (finish - s["start"]) / 3600
+    out = {}
+    for name, k in kinds:
+        (n, rule_sum), (n_es, es_sum) = acc["rule"][k], acc["es"][k]
+        assert n == n_es
+        if k.startswith("GATE"):
+            out[name] = dict(visits=n, spt_min=rule_sum / n, es_min=es_sum / n, change_min=(es_sum - rule_sum) / n)
+        else:
+            out[name] = dict(calls=n, moves=moves[k], spt_h=rule_sum / n, es_h=es_sum / n,
+                             change_h=(es_sum - rule_sum) / n)
+    return out
+
+
+def imitation_agreement():
+    """Item 134, 4.1: agreement with SPT's choice on the held-out decisions before and after pretraining."""
+    im = read(R / "yr332_policy_level_search/imitation.json")
+    return dict(before_pct=pct(im["history"][0]["validation_agreement"]),
+                after_pct=pct(im["history"][-1]["validation_agreement"]),
+                epochs=im["history"][-1]["epoch"], validation_decisions=im["validation_steps"])
+
+
+def es_vs_imitation_abc():
+    """Item 134, 4.2: weighted cost of the trained policy relative to the imitation policy ('start'), A-C."""
+    out = {}
+    for m in MONTHS_ABC:
+        start, es = (read(R / f"yr332_confirmation/runs/{m}-{a}.json") for a in ("start", "es"))
+        out[m] = pct((es["truck_minutes"] + WEIGHT * es["ship_minutes"])
+                     / (start["truck_minutes"] + WEIGHT * start["ship_minutes"]) - 1)
+    out["saving_range_pct"] = sorted(-out[m] for m in MONTHS_ABC)
+    return out
+
+
+def faster_truck_days_abc():
+    """Item 134, 표 5 '트럭이 빠른 날': judged days (keys 2-29) with a lower daily mean truck turn time than SPT."""
+    s = read(R / "yr332_confirmation/summary.json")["months"]
+    out = {}
+    for m in MONTHS_ABC:
+        v = s[m]["es_vs_rule"]
+        es, rule = (read(R / f"yr332_confirmation/runs/{m}-{a}.json")["days"] for a in ("es", "rule"))
+        recount = sum(es[str(k)]["turn_min"] / es[str(k)]["trucks"] < rule[str(k)]["turn_min"] / rule[str(k)]["trucks"]
+                      for k in range(2, 30))
+        assert recount == v["days_lower"] and v["window_days"] == 28
+        out[m] = dict(days_lower=v["days_lower"], window_days=v["window_days"])
+    return out
+
+
+def contested_share():
+    """Item 134, 4.5 '약 3분의 1': decisions offering both a vessel and a truck job, development scenario (cj)."""
+    run = read(R / "yr332_contested_choice/cj-run.json")
+    return dict(contested_decisions=run["contested_steps"], decisions=run["steps"],
+                share=run["contested_steps"] / run["steps"])
+
+
+def weekly_blocks_abc():
+    """Item 134, 4.5 '7일 구간 12개': weighted cost in successive seven-day blocks of the judged days (keys 2-29)."""
+    rows = {}
+    for m in MONTHS_ABC:
+        es, rule = (read(R / f"yr332_confirmation/runs/{m}-{a}.json")["days"] for a in ("es", "rule"))
+        rows[m] = []
+        for first in range(2, 30, 7):
+            keys = [str(k) for k in range(first, first + 7)]
+            e = sum(es[k]["truck_min"] + WEIGHT * es[k]["ship_min"] for k in keys)
+            r = sum(rule[k]["truck_min"] + WEIGHT * rule[k]["ship_min"] for k in keys)
+            rows[m].append(pct(e / r - 1))
+    values = [v for m in MONTHS_ABC for v in rows[m]]
+    return dict(blocks=len(values), lower_than_spt=sum(v < 0 for v in values), cost_pct=rows)
+
+
 def main():
     numbers = dict(validation_vs_spt_pct=validation_curves(), development_month=development_month(),
                    months_abc=months_abc(), month_d_12804801=month_d(), months_efg=months_efg(),
@@ -429,7 +539,10 @@ def main():
                    guide_screen=guide_screen(), pretraining=pretraining(), training_wall_clock=training_wall_clock(),
                    sampled_arm=sampled_arm(), break_even=break_even_all(), efg_uncapped=efg_uncapped(),
                    es_noise_scale=es_noise_scale(), scenario_statistics=scenario_statistics(),
-                   other_rules=other_rules(), ppo_rows=ppo_rows())
+                   other_rules=other_rules(), ppo_rows=ppo_rows(),
+                   job_type_change_abc=job_type_change_abc(), imitation_agreement=imitation_agreement(),
+                   es_vs_imitation_abc=es_vs_imitation_abc(), faster_truck_days_abc=faster_truck_days_abc(),
+                   contested_share=contested_share(), weekly_blocks_abc=weekly_blocks_abc())
     OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}")
 
