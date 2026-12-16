@@ -57,6 +57,7 @@ def development_month():
         return dict(truck_min=r["truck_minutes"] / r["trucks"], vessel_h=r["ship_minutes"] / r["ships"] / 60,
                     cost_pct=pct(r["weighted"] / rule["weighted"] - 1))
     out = dict(spt=row(rule), imitation=row(es["start"]), es_main=row(es["es"]))
+    out.update(trucks=rule["trucks"], ships=rule["ships"])  # item 75: scenario size (Table 3 caption)
     spt24 = read(R / "yr332_unguarded_spt/comparison.json")["arms"]["SF_SPT"]
     out["spt_24min_promotion"] = dict(truck_min=spt24["truck_minutes"], vessel_h=spt24["ship_hours"],
                                       cost_pct=pct(spt24["weighted_minutes"] / rule["weighted"] - 1))
@@ -83,7 +84,14 @@ def months_abc():
         rows[m] = dict(trucks=rule["trucks"], ships=rule["ships"],
                        cost_pct=pct((es["truck_minutes"] + WEIGHT * es["ship_minutes"])
                                     / (rule["truck_minutes"] + WEIGHT * rule["ship_minutes"]) - 1),
-                       truck_minutes_saved=saved, vessel_minutes_added=added, break_even_weight=saved / added)
+                       truck_minutes_saved=saved, vessel_minutes_added=added, break_even_weight=saved / added,
+                       # item 75: per-policy means of Table 4 (truck min/visit, vessel h/call)
+                       spt=dict(truck_min=rule["truck_minutes"] / rule["trucks"],
+                                vessel_h=rule["ship_minutes"] / rule["ships"] / 60),
+                       es=dict(truck_min=es["truck_minutes"] / es["trucks"],
+                               vessel_h=es["ship_minutes"] / es["ships"] / 60))
+    rows["total"] = dict(trucks=sum(rows[m]["trucks"] for m in MONTHS_ABC),
+                         ships=sum(rows[m]["ships"] for m in MONTHS_ABC))
     return rows
 
 
@@ -110,7 +118,23 @@ def months_efg():
                 ships = sum(1 for x in read(folder / "ships.json") if x["seconds"] > 72 * 3600)
                 capped[arm] = dict(trucks_over_24h=trucks, ships_over_72h=ships)
         rows[m]["capped"] = capped or None
+    rows["total"] = dict(trucks=sum(rows[m]["trucks"] for m in MONTHS_EFG),
+                         ships=sum(rows[m]["ships"] for m in MONTHS_EFG))  # item 75: Table 5 caption
     return rows
+
+
+def ppo_rows():
+    """Item 75: the two earlier PPO policies on the development scenario (Table 3), cost at the same weight vs SPT."""
+    rule = read(R / "yr332_es_training/summary.json")["test_month"]["costs"]["rule"]
+    out = {}
+    for name, path in (("ppo_30min", "yr332_gate_age_curve/flat/evaluation/retrained/result.json"),
+                       ("ppo_1h", "yr332_one_hour_flat/evaluation/retrained/result.json")):
+        w = read(R / path)["windows"]["all"]
+        weighted = w["truck_minutes"] * w["trucks"] + WEIGHT * w["ship_hours"] * 60 * w["ships"]
+        out[name] = dict(source=f"outputs/reports/{path}", trucks=w["trucks"], ships=w["ships"],
+                         truck_min=w["truck_minutes"], vessel_h=w["ship_hours"],
+                         cost_pct=pct(weighted / rule["weighted"] - 1))
+    return out
 
 
 def month_d():
@@ -162,10 +186,13 @@ def demand_groups():
 
     Run-result day keys are 0-based. The judge scored keys 2-29 (days 3-30); the registration named days
     2-29 (keys 1-28). Both are reported; the manuscript tables use the judged window.
+    Item 75 (Table 6): calls per group and trained-minus-SPT means, pooled within the group (each visit or
+    call weighs equally; visits by gate-entry day, calls by scheduled start day as in the run ledgers).
     """
     out = {}
     for name, window in (("judged_keys_2_29", range(2, 30)), ("registered_keys_1_28", range(1, 29))):
         es_cost, rule_cost, days = {}, {}, {}
+        sums = {}
         for m in MONTHS_ABC:
             es, rule = (read(R / f"yr332_confirmation/runs/{m}-{a}.json")["days"] for a in ("es", "rule"))
             for k in window:
@@ -173,8 +200,20 @@ def demand_groups():
                 es_cost[load] = es_cost.get(load, 0) + es[str(k)]["truck_min"] + WEIGHT * es[str(k)]["ship_min"]
                 rule_cost[load] = rule_cost.get(load, 0) + rule[str(k)]["truck_min"] + WEIGHT * rule[str(k)]["ship_min"]
                 days[load] = days.get(load, 0) + 1
-        out[name] = {str(load): dict(days=days[load], cost_pct=pct(es_cost[load] / rule_cost[load] - 1))
-                     for load in sorted(days)}
+                s = sums.setdefault(load, {a: dict(trucks=0, truck_min=0, ships=0, ship_min=0) for a in ("es", "rule")})
+                for a, d in (("es", es[str(k)]), ("rule", rule[str(k)])):
+                    for x in s[a]:
+                        s[a][x] += d[x]
+        out[name] = {}
+        for load in sorted(days):
+            e, r = sums[load]["es"], sums[load]["rule"]
+            same_calls = e["ships"] == r["ships"]
+            out[name][str(load)] = dict(
+                days=days[load], cost_pct=pct(es_cost[load] / rule_cost[load] - 1),
+                calls=r["ships"] if same_calls else None,
+                truck_min_change=e["truck_min"] / e["trucks"] - r["truck_min"] / r["trucks"],
+                vessel_h_change=(e["ship_min"] / e["ships"] - r["ship_min"] / r["ships"]) / 60
+                if same_calls and r["ships"] else None)
     return out
 
 
@@ -283,7 +322,8 @@ def sampled_arm():
 
 def break_even_all():
     """Item 34: truck-minutes saved per added vessel-minute, all seven scenarios (E-G on the capped ledgers)."""
-    out = {m: v["break_even_weight"] for m, v in months_abc().items()}
+    abc = months_abc()
+    out = {m: abc[m]["break_even_weight"] for m in MONTHS_ABC}
     rd = {a: read(R / f"yr332_es_replication/r1/final/12804801-{a}.json") for a in ("rule", "cj")}
     out["12804801"] = ((rd["rule"]["truck_minutes"] - rd["cj"]["truck_minutes"])
                        / (rd["cj"]["ship_minutes"] - rd["rule"]["ship_minutes"]))
@@ -389,7 +429,7 @@ def main():
                    guide_screen=guide_screen(), pretraining=pretraining(), training_wall_clock=training_wall_clock(),
                    sampled_arm=sampled_arm(), break_even=break_even_all(), efg_uncapped=efg_uncapped(),
                    es_noise_scale=es_noise_scale(), scenario_statistics=scenario_statistics(),
-                   other_rules=other_rules())
+                   other_rules=other_rules(), ppo_rows=ppo_rows())
     OUT.write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}")
 

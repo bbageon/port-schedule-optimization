@@ -47,6 +47,8 @@
    "vessel_h": 32.88273699514188,
    "cost_pct": -8.6344
   },
+  "trucks": 206500,
+  "ships": 97,
   "spt_24min_promotion": {
    "truck_min": 94.19300303889113,
    "vessel_h": 37.49115393857042,
@@ -83,7 +85,15 @@
    "cost_pct": -7.0913,
    "truck_minutes_saved": 2167212.2018324956,
    "vessel_minutes_added": 5432.2746644223225,
-   "break_even_weight": 398.9511458296192
+   "break_even_weight": 398.9511458296192,
+   "spt": {
+    "truck_min": 74.84143405394065,
+    "vessel_h": 29.068875887580607
+   },
+   "es": {
+    "truck_min": 63.61235528796916,
+    "vessel_h": 30.032045154322155
+   }
   },
   "12404401": {
    "trucks": 181500,
@@ -91,7 +101,15 @@
    "cost_pct": -4.8562,
    "truck_minutes_saved": 1876199.0266592875,
    "vessel_minutes_added": 5143.764087027783,
-   "break_even_weight": 364.7521532705848
+   "break_even_weight": 364.7521532705848,
+   "spt": {
+    "truck_min": 107.37987114785457,
+    "vessel_h": 30.27516786323064
+   },
+   "es": {
+    "truck_min": 97.04268642796869,
+    "vessel_h": 31.141121413235318
+   }
   },
   "12504501": {
    "trucks": 208500,
@@ -99,7 +117,19 @@
    "cost_pct": -6.0761,
    "truck_minutes_saved": 3068661.093912944,
    "vessel_minutes_added": 14740.546004206932,
-   "break_even_weight": 208.17825154082846
+   "break_even_weight": 208.17825154082846,
+   "spt": {
+    "truck_min": 103.75419135423475,
+    "vessel_h": 31.38501827214062
+   },
+   "es": {
+    "truck_min": 89.03639234266187,
+    "vessel_h": 33.841775939508445
+   }
+  },
+  "total": {
+   "trucks": 583000,
+   "ships": 293
   }
  },
  "month_d_12804801": {
@@ -240,6 +270,10 @@
      "ships_over_72h": 1
     }
    }
+  },
+  "total": {
+   "trucks": 576000,
+   "ships": 293
   }
  },
  "diagnosis": {
@@ -379,45 +413,75 @@
   "judged_keys_2_29": {
    "3500": {
     "days": 21,
-    "cost_pct": -0.1063
+    "cost_pct": -0.1063,
+    "calls": 67,
+    "truck_min_change": -2.128612032633491,
+    "vessel_h_change": 0.5352544858464474
    },
    "5000": {
     "days": 29,
-    "cost_pct": -2.7535
+    "cost_pct": -2.7535,
+    "calls": 96,
+    "truck_min_change": -5.7981906586858685,
+    "vessel_h_change": 0.8017444394409874
    },
    "7500": {
     "days": 22,
-    "cost_pct": -4.3578
+    "cost_pct": -4.3578,
+    "calls": 72,
+    "truck_min_change": -7.022308426076194,
+    "vessel_h_change": 0.7811998600699781
    },
    "12500": {
     "days": 10,
-    "cost_pct": -9.534
+    "cost_pct": -9.534,
+    "calls": 33,
+    "truck_min_change": -22.25020551544455,
+    "vessel_h_change": 3.9582252765104085
    },
    "15000": {
     "days": 2,
-    "cost_pct": -13.4082
+    "cost_pct": -13.4082,
+    "calls": 6,
+    "truck_min_change": -45.19771253444708,
+    "vessel_h_change": 10.55434851528449
    }
   },
   "registered_keys_1_28": {
    "3500": {
     "days": 21,
-    "cost_pct": -0.1661
+    "cost_pct": -0.1661,
+    "calls": 67,
+    "truck_min_change": -2.2202592156430967,
+    "vessel_h_change": 0.5337993008018809
    },
    "5000": {
     "days": 30,
-    "cost_pct": -2.973
+    "cost_pct": -2.973,
+    "calls": 99,
+    "truck_min_change": -6.0267838434652745,
+    "vessel_h_change": 0.7879548970175431
    },
    "7500": {
     "days": 21,
-    "cost_pct": -4.441
+    "cost_pct": -4.441,
+    "calls": 69,
+    "truck_min_change": -7.139965025780498,
+    "vessel_h_change": 0.743641446838266
    },
    "12500": {
     "days": 9,
-    "cost_pct": -9.2692
+    "cost_pct": -9.2692,
+    "calls": 29,
+    "truck_min_change": -21.807496760237143,
+    "vessel_h_change": 4.155292594451528
    },
    "15000": {
     "days": 3,
-    "cost_pct": -13.4268
+    "cost_pct": -13.4268,
+    "calls": 9,
+    "truck_min_change": -41.767277377967815,
+    "vessel_h_change": 9.269657460351599
    }
   }
  },
@@ -1395,6 +1459,24 @@
     "cost_pct": 52.6639,
     "trained_vs_best_pct": -38.4767
    }
+  }
+ },
+ "ppo_rows": {
+  "ppo_30min": {
+   "source": "outputs/reports/yr332_gate_age_curve/flat/evaluation/retrained/result.json",
+   "trucks": 206500,
+   "ships": 97,
+   "truck_min": 107.39187848637685,
+   "vessel_h": 33.10151868873514,
+   "cost_pct": 5.5221
+  },
+  "ppo_1h": {
+   "source": "outputs/reports/yr332_one_hour_flat/evaluation/retrained/result.json",
+   "trucks": 206500,
+   "ships": 97,
+   "truck_min": 117.1484899233793,
+   "vessel_h": 33.41377249159116,
+   "cost_pct": 11.948
   }
  }
 }

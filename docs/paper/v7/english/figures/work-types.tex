@@ -1,20 +1,29 @@
+% Mean change from SPT by job type (trained policy minus SPT), scenarios A-C pooled.
+% Drop-off 12.03 -> 11.49 and pickup 150.74 -> 130.78 min per visit; time from scheduled start to
+% final discharge 29.07 -> 30.63 h and to final loading 26.21 -> 27.21 h per call (unrounded differences shown).
+% For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
-\node[panel] at (0,0) {(a) Truck turn time (min/visit)};
+\ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\node[panel] at (0,0) {\langlabel{(a) Truck turn time (min/visit)}{(a) 트럭 턴타임 (분/방문)}};
 \begin{scope}[shift={(4.1,-.86)},x=.118cm]
-  \foreach \name/\y/\v in {Drop-off/.23/-.54,Pickup/-.23/-19.96}{
-    \node[anchor=east] at (-21.5,\y) {\name};
-    \fill[land] (\v,\y-.12) rectangle (0,\y+.12);
-  }
+  \node[anchor=east] at (-21.5,.23) {\langlabel{Drop-off}{반입}};
+  \node[anchor=east] at (-21.5,-.23) {\langlabel{Pickup}{반출}};
+  \fill[land] (-.54,.11) rectangle (0,.35);
+  \fill[land] (-19.96,-.35) rectangle (0,-.11);
+  \node[anchor=east,font=\sffamily\scriptsize] at (-1,.23) {\(-0.54\)};
+  \node[anchor=west,font=\sffamily\scriptsize,text=white] at (-19.5,-.23) {\(-19.96\)};
   \draw (0,.51)--(0,-.57);
   \draw[black!60] (-20,-.57)--(20,-.57);
   \foreach \t in {-20,0,20}{\draw (\t,-.57)--++(0,-.07) node[below,inner sep=1pt]{\(\t\)};}
 \end{scope}
-\node[panel] at (0,-2.05) {(b) Time to final quay move (h/call)};
+\node[panel] at (0,-2.05) {\langlabel{(b) Time to final quay move (h/call)}{(b) 최종 안벽 작업까지의 시간 (시간/척)}};
 \begin{scope}[shift={(4.1,-2.91)},x=1.18cm]
-  \foreach \name/\y/\v in {Discharge/.23/1.55,Loading/-.23/.99}{
-    \node[anchor=east] at (-2.15,\y) {\name};
-    \fill[quay] (0,\y-.12) rectangle (\v,\y+.12);
-  }
+  \node[anchor=east] at (-2.15,.23) {\langlabel{Discharge}{양하}};
+  \node[anchor=east] at (-2.15,-.23) {\langlabel{Loading}{적하}};
+  \fill[quay] (0,.11) rectangle (1.55,.35);
+  \fill[quay] (0,-.35) rectangle (.99,-.11);
+  \node[anchor=west,font=\sffamily\scriptsize] at (1.6,.23) {\(+1.55\)};
+  \node[anchor=west,font=\sffamily\scriptsize] at (1.04,-.23) {\(+0.99\)};
   \draw (0,.51)--(0,-.57);
   \draw[black!60] (-2,-.57)--(2,-.57);
   \foreach \t in {-2,0,2}{\draw (\t,-.57)--++(0,-.07) node[below,inner sep=1pt]{\(\t\)};}
