@@ -126,7 +126,7 @@ For visit \(i\), truck turn time from gate entry \(g_i\) to final yard job compl
 \begin{equation}
  T_i = y_i - g_i . \label{eq:truck}
 \end{equation}
-This includes travel to the block, queuing and service. It stops at the last yard job; gate-to-gate turn time would add the exit travel. For call \(j\), let \(s_j\) be the scheduled start and \(q_{jk}\) the final completion of quay crane \(k\). Because quay cranes work in parallel, vessel handling time is taken once per call from the latest completion:
+It includes travel to the block, queuing and service but not the exit travel (Fig.~\ref{fig:intervals}(a)). For call \(j\), let \(s_j\) be the scheduled start and \(q_{jk}\) the final completion of quay crane \(k\). Vessel handling time is taken once per call from the latest completion (Fig.~\ref{fig:intervals}(b)):
 \begin{equation}
  V_j = \max_{k} q_{jk} - s_j . \label{eq:vessel}
 \end{equation}
@@ -136,6 +136,11 @@ Loading includes retrieval from the yard and loading at the quay. Below, truck t
  \label{eq:weighted}
 \end{equation}
 One vessel-minute receives the same weight as 67 truck-minutes, the hourly charter cost of a representative vessel, about KRW 2.66 million\cite{kmi2023}, divided by the truck waiting charge of KRW 40,000 per hour\cite{molit2026} and rounded. We fixed this weight before training and applied it to every elapsed minute. Equation~\eqref{eq:weighted} measures weighted minutes; actual payments depend on the contract and time eligible for compensation.
+
+\begin{figure}[tbp]
+\centering\input{figures/time-intervals}
+\caption{Measured intervals of truck turn time and vessel handling time.}\label{fig:intervals}
+\end{figure}
 
 \subsection{Performance of Classical Dispatching Rules}\label{subsec:rules}
 We simulated the development scenario for 30 days with seven classical dispatching rules (Table~\ref{tab:rules}). The basic rules are FCFS, SPT, nearest job and uni-directional travel\cite{kim2003}. The composite rules serve vessel jobs first, in FCFS or nearest-job order, or serve the job with the smallest approach time minus waiting time.
@@ -193,7 +198,12 @@ The mirror construction changes all policy weights together. Let \(u_k^+\) and \
 where \(K\) is the number of directions and \(\sigma\) the perturbation size (Table~\ref{tab:training}). Tied candidates contribute zero along their shared direction. Each candidate uses the same perturbed weights throughout a rollout.
 
 \subsection{Policy-Gradient Methods and Training Settings}
-To test whether the optimizer matters, we trained two policy-gradient methods that, like the evolution strategy, use only the final cost of each schedule. Group relative policy optimization (GRPO) standardizes the costs of a group of rollouts on the same schedule and applies the result to every decision through a clipped per-decision probability ratio\cite{shao2024}. Group sequence policy optimization (GSPO) applies it through one sequence-level ratio for the whole rollout\cite{zheng2025}. Both began from the same network as ES\(^\dagger\), a variant evolution-strategy run, and used the same training schedules. ES\(^\dagger\) differed from the main run only in redefining its vessel-slack input as the time until a quay crane would stall, and the first-layer weights of that input started at zero. The policy-gradient methods ran each schedule several times with actions sampled from the policy, matching the evolution strategy's rollouts per iteration (Table~\ref{tab:training}). The policy-gradient settings were fixed in advance and not tuned, and each method was trained once, whereas the perturbation size of the evolution strategy followed a pilot (Sec.~\ref{subsec:es}); such unequal tuning can favor the proposed method\cite{patterson2024}. The two earlier PPO policies (Sec.~\ref{subsec:whylearn}) are reported in Table~\ref{tab:development} for reference.
+To test whether the optimizer matters, we trained two policy-gradient methods that, like the evolution strategy, use only the final cost of each schedule (Fig.~\ref{fig:optimizers}). Group relative policy optimization (GRPO) standardizes the costs of a group of rollouts on the same schedule and applies the result to every decision through a clipped per-decision probability ratio\cite{shao2024}. Group sequence policy optimization (GSPO) applies it through one sequence-level ratio for the whole rollout\cite{zheng2025}. Both began from the same network as ES\(^\dagger\), a variant evolution-strategy run, and used the same training schedules. ES\(^\dagger\) differed from the main run only in redefining its vessel-slack input as the time until a quay crane would stall, and the first-layer weights of that input started at zero. Their rollouts per iteration matched those of the evolution strategy (Table~\ref{tab:training}). The policy-gradient settings were fixed in advance and not tuned, and each method was trained once, whereas the perturbation size of the evolution strategy followed a pilot (Sec.~\ref{subsec:es}); such unequal tuning can favor the proposed method\cite{patterson2024}. The two earlier PPO policies (Sec.~\ref{subsec:whylearn}) are reported in Table~\ref{tab:development} for reference.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/optimizer-comparison}}
+\caption{Three optimizers that use only the final cost of each rollout.}\label{fig:optimizers}
+\end{figure}
 
 \begin{table}[tbp]
 \caption{Training settings of dispatch policies.}\label{tab:training}
@@ -215,9 +225,12 @@ We first evaluated the trained policy (ES in tables and figures), frozen after g
 
 The stop condition, checked after each run, was a daily truck mean above three times SPT's. The registered criterion runs to the exit gate, but exit travel is the same under every policy and does not affect verdicts. The registered measurement days were offset by one day from the scored days, and either choice gives the same verdicts.
 
-Later experiments reused the trained policy on four further scenarios. A replication study retrained the policy with new perturbation and schedule seeds (the replication run) and held out three scenarios. In two of them the generated plans exceeded block capacity, and no policy, including SPT, completed the workload. The replication study's registered verdict was therefore a failed replication, although no policies could be compared there. We report the remaining scenario as D.
+Later experiments reused the trained policy on four further scenarios (Fig.~\ref{fig:design}). A replication study retrained the policy with new perturbation and schedule seeds (the replication run) and held out three scenarios. In two of them the generated plans exceeded block capacity and no policy, including SPT, completed the workload; the registered verdict was therefore a failed replication, although no policies could be compared there. We report the remaining scenario as D. Later scenarios were screened before any run, and the optimizers were compared on the first three that passed (E--G), whose registered evaluation caps truck and vessel times (Sec.~\ref{subsec:spt}). A later audit found that scenario C also planned one block, Y17, above capacity. All 30-day comparisons had identical completion counts.
 
-Subsequent scenarios were screened before any run: every block's planned peak inventory had to stay within 90\% of capacity. A later audit found that scenario C also planned one block, Y17, above capacity. The first three scenarios that passed (E--G) were used to compare ES\(^\dagger\), GSPO and GRPO with SPT. Their registered evaluation caps truck and vessel times (Sec.~\ref{subsec:spt}). The six other classical rules were also simulated on the development scenario and on A--C. All 30-day comparisons had identical completion counts.
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/evaluation-design}}
+\caption{Scenarios in chronological order and the policies evaluated on each against SPT. \(\times\), held-out scenarios of the replication study that no policy completed.}\label{fig:design}
+\end{figure}
 
 \section{Results and Discussion}
 \subsection{Performance during Training}
@@ -251,7 +264,7 @@ GRPO\(^\dagger\) & 101.29 & 31.45 & \(-0.20\)\\\bottomrule
 On the development scenario, the imitation policy cost about the same as SPT, while the trained policy cut truck time sharply at the expense of longer vessel time and reached a lower weighted cost (Table~\ref{tab:development}). The replication run and ES\(^\dagger\) reached similar levels.
 
 \begin{table}[tbp]
-\caption{Paired results on three held-out scenarios. Days with shorter truck time are counted by gate-entry day. ES, sampled draws actions from the trained policy's probabilities.}\label{tab:months}
+\caption{Paired results on three held-out scenarios. Days with shorter truck time are counted by gate-entry day. ES, sampled draws actions from the trained policy's probabilities. Cost changes of ES appear in Fig.~\ref{fig:summary}(a).}\label{tab:months}
 \centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}\toprule
 Measure & A & B & C\\\midrule
@@ -261,55 +274,58 @@ Truck (min/visit), SPT & 74.84 & 107.38 & 103.75\\
 Truck (min/visit), ES & 63.61 & 97.04 & 89.04\\
 Vessel (h/call), SPT & 29.07 & 30.28 & 31.39\\
 Vessel (h/call), ES & 30.03 & 31.14 & 33.84\\
-Cost change, ES (\%) & $-7.09$ & $-4.86$ & $-6.08$\\
 Days with shorter truck time & 28/28 & 23/28 & 25/28\\
 Cost change, ES, sampled (\%) & $-6.24$ & $-2.02$ & $+103.27$\\\bottomrule
 \end{tabular}
 \end{table}
 
-In test scenarios A--C, all four policies completed every truck visit and vessel call (Table~\ref{tab:months}). The trained policy met the registered criterion in every scenario, and its weighted cost was below SPT's and 4.62--6.90\% below the imitation policy's. Truck time fell and vessel time rose in all three scenarios.
+In test scenarios A--C, all four policies completed every truck visit and vessel call (Table~\ref{tab:months}). The trained policy met the registered criterion in every scenario, and its weighted cost was below SPT's (Fig.~\ref{fig:summary}(a)) and 4.62--6.90\% below the imitation policy's. Truck time fell and vessel time rose in all three scenarios.
 
 Sampling actions from the trained policy cost less than SPT in A and B but more than twice as much in C (Table~\ref{tab:months}). In C its truck time surged as block Y17, planned above capacity, filled up; under SPT and greedy selection the block never filled.
 
 \begin{table}[tbp]
-\caption{Results relative to SPT on scenarios E\nobreakdash--G (576,000 truck visits and 293 vessel calls). As registered, truck times above 24 h and vessel times above 72 h are capped; the truck cap applied to at most 0.33\% of visits under any policy, and the vessel cap to one GRPO call in scenario G. Days are counted by gate-entry day, as in Table~\ref{tab:months}.}\label{tab:further}
+\caption{Changes of the trained policy from SPT on scenarios \mbox{E--G} (576,000 truck visits and 293 vessel calls). As registered, truck times above 24 h and vessel times above 72 h are capped; the truck cap applied to at most 0.33\% of visits under any policy, and the vessel cap to one GRPO call in scenario G. Days are counted by gate-entry day, as in Table~\ref{tab:months}.}\label{tab:further}
 \centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}\toprule
 Measure & E & F & G\\\midrule
-\multicolumn{4}{@{}l}{\textbf{(a) Cost change from SPT (\%)}}\\
-ES & \(-5.43\) & \(-6.66\) & \(-6.15\)\\
-ES\(^\dagger\) & \(-5.90\) & \(-6.05\) & \(-5.31\)\\
-GSPO\(^\dagger\) & \(-0.39\) & \(-1.49\) & \(-0.72\)\\
-GRPO\(^\dagger\) & \(-0.30\) & \(-0.60\) & \(+0.24\)\\\midrule
-\multicolumn{4}{@{}l}{\textbf{(b) Change of ES from SPT}}\\
 Truck (min/visit) & \(-10.91\) & \(-10.55\) & \(-9.52\)\\
 Vessel (h/call) & \(+1.91\) & \(+0.55\) & \(+0.81\)\\
 Days with shorter truck time & 24/28 & 26/28 & 27/28\\\bottomrule
 \end{tabular}
 \end{table}
 
-The trained policy also cost less than SPT in the four further scenarios: 6.20\% less in D, and in E--G truck time again fell while vessel time rose (Table~\ref{tab:further}). More truck visits exceeded the cap under SPT than under the trained policy, so the caps favor SPT; uncapped, the savings were larger. The replication run also cost less than SPT in D.
+The trained policy also cost less than SPT in the four further scenarios (Fig.~\ref{fig:summary}(a)), and in E--G truck time again fell while vessel time rose (Table~\ref{tab:further}). More truck visits exceeded the cap under SPT than under the trained policy, so the caps favor SPT; uncapped, the savings were larger. The replication run also cost less than SPT in D.
 
-Treating each scenario as one paired observation\cite{law2023}, the seven cost changes averaged \(-6.07\%\), with a paired-t 95\% confidence interval of \(-6.75\) to \(-5.38\%\). The sign test and the Wilcoxon signed-rank test both gave two-sided \(p=0.016\), the smallest value seven pairs allow. Only A--C were pre-registered (Sec.~\ref{subsec:eval}). The interval covers variation across scenarios, not across training runs.
+Treating each scenario as one paired observation\cite{law2023}, the seven cost changes averaged \(-6.07\%\) (Fig.~\ref{fig:summary}(a)), with a paired-t 95\% confidence interval of \(-6.75\) to \(-5.38\%\). The sign test and the Wilcoxon signed-rank test both gave two-sided \(p=0.016\), the smallest value seven pairs allow. Only A--C were pre-registered (Sec.~\ref{subsec:eval}). The interval covers variation across scenarios, not across training runs.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/held-out-summary}}
+\caption{Results on the seven held-out scenarios. (a) Change in weighted cost from SPT; the dashed line and band show the mean of ES and its 95\% confidence interval. Runs marked \(\dagger\) share one initial policy, schedules and budget. (b) Break-even time weight, the truck-minutes saved per added vessel-minute; the line marks the training weight of 67. Bold scenarios were pre-registered, and E--G use the registered caps (Table~\ref{tab:further}).}\label{fig:summary}
+\end{figure}
 
 Simulated on A--C under the same conditions, the other six classical rules all completed the workload but cost at least 38\% more than SPT. SPT thus remained the best classical rule tested, and the savings above are savings over it.
 
 \subsection{Comparison of Policy Optimization Methods}\label{subsec:optcomp}
-From the same initial policy, only the evolution strategy (ES\(^\dagger\)) lowered cost substantially. On the validation schedules ES\(^\dagger\) kept improving over the generations while GSPO and GRPO stayed near the initial policy's cost (Fig.~\ref{fig:validation}), and on the development scenario and scenarios E--G the group methods saved far less than ES\(^\dagger\) (Tables~\ref{tab:development} and \ref{tab:further}). The two earlier PPO policies cost more than SPT (Table~\ref{tab:development}).
+From the same initial policy, only the evolution strategy (ES\(^\dagger\)) lowered cost substantially. On the validation schedules ES\(^\dagger\) kept improving over the generations while GSPO and GRPO stayed near the initial policy's cost (Fig.~\ref{fig:validation}), and on the development scenario and scenarios E--G the group methods saved far less than ES\(^\dagger\) (Table~\ref{tab:development} and Fig.~\ref{fig:summary}(a)); in E--G they saved at most 1.49\%, against 5.31--6.05\% for ES\(^\dagger\). The two earlier PPO policies cost more than SPT (Table~\ref{tab:development}).
 
 \subsection{Analysis of Policy Updates}\label{subsec:why}
-The group methods moved the weights by a Euclidean distance of 0.47 (GSPO) and 0.15 (GRPO) from the initial policy, against 9.53 for ES\(^\dagger\). The probability-ratio clipping range bounds how far action probabilities may change in one update. Moving the same distance as GSPO along the evolution strategy's direction left validation cost close to that of the initial policy, so no gain appeared at that distance. Distance alone does not explain the gap, however: extending either group method's direction to about the distance of ES\(^\dagger\) left cost well above that of ES\(^\dagger\), or even above SPT's.
+The group methods moved the weights far less from the initial policy than ES\(^\dagger\) did (Fig.~\ref{fig:distance}); the probability-ratio clipping range bounds how far action probabilities may change in one update. Along the evolution strategy's direction, validation cost stayed close to that of the initial policy at the distances the group methods reached. Distance alone does not explain the gap, however: extending either group method's direction to about the distance of ES\(^\dagger\) left cost well above that of ES\(^\dagger\), and for GRPO above SPT's.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/update-distance}}
+\caption{Change in validation cost from SPT, as in Fig.~\ref{fig:validation}, along each method's update direction from the shared initial policy (black dot). Circles mark the weights after 16 iterations; the dotted segment was not evaluated.}\label{fig:distance}
+\end{figure}
 
 We attribute the gap to the difficulty of assigning credit to single decisions: a three-day schedule returns one cost for its many decisions. In an earlier test that changed one SPT decision and resampled the noise of later truck arrivals, the mean outcome of three resampled futures ordered the two alternatives correctly in 60.0\% of 150 pairs, against 50\% by chance. Within one group update, the mean gradient estimate was smaller than its sampling error. For PPO started from the imitation policy, gradient directions estimated on different schedules were uncorrelated (mean cosine \(-0.09\) to \(0.01\)) under every baseline and credit window tried.
 
 The evolution strategy faces the same noise. Pooled over generations 0--3, its own gradient estimate would have needed about 13,700 rollouts for a signal-to-noise ratio of one, against 96 per generation. It compares whole policies, however. A perturbation that changes about 20\% of choices shifts the final cost consistently across schedules (Sec.~\ref{subsec:es}), and each update moves the weights far along the ranked directions, so small signals accumulate. Training evaluates only greedy selection, as deployed, so it leaves the probabilities of other actions untested, which sampling exposed in scenario C.
 
 \subsection{Dispatch Priorities and the Truck--Vessel Trade-off}\label{subsec:types}
-The trained policy changes its priority with the truck queue. In the development scenario, about a third of the decisions offered both a vessel job and a truck job. With at most four trucks queued at the block, the policy chose the vessel job 77.6\% of the time, and with 20 or more, 42.4\%. SPT chose the vessel job in about 80--86\% of the same states. The policy's vessel share also fell on days with more trucks. As a result, truck savings in scenarios A--C came mostly from pickups, while vessels took longer to finish both discharge and loading (Fig.~\ref{fig:types}).
+The trained policy changes its priority with the truck queue. In the development scenario, about a third of the decisions offered both a vessel job and a truck job. As more trucks queued at the block, the policy chose the vessel job less often, falling below half with 20 or more, whereas SPT's share stayed nearly constant (Fig.~\ref{fig:types}(a)). The policy's vessel share also fell on days with more trucks. As a result, truck savings in scenarios A--C came mostly from pickups, while vessels took longer to finish both discharge and loading (Fig.~\ref{fig:types}(b) and (c)).
 
 \begin{figure}[tbp]
 \centering\input{figures/work-types}
-\caption{Change in time from SPT by job type (trained policy minus SPT, scenarios A--C pooled; negative values are shorter). Calls with both discharge and loading count in both bars.}
+\caption{Dispatch priorities and change in time from SPT by job type. (a) Share of vessel jobs chosen when both a vessel job and a truck job were available, by trucks queued at the block (development scenario). (b), (c) Trained policy minus SPT, scenarios A--C pooled; negative values are shorter. Calls with both discharge and loading count in both bars.}
 \label{fig:types}
 \end{figure}
 
@@ -330,7 +346,7 @@ Visits & Days & Calls & \(\Delta\) truck & \(\Delta\) vessel & \(\Delta\) cost\\
 
 Table~\ref{tab:demand} groups the evaluation days of scenarios A--C by daily truck demand. Cost savings grew with demand and were small in the two groups near observed volumes. The two highest groups show both larger truck savings and larger vessel delays, although the highest group has only two days, so that comparison is imprecise. Cost also fell in all 12 successive seven-day periods of the three evaluation windows. These are descriptive comparisons because queues carry over between days.
 
-Equation~\eqref{eq:weighted} lets small savings across many truck visits offset delays to a few vessels, so the result depends on the time weight. Across the seven scenarios, 208--585 truck-minutes were saved per added vessel-minute, with caps applied for E--G. The policy therefore stays cheaper than SPT in all seven scenarios as long as a vessel-minute is worth less than about 208 truck-minutes, three times the training weight.
+Equation~\eqref{eq:weighted} lets small savings across many truck visits offset delays to a few vessels, so the result depends on the time weight. Across the seven scenarios, 208--585 truck-minutes were saved per added vessel-minute (Fig.~\ref{fig:summary}(b)), with caps applied for E--G. The policy therefore stays cheaper than SPT in all seven scenarios as long as a vessel-minute is worth less than about 208 truck-minutes, three times the training weight.
 
 \section{Conclusions}
 An evolution strategy that compares whole policies on shared schedules trained a neural dispatcher, initialized to imitate SPT, to a lower weighted cost than SPT, the strongest of seven classical rules in our simulator. In seven held-out synthetic scenarios, the trained policy reduced weighted cost by 6.07\% on average. In three further scenarios with the same initial policy and training budget, two group-relative policy-gradient methods saved at most 1.49\%, against 5.31--6.05\% for the evolution strategy. The main behavioral change, measured on the development scenario, was to serve trucks first when their queues were long, and most savings came from pickups; vessel handling time rose in every scenario. The savings concentrated on busy days and were small at volumes comparable to those observed.

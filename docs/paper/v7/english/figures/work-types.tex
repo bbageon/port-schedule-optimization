@@ -1,10 +1,30 @@
-% Mean change from SPT by job type (trained policy minus SPT), scenarios A-C pooled.
+% (a) Share of vessel jobs chosen when a vessel job and a truck job were both available, by trucks queued
+% at the block, development scenario (numbers file contested_choice_cj.by_queue: ES 77.6/72.9/64.0/42.4%,
+% SPT 85.7/84.4/79.7/81.2% for 0-4/5-9/10-19/20+ trucks).
+% (b), (c) Mean change from SPT by job type (trained policy minus SPT), scenarios A-C pooled.
 % Drop-off 12.03 -> 11.49 and pickup 150.74 -> 130.78 min per visit; time from scheduled start to
 % final discharge 29.07 -> 30.63 h and to final loading 26.21 -> 27.21 h per call (unrounded differences shown).
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
-\node[panel] at (0,0) {\langlabel{(a) Truck turn time (min/visit)}{(a) 트럭 턴타임 (분/방문)}};
+\definecolor{esmain}{HTML}{7A7A7A}
+\node[panel] at (0,0) {\langlabel{(a) Vessel jobs chosen (\%)}{(a) 본선 작업 선택 비율 (\%)}};
+\begin{scope}[shift={(1.3,-2.25)},x=1.15cm,y=.0165cm]
+  \foreach \v in {0,50,100}{\draw[black!19,line width=.45bp] (0,\v)--(4.1,\v);
+    \node[anchor=east,inner sep=2pt] at (-.05,\v) {\v};}
+  \draw[black!60] (0,0)--(4.1,0);
+  \foreach \i/\c in {0/0\textendash4,1/5\textendash9,2/10\textendash19,3/{\(\ge\)20}}{
+    \node[anchor=north,inner sep=2.5pt] at (\i+.55,0) {\c};}
+  \draw[black!75,dashed,line width=1.1bp,mark=square,mark size=1.8bp,mark options={solid}] plot coordinates
+    {(.55,85.68) (1.55,84.40) (2.55,79.67) (3.55,81.19)};
+  \draw[esmain,line width=1.35bp,mark=*,mark size=2.1bp] plot coordinates
+    {(.55,77.64) (1.55,72.88) (2.55,64.00) (3.55,42.38)};
+  \node[anchor=west,inner sep=2pt] at (3.65,81.19) {SPT};
+  \node[anchor=west,inner sep=2pt,text=esmain,font=\sffamily\bfseries\footnotesize] at (3.65,42.38) {ES};
+  \node at (2.05,-31) {\langlabel{Trucks queued at the block}{블록 대기 트럭 수}};
+\end{scope}
+\begin{scope}[yshift=-3.3cm]
+\node[panel] at (0,0) {\langlabel{(b) Truck turn time (min/visit)}{(b) 트럭 턴타임 (분/방문)}};
 \begin{scope}[shift={(4.1,-.86)},x=.118cm]
   \node[anchor=east] at (-21.5,.23) {\langlabel{Drop-off}{반입}};
   \node[anchor=east] at (-21.5,-.23) {\langlabel{Pickup}{반출}};
@@ -16,7 +36,7 @@
   \draw[black!60] (-20,-.57)--(20,-.57);
   \foreach \t in {-20,0,20}{\draw (\t,-.57)--++(0,-.07) node[below,inner sep=2.5pt]{\(\t\)};}
 \end{scope}
-\node[panel] at (0,-2.05) {\langlabel{(b) Time to final quay move (h/call)}{(b) 최종 안벽 작업까지의 시간 (시간/척)}};
+\node[panel] at (0,-2.05) {\langlabel{(c) Time to final quay move (h/call)}{(c) 최종 안벽 작업까지의 시간 (시간/척)}};
 \begin{scope}[shift={(4.1,-2.91)},x=1.18cm]
   \node[anchor=east] at (-2.15,.23) {\langlabel{Discharge}{양하}};
   \node[anchor=east] at (-2.15,-.23) {\langlabel{Loading}{적하}};
@@ -27,5 +47,6 @@
   \draw (0,.51)--(0,-.57);
   \draw[black!60] (-2,-.57)--(2,-.57);
   \foreach \t in {-2,0,2}{\draw (\t,-.57)--++(0,-.07) node[below,inner sep=2.5pt]{\(\t\)};}
+\end{scope}
 \end{scope}
 \end{tikzpicture}

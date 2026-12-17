@@ -1,0 +1,32 @@
+% Three optimizers that use only the final cost of each rollout (Sec. 3.5; settings in Table 3).
+% For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize,
+  cell/.style={draw=#1,fill=#1!7,rounded corners=1.5pt,minimum height=.66cm,text width=1.86cm,align=center,inner sep=1.2pt},
+  wide/.style={draw=black!45,fill=black!4,rounded corners=1.5pt,minimum height=.66cm,text width=3.92cm,align=center,inner sep=1.2pt},
+  pill/.style={fill=#1,rounded corners=4.5pt,minimum height=.46cm,text width=1.86cm,align=center,inner sep=1.2pt,text=white,font=\sffamily\scriptsize\bfseries},
+  rowlab/.style={anchor=east,align=right,text width=1.5cm}]
+\ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\definecolor{esshared}{HTML}{174E77}\definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
+\node[draw=black!45,fill=black!4,rounded corners=1.5pt,text width=7.3cm,align=center,inner sep=2.5pt] (shared) at (4.05,1.0)
+  {\langlabel{Shared: initial policy, training schedules, 96 rollouts per iteration;\\one cost \(C\) per completed rollout}{공통: 초기 정책 · 학습 일정 · 반복당 롤아웃 96회\\롤아웃이 끝나면 비용 \(C\) 하나}};
+\foreach \x/\c/\n in {2.65/esshared/{ES\(^\dagger\)},4.7/grpo/GRPO,6.75/gspo/GSPO}{
+  \draw[flow,black!45] (\x,.66)--(\x,.36);
+  \node[text=\c,font=\sffamily\footnotesize\bfseries] at (\x,.18) {\n};}
+\node[rowlab] at (1.62,-.42) {\langlabel{Search space}{탐색 공간}};
+\node[cell=esshared] at (2.65,-.42) {\langlabel{Parameter space\\\(\theta\pm\sigma\epsilon\), mirrored}{가중치 공간\\\(\theta\pm\sigma\epsilon\) 대칭 쌍}};
+\node[wide] at (5.725,-.42) {\langlabel{Action space\\actions sampled from the policy}{행동 공간\\행동 확률에 따른 표본추출}};
+\node[rowlab] at (1.62,-1.16) {\langlabel{Rollouts\\per schedule}{일정당\\롤아웃}};
+\node[cell=esshared] at (2.65,-1.16) {\langlabel{32 candidates\\\(\times\) 1, greedy}{후보 32개 \(\times\) 1회\\탐욕적 선택}};
+\node[wide] at (5.725,-1.16) {\langlabel{1 policy \(\times\) 32\\sampled}{단일 정책 \(\times\) 32회\\확률적 선택}};
+\node[rowlab] at (1.62,-1.9) {\langlabel{Learning\\signal}{학습 신호}};
+\node[cell=esshared] at (2.65,-1.9) {\langlabel{Rank utilities}{순위 점수}};
+\node[wide] at (5.725,-1.9) {\langlabel{Costs standardized\\within the group}{그룹 안에서\\표준화한 비용}};
+\node[rowlab] at (1.62,-2.64) {\langlabel{Weight\\update}{가중치 갱신}};
+\node[cell=esshared] at (2.65,-2.64) {\langlabel{Search gradient\\\(\to\) Adam}{탐색 기울기\\\(\to\) Adam}};
+\node[cell=grpo] at (4.7,-2.64) {\langlabel{Per-decision\\clipped ratio}{결정 단위\\확률비 클리핑}};
+\node[cell=gspo] at (6.75,-2.64) {\langlabel{Sequence-level\\clipped ratio}{시퀀스 단위\\확률비 클리핑}};
+\node[rowlab,font=\sffamily\scriptsize\bfseries] at (1.62,-3.3) {\langlabel{Credit\\assigned to}{신용 할당\\단위}};
+\node[pill=esshared] at (2.65,-3.3) {\langlabel{Whole policy}{정책 전체}};
+\node[pill=grpo] at (4.7,-3.3) {\langlabel{Each decision}{개별 결정}};
+\node[pill=gspo] at (6.75,-3.3) {\langlabel{Whole rollout}{롤아웃 전체}};
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+% Validation cost along each method's update direction against the Euclidean norm of the weight change
+% from the shared initial policy (Sec. 4.4). Rings: weights after 16 iterations. Dotted: not evaluated.
+% Values: docs/paper/v7/es-manuscript-numbers.json (diagnosis.gspo/grpo extension, es-at-gspo/grpo,
+% validation_vs_spt_pct generation 0 and 16).
+% For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
+  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
+\ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\definecolor{esshared}{HTML}{174E77}\definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
+\path[use as bounding box] (0,-72) rectangle (222,68);
+\node[anchor=west] at (0,63) {\langlabel{Validation cost vs.\ SPT (\%)}{SPT 대비 검증 비용 변화율 (\%)}};
+\begin{scope}[shift={(22,0)}]
+  \foreach \y in {-8,-4,4,8}{
+    \draw[black!19,line width=.45bp] (0,{5.3*\y})--(145,{5.3*\y});}
+  \foreach \y in {-8,-4,0,4,8}{\node[tick,anchor=east] at (-4,{5.3*\y}) {\(\y\)};}
+  \draw[black!60,line width=.6bp] (0,0)--(145,0);
+  \draw[black!60,line width=.5bp] (0,53)--(0,-50)--(145,-50);
+  \foreach \x in {0,2,4,6,8,10}{
+    \draw[black!60] ({14.5*\x},-50)--++(0,-2.5);
+    \node[tick,anchor=north] at ({14.5*\x},-54) {\x};}
+  \begin{scope}[x=14.5bp,y=5.3bp]
+    \draw[grpo,dashed,line width=1.35bp,mark=diamond*,mark size=2.4bp] plot coordinates
+      {(0,-1.8132) (0.1454,-0.4071) (2.1815,0.6049) (4.3630,2.7783) (8.7260,9.3505)};
+    \draw[gspo,line width=1.35bp,mark=triangle*,mark size=2.4bp] plot coordinates
+      {(0,-1.8132) (0.4672,-1.7902) (2.3359,0.2903) (4.6718,-2.8349) (9.3436,-3.3125)};
+    \draw[esshared,line width=.9bp,dotted] (0.4672,-1.5391)--(9.5288,-7.9412);
+    \draw[esshared,line width=1.35bp,mark=*,mark size=2.1bp] plot coordinates
+      {(0,-1.8132) (0.1454,-1.3269) (0.4672,-1.5391)};
+    \fill[esshared] (9.5288,-7.9412) circle (2.1bp);
+    \fill[black!75] (0,-1.8132) circle (2.1bp);
+    \draw[grpo,line width=.7bp] (0.1454,-0.4071) circle (4.4bp);
+    \draw[gspo,line width=.7bp] (0.4672,-1.7902) circle (4.4bp);
+    \draw[esshared,line width=.7bp] (9.5288,-7.9412) circle (4.4bp);
+  \end{scope}
+  \node[grpo,anchor=west] at ({14.5*8.726+7},{5.3*9.3505}) {GRPO\(^\dagger\)};
+  \node[gspo,anchor=west] at ({14.5*9.3436+7},{5.3*-3.3125}) {GSPO\(^\dagger\)};
+  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at ({14.5*9.5288+7},{5.3*-7.9412}) {ES\(^\dagger\)};
+\end{scope}
+\node at (94.5,-66) {\langlabel{Euclidean norm of the weight change}{가중치 변화의 유클리드 노름}};
+\end{tikzpicture}

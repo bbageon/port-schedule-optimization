@@ -1,0 +1,46 @@
+% Seven held-out scenarios (Sec. 4.2 and 4.5). (a) Weighted cost change from SPT; dashed line and band:
+% mean of ES and paired-t 95% CI. (b) Break-even time weight (truck-minutes saved per added vessel-minute).
+% Values: docs/paper/v7/es-manuscript-numbers.json (scenario_statistics.seven_capped_efg, months_efg, break_even).
+% For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
+  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
+\ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\definecolor{esshared}{HTML}{174E77}\definecolor{esmain}{HTML}{7A7A7A}
+\definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
+\def\xa#1{\fpeval{20+12*(#1+8)}}
+\def\xb#1{\fpeval{148+0.12*#1}}
+% legend
+\begin{scope}[shift={(20,30)}]
+  \draw[esmain,line width=.9bp] (0,0) circle (2.3bp); \node[anchor=west] at (5,0) {ES};
+  \fill[esshared] (32,0) circle (2.3bp); \node[anchor=west] at (37,0) {ES\(^\dagger\)};
+  \fill[gspo] (72,2.6)--(74.6,-1.6)--(69.4,-1.6)--cycle; \node[anchor=west] at (78,0) {GSPO\(^\dagger\)};
+  \fill[grpo] (124,2.8)--(126.6,0)--(124,-2.8)--(121.4,0)--cycle; \node[anchor=west] at (130,0) {GRPO\(^\dagger\)};
+\end{scope}
+% panel frames, grid and reference lines
+\fill[black!9] ({\xa{-6.7526}},6) rectangle ({\xa{-5.3805}},-72);
+\foreach \v in {-8,-6,-4,-2}{\draw[black!19,line width=.45bp] ({\xa{\v}},6)--({\xa{\v}},-72);}
+\draw[esmain,dashed,line width=.7bp] ({\xa{-6.0666}},6)--({\xa{-6.0666}},-72);
+\draw[black!60,line width=.6bp] ({\xa{0}},6)--({\xa{0}},-72);
+\draw[black!60,line width=.5bp] (20,-72)--({\xa{1}},-72);
+\foreach \v in {-8,-6,-4,-2,0}{\draw[black!60] ({\xa{\v}},-72)--++(0,-2.5); \node[tick,anchor=north] at ({\xa{\v}},-77) {\(\v\)};}
+\foreach \v in {200,400,600}{\draw[black!19,line width=.45bp] ({\xb{\v}},6)--({\xb{\v}},-72);}
+\draw[black!60,line width=.5bp] (148,-72)--({\xb{600}},-72);
+\foreach \v in {0,200,400,600}{\draw[black!60] ({\xb{\v}},-72)--++(0,-2.5); \node[tick,anchor=north] at ({\xb{\v}},-77) {\v};}
+\draw[black!60,line width=.6bp] ({\xb{67}},6)--({\xb{67}},-72);
+\node[tick,anchor=south] at ({\xb{67}},8) {67};
+% rows: scenario labels (A-C bold: pre-registered), ES in all rows
+\foreach \s/\r/\es/\be in {A/0/-7.0913/398.951,B/1/-4.8562/364.752,C/2/-6.0761/208.178,D/3/-6.2042/290.188,
+                            E/4/-5.4272/209.220,F/5/-6.6592/585.368,G/6/-6.1517/363.069}{
+  \pgfmathsetmacro{\yy}{-11*\r}
+  \ifnum\r<3 \node[font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at (7,\yy) {\s};\else \node at (7,\yy) {\s};\fi
+  \draw[esmain,line width=.9bp] ({\xa{\es}},\yy) circle (2.3bp);
+  \draw[esmain,line width=.9bp] ({\xb{\be}},\yy) circle (2.3bp);}
+% E-G: methods sharing one initial policy, schedules and budget
+\foreach \r/\esd/\gs/\gr in {4/-5.8997/-0.3925/-0.2971,5/-6.0529/-1.4880/-0.5993,6/-5.3109/-0.7168/0.2384}{
+  \pgfmathsetmacro{\yy}{-11*\r}
+  \fill[esshared] ({\xa{\esd}},\yy) circle (2.3bp);
+  \fill[gspo] ({\xa{\gs}},\yy+2.2+2.6)--({\xa{\gs}+2.6},\yy+2.2-1.6)--({\xa{\gs}-2.6},\yy+2.2-1.6)--cycle;
+  \fill[grpo] ({\xa{\gr}},\yy-2.2+2.8)--({\xa{\gr}+2.6},\yy-2.2)--({\xa{\gr}},\yy-2.2-2.8)--({\xa{\gr}-2.6},\yy-2.2)--cycle;}
+\node[tick] at ({\xa{-3.5}},-96) {\langlabel{(a) Cost change from SPT (\%)}{(a) SPT 대비 비용 변화율 (\%)}};
+\node[tick] at ({\xb{300}},-96) {\langlabel{(b) Break-even weight}{(b) 손익분기 시간가치}};
+\end{tikzpicture}
