@@ -1,8 +1,11 @@
-# YR-332-cq · 원고 수정 목록 11 — 글보다 그림이 나은 곳 197~203 (2026-12-17, 제안)
+# YR-332-cq · 원고 수정 목록 11 — 글보다 그림이 나은 곳 197~203 (2026-12-17, 197·198·201~203 승인, 199·200 초안 확인 대기)
 
 - 상위: [[YR-332-cq]] · [수정 목록 10](YR-332-cq-fix-list-10.md)(196, 반영 완료). 상태 표기와 반영 규칙은 [목록 1](YR-332-cq-fix-list.md)과 같다.
 - 사용자 질문(12/17) "NATURE 논문이나 aaaI, ieee 논문 참고해서 우리 논문에 다소, 그림으로 표현되는것이 더 효율적인데, 텍스트 표현되어서 가독성이 떨어지는 부분이 있는지 검토하고 알려줘".
 - **원고는 고치지 않았다.** 승인된 번호만 국·영문 두 판에 함께 반영한다.
+- 사용자 지시(12/17) "199, 200 만 일반적인 기술적 용어로 해서 다시 그려줄래? 나머지는 수정목록에 올려도 될꺼같아"
+  - **197·198·201·202·203: 승인.** 수정 목록에 올리고, 원고 반영은 반영 지시를 기다린다. 201은 표 6(a)를 대체하는 조건까지 포함해 승인된 것으로 본다.
+  - **199·200: 제안 유지.** 원고 본문의 일반 기술용어로 그림 초안을 다시 그렸다. 내용은 아래 '199·200 그림 초안'에 있고, 사용자 확인을 기다린다.
 
 ## 검토 방법
 
@@ -25,8 +28,8 @@
 |---|---|---|---|---|---|
 | 197 | 4.4절 첫 문단 | 가중치 이동 거리 0.47(GSPO)·0.15(GRPO)·9.53(ES†)과 두 가상 실험(ES 방향으로 같은 거리, 집단 방법 방향을 ES†만큼 연장)을 말로 설명 | 새 그림. 가로는 초기 정책에서 움직인 가중치 거리, 세로는 SPT 대비 검증 비용 변화율(%). ES†·GSPO·GRPO 방향의 선 세 개와 16세대 실제 도착점, 0선(SPT)을 그린다 | `diagnosis/gspo·grpo/extension` 8점, `es-at-gspo·grpo`, `validation_vs_spt_pct` 16세대. 새 계산 없음. ES† 방향의 중간 거리(약 2~8)는 기록이 없어 점선으로 잇거나 추가 평가가 필요하다 | 숫자 세 개와 가상 실험 두 문장을 "집단 방법은 거의 움직이지 않았고, 그 방향을 늘려도 ES†에 못 미쳤다(그림 X)" 한두 문장으로 |
 | 198 | 4.5절 첫 문단 | 대기 트럭 4대 이하 77.6%, 20대 이상 42.4%, SPT 약 80~86%가 한 문장에 몰림. 셋째 기여(학습한 것)를 보여 주는 그림이 없다 | 그림 5에 (a) 추가. 가로는 블록 대기 트럭 수(0–4, 5–9, 10–19, 20+), 세로는 본선 작업 선택 비율, 학습 정책·SPT 두 선. 기존 (a)(b)는 (b)(c)가 되어 원인(우선순위)→결과(시간 변화)로 읽힌다 | `contested_choice_cj/by_queue` 4구간 × 2(구간별 결정 수 포함). (a)는 개발 시나리오, (b)(c)는 A–C라서 캡션에 대상을 나눠 적어야 한다 | 숫자 세 개 → "트럭 줄이 길수록 본선 작업을 덜 골랐고, SPT의 비율은 거의 일정했다(그림 5(a))" |
-| 199 | 3.5절 첫 문단 | GRPO(결정마다 확률비)와 GSPO(롤아웃 전체 확률비 하나)의 차이가 두 문장에 있고, ES와의 차이는 3.2·3.4절에 흩어져 있다 | 새 그림(또는 그림 3 (c)). 위에는 공통 초기 정책·같은 일정·롤아웃 끝 비용 하나를 둔다. 아래 세 칸: ES(후보 32개 대칭 쌍 → 비용 순위 → 정책 전체), GRPO(한 정책 32회 확률적 선택 → 비용 표준화 → 결정마다 확률비), GSPO(같은 흐름 → 롤아웃 전체 확률비 1개) | [작성 하네스](../../rules/thesis-writing-harness.md) '방법 그림'에 적힌 세 방법 비교 그림 구성 그대로. 값은 표 3 | 3.5절 첫 문단의 방법 설명을 줄이고 그림을 참조 |
-| 200 | 3.6절 둘째~넷째 문단 | 시나리오별 쓰임(개발, A–C 사전 등록, 재현 연구의 시나리오 3개 중 2개 용량 초과 → D, 사전 선별 90%, E–G 학습법 비교)이 세 문단에 흩어져 있다 | 새 흐름도. 다섯 칸을 세로로 잇는다: 개발 → A–C → 재현 연구·D → 사전 선별 → E–G. 각 칸에 비교한 정책과 판정을 적는다 | 원고 문장 그대로(새 숫자 없음) | 경위(재현 연구 판정, C의 사후 점검)는 그림 칸으로 옮기고, 본문에는 판정 기준과 정지 조건만 |
+| 199 | 3.5절 첫 문단 | GRPO(결정마다 확률비)와 GSPO(롤아웃 전체 확률비 하나)의 차이가 두 문장에 있고, ES와의 차이는 3.2·3.4절에 흩어져 있다 | 새 그림(또는 그림 3 (c)). 12/17 초안은 아래 '199·200 그림 초안'. 위에는 공통 초기 정책·같은 일정·롤아웃 끝 비용 하나를 둔다. 아래 세 칸: ES(후보 32개 대칭 쌍 → 비용 순위 → 정책 전체), GRPO(한 정책 32회 확률적 선택 → 비용 표준화 → 결정마다 확률비), GSPO(같은 흐름 → 롤아웃 전체 확률비 1개) | [작성 하네스](../../rules/thesis-writing-harness.md) '방법 그림'에 적힌 세 방법 비교 그림 구성 그대로. 값은 표 3 | 3.5절 첫 문단의 방법 설명을 줄이고 그림을 참조 |
+| 200 | 3.6절 둘째~넷째 문단 | 시나리오별 쓰임(개발, A–C 사전 등록, 재현 연구의 시나리오 3개 중 2개 용량 초과 → D, 사전 선별 90%, E–G 학습법 비교)이 세 문단에 흩어져 있다 | 새 흐름도(12/17 초안은 아래 '199·200 그림 초안'). 다섯 칸을 세로로 잇는다: 개발 → A–C → 재현 연구·D → 사전 선별 → E–G. 각 칸에 비교한 정책과 판정을 적는다 | 원고 문장 그대로(새 숫자 없음) | 경위(재현 연구 판정, C의 사후 점검)는 그림 칸으로 옮기고, 본문에는 판정 기준과 정지 조건만 |
 
 ### 선택 201~203
 
@@ -51,3 +54,43 @@
   - 학회 쪽수 상한은 없다. 게재료는 쪽당 25,000원이고, 10쪽 이상은 쪽당 35,000원이다([양식 기록](YR-332-du-official-latex-template.md)).
 - 201을 넣으면서 표 6(a)를 빼면 일부가 상쇄된다.
 - 권하는 순서: 198(가장 싸고 셋째 기여를 보임) → 197(둘째 기여의 이유) → 199 → 200 → 201.
+
+## 199·200 그림 초안 (12/17, 일반 기술용어로 다시 그림)
+
+- 처음 초안의 '공을 주는 단위', '쓰임과 순서', '못 끝냄' 같은 말을 원고 본문에 이미 있는 일반 기술용어로 바꿨다.
+  - 원고에 있는 용어: 가중치 공간, 대칭 쌍(mirrored sampling), 롤아웃, 탐욕적·확률적 선택, 순위 점수, 탐색 기울기, 확률비 클리핑, 신용 할당, hold-out, 사전 등록, 재현 실험·재현 실행, 사후 점검.
+  - 새로 쓰는 일반 용어는 '행동 공간'(action space) 하나다.
+- 색은 그림 4와 같다(ES† 남색 174E77, GRPO 보라 6B4C9A, GSPO 주황 C0581F).
+
+**199 — 그림 X. 최종 비용만 쓰는 세 최적화 방법의 비교 / Three optimizers that use only the final cost**
+
+- 맨 위 공통 칸
+  - 국문: "공통: 초기 정책 θ₀ · 학습 일정 48개 · 반복당 롤아웃 96회 · 16회 반복 / 관측: 롤아웃이 끝난 뒤의 가중 비용 C(식 3) 하나"
+  - 영문: "Shared: initial policy θ₀ · 48 training schedules · 96 rollouts per iteration · 16 iterations / Observed: one weighted cost C per completed rollout (Eq. 3)"
+- 행과 열: 열은 ES† / GRPO / GSPO이다. 앞의 세 행은 GRPO·GSPO가 같아서 두 열을 한 칸으로 합쳤고, 마지막 두 행에서만 나뉜다.
+
+| 행 (국 / 영) | ES† | GRPO | GSPO |
+|---|---|---|---|
+| 탐색 공간 / Search space | 가중치 공간, θ ± σε (대칭 쌍) / Parameter space, θ ± σε (mirrored) | 행동 공간, 행동 확률에 따른 표본추출 / Action space, actions sampled from the policy (두 열 합침) | (합침) |
+| 일정당 롤아웃 / Rollouts per schedule | 후보 정책 32개 × 1회, 탐욕적 선택 / 32 candidates × 1, greedy selection | 단일 정책 × 32회, 확률적 선택 / 1 policy × 32, sampled selection (합침) | (합침) |
+| 학습 신호 / Learning signal | 합산 비용의 순위 점수 / Rank utilities of summed cost | 그룹 안에서 표준화한 비용 / Cost standardized within the group (합침) | (합침) |
+| 가중치 갱신 / Weight update | 탐색 기울기 추정 → Adam 1회 / Search-gradient estimate → one Adam step | 결정 단위 확률비 클리핑 / Per-decision clipped ratio | 시퀀스 단위 확률비 클리핑 / Sequence-level clipped ratio |
+| 신용 할당 단위 / Credit assigned to | 정책 전체 / Whole policy | 개별 결정 / Each decision | 롤아웃 전체 / Whole rollout |
+
+- 아래 주
+  - 국문: "롤아웃 하나에 배차 결정 약 24,000개가 비용 하나를 공유하므로, 결정 단위 신용 할당은 신호 대 잡음비가 낮다(4.4절)."
+  - 영문: "About 24,000 dispatch decisions share one rollout cost, so per-decision credit has a low signal-to-noise ratio (Sec. 4.4)."
+
+**200 — 그림 Y. 시나리오 구성과 평가 절차 / Scenarios and evaluation protocol**
+
+- 다섯 칸을 세로로 잇고, 제외·사후 점검은 오른쪽 점선 칸에 둔다. 각 칸 오른쪽 위에 결과가 실린 표·절을 적는다.
+
+| 칸 | 국문 | 영문 | 오른쪽 점선 칸 |
+|---|---|---|---|
+| 1 | 개발 시나리오 [표 2·4] — 학습과 방법 개발 · 고전 규칙 7개와 학습 정책 비교 | Development scenario [Tables 2, 4] — Training and method development; seven classical rules and learned policies compared | — |
+| 2 | hold-out 시험 시나리오 A–C [사전 등록] — 주 비교: 학습 정책(탐욕적 선택) 대 SPT · 통과: 30일 가중 비용 감소, 평가일 19/28일 이상 턴타임 단축 · 결과: 표 5·7, 그림 5 | Held-out scenarios A–C [pre-registered] — Primary: trained policy (greedy) vs. SPT · Pass: lower 30-day cost; shorter truck time on ≥19/28 days · Results: Tables 5, 7; Fig. 5 | — |
+| 3 | 재현 실험 [4.2절] — 섭동·일정 시드를 바꿔 재학습(재현 실행) · hold-out 시나리오 3개 중 비교 가능한 1개를 시나리오 D로 보고 | Replication study [Sec. 4.2] — Retrained with new perturbation and schedule seeds · One of three held-out scenarios reported as D | 제외 2개: 계획 재고가 블록 용량 초과, 모든 정책 작업 미완료 / 2 excluded: plans exceeded block capacity; no policy completed |
+| 4 (점선 칸) | 사전 선별 기준 — 실행 전 모든 블록의 계획 최대 재고 ≤ 용량의 90% | Screening rule — Before any run: planned peak inventory ≤ 90% of capacity in every block | 사후 점검: D는 90% 이내, C는 블록 1개 용량 초과 / Post hoc audit: D within 90%; C one block over capacity |
+| 5 | hold-out 시험 시나리오 E–G [표 6] — 선별을 통과한 첫 세 곳 · 최적화 방법 비교 · ES, ES†, GSPO†, GRPO† 대 SPT · 사전 등록 상한: 트럭 24시간, 본선 72시간 | Held-out scenarios E–G [Table 6] — First three that passed; optimizer comparison · ES, ES†, GSPO†, GRPO† vs. SPT · Registered caps: truck 24 h, vessel 72 h | — |
+
+- 근거: 3.6절 본문, 표 6 제목(상한 24·72시간), 수치 파일 `month_d_12804801/planned_peak_share` 0.876(D는 90% 이내), 5장의 "D was checked afterwards".
