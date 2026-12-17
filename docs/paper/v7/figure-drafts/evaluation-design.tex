@@ -1,0 +1,47 @@
+% DRAFT for fix-list 11 item 200 (2026-12-17), not yet in the manuscript.
+% On approval copy to docs/paper/v7/english/figures/ and the Korean figure set.
+% Build: standalone wrapper with tikz libraries arrows.meta, plotmarks, patterns
+% (English: pdfLaTeX + mathptmx; Korean: XeLaTeX + Malgun Gothic with \def\KoreanCharts{}).
+% Scenarios in chronological order (top to bottom) and the policies evaluated on each (Sec. 3.6).
+% Dots: policy evaluated against SPT on that scenario. Sources: Tables 2 and 4-6, Sec. 4.2,
+% numbers file keys other_rules, months_abc, month_d_12804801 (es_main, es_second_seed), months_efg.
+% For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\definecolor{phdev}{HTML}{7A7A7A}\definecolor{phreg}{HTML}{174E77}
+\definecolor{phrep}{HTML}{5A5A5A}\definecolor{phopt}{HTML}{C0581F}
+% phase bands
+\fill[phdev!9] (1.95,.2) rectangle (7.5,-.2);
+\fill[phreg!9] (1.95,-.4) rectangle (7.5,-1.6);
+\fill[phrep!7] (1.95,-1.8) rectangle (7.5,-3.0);
+\fill[phopt!9] (1.95,-3.3) rectangle (7.5,-4.5);
+% excluded scenarios of the replication study
+\fill[pattern=north east lines,pattern color=black!28] (2.5,-1.82) rectangle (7.5,-2.58);
+\node[fill=phrep!7,inner sep=1.5pt,font=\sffamily\scriptsize] at (5.0,-2.2) {\langlabel{plans over block capacity}{블록 용량 초과 계획}};
+% column headers
+\foreach \x/\en/\ko/\f in {2.75/SPT/SPT/,3.25/{Other rules}/{기타 규칙}/,3.75/PPO/PPO/,
+  4.25/Imitation/{모방 정책}/,4.75/ES/ES/\bfseries,5.25/{ES, sampled}/{ES 확률적 선택}/,
+  5.75/{ES, replication}/{ES 재현 실행}/,6.25/{ES$^\dagger$}/{ES$^\dagger$}/,
+  6.75/{GSPO$^\dagger$}/{GSPO$^\dagger$}/,7.25/{GRPO$^\dagger$}/{GRPO$^\dagger$}/}
+  \node[rotate=62,anchor=south west,inner sep=1pt,font=\sffamily\footnotesize\f] at (\x-.07,.28) {\langlabel{\en}{\ko}};
+% scenario labels
+\foreach \y/\s in {-.6/A,-1.0/B,-1.4/C,-2.8/D,-3.5/E,-3.9/F,-4.3/G}
+  \node at (2.2,\y) {\s};
+\foreach \y in {-2.0,-2.4} \node[black!55] at (2.2,\y) {$\times$};
+% phase labels and brackets
+\node[anchor=east,align=right] at (1.75,0) {\langlabel{Development}{개발}};
+\node[anchor=east,align=right] at (1.75,-1.0) {\langlabel{Pre-registered\\test}{사전 등록\\시험}};
+\node[anchor=east,align=right] at (1.75,-2.4) {\langlabel{Replication\\study}{재현 실험}};
+\node[anchor=east,align=right] at (1.75,-3.9) {\langlabel{Optimizer\\comparison}{최적화 방법\\비교}};
+\foreach \a/\b/\c in {.15/-.15/phdev,-.45/-1.55/phreg,-1.85/-2.95/phrep,-3.35/-4.45/phopt}
+  \draw[\c,line width=.9pt] (1.88,\a)--(1.88,\b);
+% screening gate
+\draw[black!60,dashed,line width=.5pt] (1.88,-3.15)--(7.5,-3.15);
+\node[fill=white,inner sep=1.5pt,font=\sffamily\scriptsize] at (4.85,-3.15) {\langlabel{screened: planned peak inventory $\le$ 90\%}{사전 선별: 계획 최대 재고 $\le$ 90\%}};
+% evaluated policies
+\def\dots#1#2#3{\foreach \x in {#3} \fill[#2] (\x,#1) circle (.078);}
+\dots{0}{phdev}{2.75,3.25,3.75,4.25,4.75,5.75,6.25,6.75,7.25}
+\foreach \y in {-.6,-1.0,-1.4} {\dots{\y}{phreg}{2.75,3.25,4.25,4.75,5.25}}
+\dots{-2.8}{phrep}{2.75,4.75,5.75}
+\foreach \y in {-3.5,-3.9,-4.3} {\dots{\y}{phopt}{2.75,4.75,6.25,6.75,7.25}}
+\end{tikzpicture}

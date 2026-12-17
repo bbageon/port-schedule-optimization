@@ -1,4 +1,4 @@
-# YR-332-cq · 원고 수정 목록 11 — 글보다 그림이 나은 곳 197~203 (2026-12-17, 197·198·201~203 승인, 199·200 초안 확인 대기)
+# YR-332-cq · 원고 수정 목록 11 — 글보다 그림이 나은 곳 197~203 (2026-12-17, 197·198·201~203 승인, 199·200 초안 확인 대기 — 200은 2차 초안)
 
 - 상위: [[YR-332-cq]] · [수정 목록 10](YR-332-cq-fix-list-10.md)(196, 반영 완료). 상태 표기와 반영 규칙은 [목록 1](YR-332-cq-fix-list.md)과 같다.
 - 사용자 질문(12/17) "NATURE 논문이나 aaaI, ieee 논문 참고해서 우리 논문에 다소, 그림으로 표현되는것이 더 효율적인데, 텍스트 표현되어서 가독성이 떨어지는 부분이 있는지 검토하고 알려줘".
@@ -29,7 +29,7 @@
 | 197 | 4.4절 첫 문단 | 가중치 이동 거리 0.47(GSPO)·0.15(GRPO)·9.53(ES†)과 두 가상 실험(ES 방향으로 같은 거리, 집단 방법 방향을 ES†만큼 연장)을 말로 설명 | 새 그림. 가로는 초기 정책에서 움직인 가중치 거리, 세로는 SPT 대비 검증 비용 변화율(%). ES†·GSPO·GRPO 방향의 선 세 개와 16세대 실제 도착점, 0선(SPT)을 그린다 | `diagnosis/gspo·grpo/extension` 8점, `es-at-gspo·grpo`, `validation_vs_spt_pct` 16세대. 새 계산 없음. ES† 방향의 중간 거리(약 2~8)는 기록이 없어 점선으로 잇거나 추가 평가가 필요하다 | 숫자 세 개와 가상 실험 두 문장을 "집단 방법은 거의 움직이지 않았고, 그 방향을 늘려도 ES†에 못 미쳤다(그림 X)" 한두 문장으로 |
 | 198 | 4.5절 첫 문단 | 대기 트럭 4대 이하 77.6%, 20대 이상 42.4%, SPT 약 80~86%가 한 문장에 몰림. 셋째 기여(학습한 것)를 보여 주는 그림이 없다 | 그림 5에 (a) 추가. 가로는 블록 대기 트럭 수(0–4, 5–9, 10–19, 20+), 세로는 본선 작업 선택 비율, 학습 정책·SPT 두 선. 기존 (a)(b)는 (b)(c)가 되어 원인(우선순위)→결과(시간 변화)로 읽힌다 | `contested_choice_cj/by_queue` 4구간 × 2(구간별 결정 수 포함). (a)는 개발 시나리오, (b)(c)는 A–C라서 캡션에 대상을 나눠 적어야 한다 | 숫자 세 개 → "트럭 줄이 길수록 본선 작업을 덜 골랐고, SPT의 비율은 거의 일정했다(그림 5(a))" |
 | 199 | 3.5절 첫 문단 | GRPO(결정마다 확률비)와 GSPO(롤아웃 전체 확률비 하나)의 차이가 두 문장에 있고, ES와의 차이는 3.2·3.4절에 흩어져 있다 | 새 그림(또는 그림 3 (c)). 12/17 초안은 아래 '199·200 그림 초안'. 위에는 공통 초기 정책·같은 일정·롤아웃 끝 비용 하나를 둔다. 아래 세 칸: ES(후보 32개 대칭 쌍 → 비용 순위 → 정책 전체), GRPO(한 정책 32회 확률적 선택 → 비용 표준화 → 결정마다 확률비), GSPO(같은 흐름 → 롤아웃 전체 확률비 1개) | [작성 하네스](../../rules/thesis-writing-harness.md) '방법 그림'에 적힌 세 방법 비교 그림 구성 그대로. 값은 표 3 | 3.5절 첫 문단의 방법 설명을 줄이고 그림을 참조 |
-| 200 | 3.6절 둘째~넷째 문단 | 시나리오별 쓰임(개발, A–C 사전 등록, 재현 연구의 시나리오 3개 중 2개 용량 초과 → D, 사전 선별 90%, E–G 학습법 비교)이 세 문단에 흩어져 있다 | 새 흐름도(12/17 초안은 아래 '199·200 그림 초안'). 다섯 칸을 세로로 잇는다: 개발 → A–C → 재현 연구·D → 사전 선별 → E–G. 각 칸에 비교한 정책과 판정을 적는다 | 원고 문장 그대로(새 숫자 없음) | 경위(재현 연구 판정, C의 사후 점검)는 그림 칸으로 옮기고, 본문에는 판정 기준과 정지 조건만 |
+| 200 | 3.6절 둘째~넷째 문단 | 시나리오별 쓰임(개발, A–C 사전 등록, 재현 연구의 시나리오 3개 중 2개 용량 초과 → D, 사전 선별 90%, E–G 학습법 비교)이 세 문단에 흩어져 있다 | 새 그림. 처음엔 다섯 칸 흐름도로 제안했으나, 12/17 2차 초안에서 시나리오 × 평가 정책 점 행렬(TikZ)로 바꿨다(아래 '199·200 그림 초안') | 원고 문장 그대로(새 숫자 없음) | 경위(재현 연구 판정, C의 사후 점검)는 그림 칸으로 옮기고, 본문에는 판정 기준과 정지 조건만 |
 
 ### 선택 201~203
 
@@ -81,16 +81,30 @@
   - 국문: "롤아웃 하나에 배차 결정 약 24,000개가 비용 하나를 공유하므로, 결정 단위 신용 할당은 신호 대 잡음비가 낮다(4.4절)."
   - 영문: "About 24,000 dispatch decisions share one rollout cost, so per-decision credit has a low signal-to-noise ratio (Sec. 4.4)."
 
-**200 — 그림 Y. 시나리오 구성과 평가 절차 / Scenarios and evaluation protocol**
+**200 — 그림 Y. 시나리오별 평가 정책 / Scenarios and evaluated policies (12/17 2차 초안, TikZ)**
 
-- 다섯 칸을 세로로 잇고, 제외·사후 점검은 오른쪽 점선 칸에 둔다. 각 칸 오른쪽 위에 결과가 실린 표·절을 적는다.
+- 사용자 지시(12/17) "200번은.. 약간 이상한데 시각화 도구를 이용하고 일반적인 기술적 용어로 구성하고 텍스트는 최소화해서 작성해볼래? 핵심적인 텍스트만 구성을하는게 맞는거같아".
+  - 글 상자 다섯 개를 잇던 1차 흐름도를 버리고, 원고 그림과 같은 도구(TikZ)로 **시나리오 × 평가 정책 점 행렬**을 그렸다.
+  - 원본: `docs/paper/v7/figure-drafts/evaluation-design.tex`. 국·영을 `\langlabel`로 함께 쓰고, 영문 228.8pt·국문 222.0pt로 한 단(약 228pt)에 들어간다.
+- 짜임
+  - 행은 시간 순서로 놓은 시나리오다: 개발 → A, B, C → ×, ×, D → E, F, G.
+  - 왼쪽에 단계 이름과 색 막대를 둔다: 개발 / 사전 등록 시험 / 재현 실험 / 최적화 방법 비교 (Development / Pre-registered test / Replication study / Optimizer comparison).
+  - 열은 정책 10개다. 머리글은 62° 기울여 쓴다: SPT, 기타 규칙, PPO, 모방 정책, **ES**, ES 확률적 선택, ES 재현 실행, ES†, GSPO†, GRPO† (Other rules, Imitation, ES, sampled, ES, replication).
+  - 점은 그 시나리오에서 SPT와 비교한 정책이고, 색은 단계 색이다(개발 회색, A–C 남색 174E77, 재현 회색, E–G 주황 C0581F).
+  - × 두 행에는 빗금을 치고 '블록 용량 초과 계획 / plans over block capacity'를 적는다.
+  - D와 E 사이에 점선과 '사전 선별: 계획 최대 재고 ≤ 90% / screened: planned peak inventory ≤ 90%'를 둔다.
+  - 그림 안의 글은 이름표와 두 주석뿐이다. 경위(C의 사후 점검, 재현 판정)는 본문에 남긴다.
+- 점 배치(원고 표 2·4~6, 4.2절, 수치 파일 `other_rules`·`months_abc`·`month_d_12804801`의 `es_main`·`es_second_seed`·`months_efg`와 대조)
 
-| 칸 | 국문 | 영문 | 오른쪽 점선 칸 |
-|---|---|---|---|
-| 1 | 개발 시나리오 [표 2·4] — 학습과 방법 개발 · 고전 규칙 7개와 학습 정책 비교 | Development scenario [Tables 2, 4] — Training and method development; seven classical rules and learned policies compared | — |
-| 2 | hold-out 시험 시나리오 A–C [사전 등록] — 주 비교: 학습 정책(탐욕적 선택) 대 SPT · 통과: 30일 가중 비용 감소, 평가일 19/28일 이상 턴타임 단축 · 결과: 표 5·7, 그림 5 | Held-out scenarios A–C [pre-registered] — Primary: trained policy (greedy) vs. SPT · Pass: lower 30-day cost; shorter truck time on ≥19/28 days · Results: Tables 5, 7; Fig. 5 | — |
-| 3 | 재현 실험 [4.2절] — 섭동·일정 시드를 바꿔 재학습(재현 실행) · hold-out 시나리오 3개 중 비교 가능한 1개를 시나리오 D로 보고 | Replication study [Sec. 4.2] — Retrained with new perturbation and schedule seeds · One of three held-out scenarios reported as D | 제외 2개: 계획 재고가 블록 용량 초과, 모든 정책 작업 미완료 / 2 excluded: plans exceeded block capacity; no policy completed |
-| 4 (점선 칸) | 사전 선별 기준 — 실행 전 모든 블록의 계획 최대 재고 ≤ 용량의 90% | Screening rule — Before any run: planned peak inventory ≤ 90% of capacity in every block | 사후 점검: D는 90% 이내, C는 블록 1개 용량 초과 / Post hoc audit: D within 90%; C one block over capacity |
-| 5 | hold-out 시험 시나리오 E–G [표 6] — 선별을 통과한 첫 세 곳 · 최적화 방법 비교 · ES, ES†, GSPO†, GRPO† 대 SPT · 사전 등록 상한: 트럭 24시간, 본선 72시간 | Held-out scenarios E–G [Table 6] — First three that passed; optimizer comparison · ES, ES†, GSPO†, GRPO† vs. SPT · Registered caps: truck 24 h, vessel 72 h | — |
+| 시나리오 | SPT | 기타 규칙 | PPO | 모방 | ES | ES 확률적 | ES 재현 | ES† | GSPO† | GRPO† |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 개발 | ● | ● | ● | ● | ● |  | ● | ● | ● | ● |
+| A·B·C | ● | ● |  | ● | ● | ● |  |  |  |  |
+| ×·× (제외 2) |  |  |  |  |  |  |  |  |  |  |
+| D | ● |  |  |  | ● |  | ● |  |  |  |
+| E·F·G | ● |  |  |  | ● |  |  | ● | ● | ● |
 
-- 근거: 3.6절 본문, 표 6 제목(상한 24·72시간), 수치 파일 `month_d_12804801/planned_peak_share` 0.876(D는 90% 이내), 5장의 "D was checked afterwards".
+- 캡션 안
+  - 국문: "시나리오를 시간 순서로 놓고, 각 시나리오에서 SPT와 비교한 정책을 점으로 표시하였다. ×는 재현 실험에서 어떤 정책도 작업을 끝내지 못한 시나리오이다. 결과는 표 2·4(개발), 표 5(A~C), 4.2절(D), 표 6(E~G)에 있다."
+  - 영문: "Scenarios in chronological order and the policies evaluated on each against SPT. ×, held-out scenarios of the replication study that no policy completed. Results appear in Tables 2 and 4 (development), Table 5 (A–C), Sec. 4.2 (D) and Table 6 (E–G)."
+- 반영할 때 3.6절의 순서 설명은 "그림 Y"로 넘기고, 판정 기준·중단 조건·C의 사후 점검만 본문에 남긴다.
