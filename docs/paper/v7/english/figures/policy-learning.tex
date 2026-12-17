@@ -9,7 +9,7 @@
 \node[panel] at (0,0) {\langlabel{(a) Yard crane dispatch}{(a) 야드크레인 배차}};
 \node[op] (state) at (.99,-.68) {\langlabel{Feasible crane--job pairs}{가능한\\크레인·작업\\조합}};
 \node[op] (score) at (3.43,-.68) {\langlabel{Attention\\network \(f_\theta\)}{어텐션\\신경망 \(f_\theta\)}};
-\node[op] (act) at (5.87,-.68) {\langlabel{Greedy\\assignment}{탐욕적\\배정}};
+\node[op] (act) at (5.87,-.68) {\langlabel{Greedy\\selection}{탐욕적\\선택}};
 \draw[flow] (state)--(score);
 \draw[flow] (score)--(act);
 \draw[flow,land] (act.south)--++(0,-.32) -| (state.south);
