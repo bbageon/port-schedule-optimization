@@ -13,7 +13,7 @@
 \draw[flow] (state)--(score);
 \draw[flow] (score)--(act);
 \draw[flow,land] (act.south)--++(0,-.32) -| (state.south);
-\node[panel] at (0,-1.94) {\langlabel{(b) Policy training}{(b) 정책 학습}};
+\node[panel] at (0,-1.94) {\langlabel{(b) Evolution-strategy training}{(b) 진화 전략 학습}};
 \node[learn] (guide) at (.99,-2.65) {\langlabel{SPT\\choices}{SPT의\\선택}};
 \node[learn] (init) at (3.43,-2.65) {\langlabel{Pretrained\\weights \(\theta_0\)}{사전학습\\가중치 \(\theta_0\)}};
 \node[learn] (pairs) at (5.87,-2.65) {\langlabel{Mirrored pairs\\\(\theta\pm\sigma\epsilon_k\)}{대칭 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
