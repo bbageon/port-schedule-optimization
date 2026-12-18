@@ -18,20 +18,21 @@
 - 이유는 결정의 구조에서 댄다. (1) 조합 수가 결정마다 바뀌고 순서가 없다. (2) 한 조합의 우선순위가 다른 조합에 달려 있다. 예를 들어 같은 작업을 두 크레인 중 누가 맡을지, 그 크레인이 대신 할 다른 작업이 있는지가 그렇다.
 - 진화 전략으로 단순 신경망과 트랜스포머를 비교한 실험은 없다. 그래서 '트랜스포머 덕분에 좋아졌다'라고 쓰지 않고, 238에서 비교하지 않았음을 밝힌다. 예전 PPO 진단(YR-332-av)의 구조 비교는 설정이 달라 원고 근거로 쓰지 않는다.
 
-## 233 초록 3차 안 (12/18 논문체, 긍정형, 배경 세 문장=분야 일반 사실, 검증 설계, 트럭·본선 시간 수치)
+## 233 초록 3차 안 (12/18 논문체, 긍정형, 배경 세 문장=분야 일반 사실, 검증 설계, 트럭·본선 시간 수치, 결론 문장)
 
-흐름: 배경 — 야드크레인이 외부 트럭 반출입과 본선 양적하를 모두 처리해 작업 순서가 두 시간을 함께 좌우한다(서론 1문단, [1] 야드 배치) → 두 시간이 비용으로 이어진다(트럭 대기료 [2], 용선료 [3]) → 작업 순서의 효과가 대기열을 통해 수 시간 이상 이어져 결정 단위 평가가 어렵다(문제의 일반적 성질) → 제안 → 방법의 핵심(일정 전체로 평가, 배경 셋째 문장에 대한 답) → 검증 설계 → 결과 → 강화학습과 비교.
+흐름: 배경 — 야드크레인이 외부 트럭 반출입과 본선 양적하를 모두 처리해 작업 순서가 두 시간을 함께 좌우한다(서론 1문단, [1] 야드 배치) → 두 시간이 비용으로 이어진다(트럭 대기료 [2], 용선료 [3]) → 작업 순서의 효과가 대기열을 통해 수 시간 이상 이어져 결정 단위 평가가 어렵다(문제의 일반적 성질) → 제안 → 방법의 핵심(일정 전체로 평가, 배경 셋째 문장에 대한 답) → 검증 설계 → 결과 → 강화학습과 비교(수치만 짧게) → 결론(이 문제에서 정책 단위 비교가 효과적 — 배경 셋째 문장과 짝, 원고 5장 결론과 4장 분석).
 
 | 순서 | 역할 | 국문 | 영문 |
 |---|---|---|---|
 | 3-1 | 배경(야드크레인의 역할) | 컨테이너 터미널의 야드크레인은 외부 트럭의 반출입과 본선 양적하를 모두 처리하므로, 작업 순서가 트럭 턴타임과 본선 작업시간을 함께 좌우한다. | Yard cranes in container terminals serve both external trucks and vessels, so their job order shapes truck turn time and vessel handling time. |
-| 3-2 | 배경(왜 중요한가) | 트럭 대기가 길어지면 트럭 대기료가, 본선 작업시간이 길어지면 용선료 부담이 커진다. | Longer truck waits raise waiting charges, and longer vessel handling raises charter costs. |
-| 3-3 | 배경(무엇이 어려운가) | 작업 순서의 효과는 대기열을 통해 수 시간 이상 이어지므로 개별 결정 단위로 평가하기 어렵다. | The effects of a job order unfold through queues over hours, making individual decisions hard to evaluate. |
+| 3-2 | 배경(왜 중요한가) | 트럭 대기는 대기료로, 본선 작업시간은 용선료 부담으로 이어진다. | Truck waits incur waiting charges, and vessel handling time incurs charter costs. |
+| 3-3 | 배경(무엇이 어려운가) | 작업 순서의 효과는 대기열을 통해 수 시간 이상 이어지므로 결정 단위로 평가하기 어렵다. | Job-order effects unfold through queues over hours, so single decisions are hard to evaluate. |
 | 3-4 | 제안 | 본 논문은 작업–크레인 후보 간 관계를 어텐션으로 반영하는 트랜스포머 정책을 최단 처리시간 우선(SPT) 규칙 모방 학습으로 초기화하고 진화 전략으로 학습한다. | We propose a Transformer policy attending to job–crane candidates, initialized by imitating the shortest-processing-time (SPT) rule and trained by an evolution strategy. |
-| 3-5 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책을 같은 일정에서 시뮬레이션해 일정 전체의 트럭·본선 시간 가중 합으로 평가한다. | The strategy scores randomly perturbed policies by the weighted truck and vessel time of whole shared schedules. |
-| 3-6 | 검증 설계 | 성능 검증을 위해 국내 터미널의 혼잡 시간대와 물량을 반영한 합성 시나리오를 구성해 제안 방법을 고전 규칙 및 강화학습과 비교하였다. | We compared the method with classical rules and reinforcement learning on synthetic scenarios reflecting peak hours and volumes at Korean terminals. |
+| 3-5 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책들을 일정 전체의 트럭·본선 시간 가중 합으로 비교한다. | The strategy compares randomly perturbed policies by the weighted truck and vessel time of whole schedules. |
+| 3-6 | 검증 설계 | 성능 검증을 위해 국내 터미널의 혼잡 시간대와 물량을 반영한 합성 시나리오를 구성해 고전 규칙 및 강화학습과 비교하였다. | We compared the method with classical rules and reinforcement learning on synthetic scenarios reflecting peak hours and volumes at Korean terminals. |
 | 3-7 | 결과 | 평가 시나리오 7개 평균으로 제안 방법은 고전 규칙 중 최선인 SPT보다 본선 작업시간을 1.25시간 늘리면서 트럭 턴타임을 11.2분 단축하여 가중 합을 6.07% 줄였다. | Over seven test scenarios, it raised vessel time by 1.25 h and cut truck time by 11.2 min on average versus SPT, the best rule, lowering weighted time by 6.07%. |
-| 3-8 | 강화학습과 비교 | 같은 조건에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략(5.31~6.05%)보다 낮았다. | Under equal conditions, reinforcement learning (GRPO, GSPO) saved at most 1.49% in three scenarios, versus 5.31–6.05% for the evolution strategy. |
+| 3-8 | 강화학습과 비교 | 같은 조건의 시나리오 3개에서 강화학습 GRPO와 GSPO는 최대 1.49%, 진화 전략은 5.31~6.05%를 줄였다. | In three scenarios under equal conditions, reinforcement learning (GRPO, GSPO) saved at most 1.49%, and the evolution strategy 5.31–6.05%. |
+| 3-9 | 결론 | 이는 결정 단위 평가가 어려운 이 문제에서 정책 단위 비교가 효과적임을 보여 준다. | Policy-level comparison thus suited this problem. |
 
 - 사용자 의견(12/18) "본 논문에서는 결정마다 수가 바뀌는 … 진화 전략으로 개선한다. 이거너무 논문 문체같지않은데?" — 첫 3차 안의 3-3은 서술어 셋이 이어지고(보는·초기화해·개선한다) 꾸밈말이 세 겹이며 구어(함께 보는, 수가 바뀌는)가 섞였다. 지금은 "본 논문에서는 …을 …으로 초기화하고 …으로 학습한다" 형식이다. 다른 문장도 고쳤다: 몇 시간 뒤→수 시간 후, 쓰지 않은→사용하지 않은, 가장 좋은→최선인, 먼저 처리해→우선 처리하여, beat→outperformed, served trucks first→prioritized trucks, however many there are→a variable set of.
 - 사용자 의견(12/18) "강화학습은 결정별 기여를 평가하기 어렵다. 근데 갑자기 왜 강화학습이 나오는지 맥락이 없는데?" — 규칙의 한계 바로 뒤에 강화학습이 설명 없이 나왔다. 3-2에서 강화학습을 '상태에 따른 순서를 학습하는' 방법으로 소개해, 규칙의 한계 → 그 대안 → 대안의 한계로 잇는다. (이 안은 아래 "강화학습이 갑자기 초록에 나오는게 맞냐" 의견으로 바뀌었다.)
@@ -51,7 +52,9 @@
 - 근거: '3일에 약 24,000번'은 서론('A three-day schedule involves about 24,000 crane decisions'), '한 결정의 영향이 대개 하루 넘게'는 수치 파일 `single_decision_ripple`(결정 247쌍, 바뀐 트럭 중앙값 383대, 마지막 변화 중앙값 32.14시간)이다. 중앙값이라 '각 결정'이 아니라 '대개'로 쓴다. 서론 3문단의 '흔히 … 단순 규칙이 쓰이며 [4]'는 Kim 등(2003)이 규칙들을 시뮬레이션으로 비교한 논문이라, 현장 사용까지 받쳐 주는지 원문 확인이 필요하다(미확인).
 - (이전 안) 길이: 국문 586자, 영문 1,097자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 자리를 내느라 결과 뒤의 행동 구절('대기열이 길 때 트럭을 우선 처리하였다')을 뺐고(3-2의 규칙 한계와 3-4의 어텐션 정책이 대신 받음, 행동 분석은 본문에 그대로), 3-2는 '대기열 길이나 본선 긴급도와'→'대기열과', 3-8은 '같은 초기 정책과 학습량에서'→'같은 조건에서', 3-6은 '구성하고,'→'구성해', 영문 3-7 'the best rule'. 첫 안(국문 634자·영문 1,187자)은 넘쳤다.
 - 사용자 의견(12/18) "이거 좀 이상하다 검토해서 다시 작성해서 배경을 쓰라니까 … 자꾸 우리 연구에서 사용한 정책을 쓰노" — 앞 안의 세 문장은 배경이 아니라 우리 연구 내용이었다: '트럭을 먼저 처리하면 트럭은 줄고 본선은 늘 수 있다'는 학습 정책의 행동, '고전 배차 규칙'은 비교 기준, '3일에 약 24,000번'·'하루 넘게'는 시뮬레이터 측정값. 배경을 분야 일반 사실로 다시 썼다: 3-1 야드크레인의 역할(외부 트럭 반출입과 본선 양적하를 모두 처리 → 작업 순서가 트럭 턴타임과 본선 작업시간을 함께 좌우), 3-2 왜 중요한가(트럭 대기료 [2], 용선료 [3] — 서론 2문단의 가중 비용 근거와 같음), 3-3 무엇이 어려운가(효과가 대기열을 통해 수 시간 이상 이어져 결정 단위 평가가 어렵다 — 숫자 없이 일반 성질로). 이 원칙을 작성 하네스에 등록했다.
-- 길이: 국문 582자, 영문 1,079자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 3-1 '함께'의 반복을 '모두 처리하므로'로, 3-3 '거쳐 … 걸쳐'를 '통해 … 이어지므로'로 다듬었다. 3-4 이하는 앞 안과 같다.
+- (이전 안) 길이: 국문 582자, 영문 1,079자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 3-1 '함께'의 반복을 '모두 처리하므로'로, 3-3 '거쳐 … 걸쳐'를 '통해 … 이어지므로'로 다듬었다. 3-4 이하는 앞 안과 같다.
+- 사용자 의견(12/18) "같은 조건에서 강화학습 GRPO와 GSPO의 감소율은 … 이거보다는 지금 실험결과에 대한 결론을 쓰는게 초록에 더 알맞지 않나?" — 끝을 결론 문장 3-9 "이는 결정 단위 평가가 어려운 이 문제에서 정책 단위 비교가 효과적임을 보여 준다" / "Policy-level comparison thus suited this problem"으로 맺었다. 강화학습 결과를 통째로 빼면 3-6의 '강화학습과 비교하였다'가 결과 없이 남고 기여 2(같은 조건의 최적화 비교)가 초록에서 사라지므로 3-8로 짧게 남겼다("같은 조건의 시나리오 3개에서 강화학습 GRPO와 GSPO는 최대 1.49%, 진화 전략은 5.31~6.05%를 줄였다" — 같은 조건 비교는 ES†라 5.31~6.05%). 결론은 원고 5장('The comparison of optimizers holds for this problem and budget')에 맞춰 '이 문제'로 한정하고, 근거는 4장 분석(진화 전략은 정책 전체를 비교해 작은 신호가 쌓인다)이다. 원고 5장의 '절감은 붐비는 날에 몰렸고 관측 수준 물량에서는 작았다'는 1쪽 제약으로 넣지 못했다.
+- 길이: 국문 587자, 영문 1,095자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 자리를 내느라 3-2를 '트럭 대기는 대기료로, 본선 작업시간은 용선료 부담으로 이어진다', 3-5를 '진화 전략은 무작위로 변형한 정책들을 일정 전체의 트럭·본선 시간 가중 합으로 비교한다'로 줄이고 3-6의 '제안 방법을'을 뺐다. 첫 안(국문 600자·영문 1,139자)과 영문 1,109자 안은 넘쳤다.
 
 ## 본문 (국·영문 함께)
 
