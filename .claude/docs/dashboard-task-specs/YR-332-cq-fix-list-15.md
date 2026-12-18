@@ -18,20 +18,20 @@
 - 이유는 결정의 구조에서 댄다. (1) 조합 수가 결정마다 바뀌고 순서가 없다. (2) 한 조합의 우선순위가 다른 조합에 달려 있다. 예를 들어 같은 작업을 두 크레인 중 누가 맡을지, 그 크레인이 대신 할 다른 작업이 있는지가 그렇다.
 - 진화 전략으로 단순 신경망과 트랜스포머를 비교한 실험은 없다. 그래서 '트랜스포머 덕분에 좋아졌다'라고 쓰지 않고, 238에서 비교하지 않았음을 밝힌다. 예전 PPO 진단(YR-332-av)의 구조 비교는 설정이 달라 원고 근거로 쓰지 않는다.
 
-## 233 초록 3차 안 (12/18 논문체, 긍정형, 맨 앞 배경=트럭·본선 상충관계, 검증 설계 문장, 트럭·본선 시간 수치)
+## 233 초록 3차 안 (12/18 논문체, 긍정형, 배경 세 문장=상충관계·규칙의 한계·학습의 어려움, 검증 설계, 트럭·본선 시간 수치)
 
-흐름: 배경(수평형 터미널에서 트럭과 본선 작업이 야드크레인을 공유해, 트럭을 먼저 처리하면 트럭 턴타임은 줄지만 본선 작업시간이 늘 수 있다 — 서론 첫 문단 [1]) → 문제의 성질(다음 작업을 고르는 배차 결정의 효과가 수 시간 후에 나타나 결정별 평가가 어렵다 — 서론 신용 할당 문단) → 제안 → 방법의 핵심(정책 단위 평가) → 검증 설계 → 결과(본선 +1.25시간·트럭 −11.2분·가중 합 −6.07%, 맨 앞 상충관계에 대한 답) → 학습된 행동 → 강화학습과 비교.
+흐름: 배경(트럭과 본선 작업이 야드크레인을 공유해 트럭을 먼저 처리하면 트럭 턴타임은 줄지만 본선 작업시간이 늘 수 있다 — 서론 1문단 [1]) → 규칙의 한계(대기열과 무관한 고정 순서 — 서론 3문단, 규칙의 성질이라 현장 관행 주장 아님) → 학습의 어려움(3일에 약 24,000번의 결정, 한 결정의 영향이 대개 하루 넘게 — 서론 신용 할당 문단·4장 분석) → 제안 → 방법의 핵심(일정 전체로 평가) → 검증 설계 → 결과(본선 +1.25시간·트럭 −11.2분·가중 합 −6.07%) → 강화학습과 비교.
 
 | 순서 | 역할 | 국문 | 영문 |
 |---|---|---|---|
 | 3-1 | 배경(상충관계) | 수평형 컨테이너 터미널에서는 외부 트럭과 본선 작업이 야드크레인을 공유하여, 트럭을 먼저 처리하면 트럭 턴타임은 줄지만 본선 작업시간이 늘 수 있다. | In container terminals with quay-parallel blocks, trucks and vessels share yard cranes; serving trucks first shortens truck turn time but can lengthen vessel handling time. |
-| 3-2 | 문제의 성질 | 크레인이 다음 작업을 고르는 배차 결정은 효과가 수 시간 후에 나타나 결정별로 평가하기 어렵다. | Each choice of a crane's next job takes effect hours later and is hard to evaluate alone. |
-| 3-3 | 제안 | 본 논문은 작업–크레인 후보 간 관계를 어텐션으로 반영하는 트랜스포머 배차 정책을 최단 처리시간 우선(SPT) 규칙의 모방 학습으로 초기화하고 진화 전략으로 학습한다. | We propose a Transformer dispatching policy attending to job–crane candidates, initialized by imitating the shortest-processing-time (SPT) rule and trained with an evolution strategy. |
-| 3-4 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책을 같은 일정에서 시뮬레이션하여 일정 전체의 트럭·본선 시간 가중 합으로 평가한다. | The strategy scores randomly perturbed policies on shared schedules by the weighted truck and vessel time of whole schedules. |
-| 3-5 | 검증 설계 | 성능 검증을 위해 국내 터미널의 혼잡 시간대와 물량을 반영한 합성 시나리오를 구성하고, 제안 방법을 고전 규칙 및 강화학습과 비교하였다. | We validated the method against classical rules and reinforcement learning on synthetic scenarios built to reflect peak hours and volumes at Korean terminals. |
-| 3-6 | 결과 | 평가 시나리오 7개 평균으로 제안 방법은 고전 규칙 중 최선인 SPT보다 본선 작업시간을 1.25시간 늘리면서 트럭 턴타임을 11.2분 단축하여 가중 합을 6.07% 줄였다. | Averaged over seven test scenarios, it raised vessel time by 1.25 h while cutting truck time by 11.2 min versus SPT, the best classical rule, lowering weighted time by 6.07%. |
-| 3-7 | 학습된 행동 | 학습 정책은 대기열이 길 때 트럭을 우선 처리하였다. | It prioritized trucks in long queues. |
-| 3-8 | 강화학습과 비교 | 같은 초기 정책과 학습량에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략(5.31~6.05%)보다 낮았다. | With equal initial policy and budget, reinforcement learning (GRPO, GSPO) saved at most 1.49% in three scenarios, versus 5.31–6.05% for the evolution strategy. |
+| 3-2 | 기존 방법의 한계 | 고전 배차 규칙은 대기열과 무관한 고정 순서를 따른다. | Classical rules keep a fixed order regardless of queues. |
+| 3-3 | 학습의 어려움 | 그러나 배차 결정은 3일에 약 24,000번 내려지고 한 결정의 영향이 대개 하루 넘게 이어져 결정별 기여를 가리기 어렵다. | However, some 24,000 decisions in three days typically affect queues for over a day, so their contributions are hard to isolate. |
+| 3-4 | 제안 | 본 논문은 작업–크레인 후보 간 관계를 어텐션으로 반영하는 트랜스포머 정책을 최단 처리시간 우선(SPT) 규칙 모방 학습으로 초기화하고 진화 전략으로 학습한다. | We propose a Transformer policy attending to job–crane candidates, initialized by imitating the shortest-processing-time (SPT) rule and trained by an evolution strategy. |
+| 3-5 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책을 같은 일정에서 시뮬레이션해 일정 전체의 트럭·본선 시간 가중 합으로 평가한다. | The strategy scores randomly perturbed policies by the weighted truck and vessel time of whole shared schedules. |
+| 3-6 | 검증 설계 | 성능 검증을 위해 국내 터미널의 혼잡 시간대와 물량을 반영한 합성 시나리오를 구성해 제안 방법을 고전 규칙 및 강화학습과 비교하였다. | We compared the method with classical rules and reinforcement learning on synthetic scenarios reflecting peak hours and volumes at Korean terminals. |
+| 3-7 | 결과 | 평가 시나리오 7개 평균으로 제안 방법은 고전 규칙 중 최선인 SPT보다 본선 작업시간을 1.25시간 늘리면서 트럭 턴타임을 11.2분 단축하여 가중 합을 6.07% 줄였다. | Over seven test scenarios, it raised vessel time by 1.25 h and cut truck time by 11.2 min on average versus SPT, the best rule, lowering weighted time by 6.07%. |
+| 3-8 | 강화학습과 비교 | 같은 조건에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략(5.31~6.05%)보다 낮았다. | Under equal conditions, reinforcement learning (GRPO, GSPO) saved at most 1.49% in three scenarios, versus 5.31–6.05% for the evolution strategy. |
 
 - 사용자 의견(12/18) "본 논문에서는 결정마다 수가 바뀌는 … 진화 전략으로 개선한다. 이거너무 논문 문체같지않은데?" — 첫 3차 안의 3-3은 서술어 셋이 이어지고(보는·초기화해·개선한다) 꾸밈말이 세 겹이며 구어(함께 보는, 수가 바뀌는)가 섞였다. 지금은 "본 논문에서는 …을 …으로 초기화하고 …으로 학습한다" 형식이다. 다른 문장도 고쳤다: 몇 시간 뒤→수 시간 후, 쓰지 않은→사용하지 않은, 가장 좋은→최선인, 먼저 처리해→우선 처리하여, beat→outperformed, served trucks first→prioritized trucks, however many there are→a variable set of.
 - 사용자 의견(12/18) "강화학습은 결정별 기여를 평가하기 어렵다. 근데 갑자기 왜 강화학습이 나오는지 맥락이 없는데?" — 규칙의 한계 바로 뒤에 강화학습이 설명 없이 나왔다. 3-2에서 강화학습을 '상태에 따른 순서를 학습하는' 방법으로 소개해, 규칙의 한계 → 그 대안 → 대안의 한계로 잇는다. (이 안은 아래 "강화학습이 갑자기 초록에 나오는게 맞냐" 의견으로 바뀌었다.)
@@ -46,7 +46,10 @@
 - 수치 근거([es-manuscript-numbers.json](../../../docs/paper/v7/es-manuscript-numbers.json)): 시나리오별 ES−SPT 차이 — 트럭(분/방문) A −11.23·B −10.34·C −14.72(`months_abc` es−spt), D −10.88(`month_d_12804801.truck_min_main`), E −10.91·F −10.55·G −9.52(`months_efg.*.es_main`, 상한 적용 값으로 6.07%와 같은 기준); 본선(시간/척) +0.96·+0.87·+2.46·+1.19·+1.91·+0.55·+0.81. 7개 모두 트럭은 줄고 본선은 늘었다. 평균 트럭 −11.16분, 본선 +1.2497시간. 퍼센트는 D~G의 SPT 기준값이 수치 파일에 없어 분·시간으로 쓴다(A~C만 보면 트럭 −9.6~−15.0%, 본선 +2.9~+7.8%).
 - (이전 안) 길이: 국문 584자, 영문 1,088자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 맞추느라 "고전 배차 규칙"→"고전 규칙", "나타나므로"→"나타나", 영문 "The evolution strategy runs"→"This strategy runs", "by whole-schedule weighted truck and vessel time", "(GRPO, GSPO)", "trucks in long queues". 첫 안(국문 595자·영문 1,114자)은 국 12줄·영 11줄·13쪽.
 - 사용자 의견(12/18) "갑자기 내용이 나오니까 전체적인 배경을 설명하는 핵심적인 내용이 초록 맨앞에 들어가야할꺼같은데,," — 첫 두 문장을 서론의 배경으로 바꿨다. 3-1은 서론 첫 문단(수평형 야드에서 트럭 반출입과 본선 양적하가 크레인 처리 능력을 공유하고, 트럭을 먼저 처리하면 트럭 대기는 줄지만 안벽으로 보낼 컨테이너가 늦어질 수 있다 [1])을 줄인 상충관계, 3-2는 '배차 결정'을 '크레인이 다음 작업을 고르는' 결정으로 풀어 쓴 뒤 그 성질을 쓴다. 그래서 3-6의 '본선을 늘리면서 트럭을 단축'이 맨 앞 상충관계에 대한 답으로 읽힌다. 제목에 '컨테이너 터미널'이 없어 3-1에 넣었다.
-- 길이: 국문 584자, 영문 1,104자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 자리를 내느라 3-7의 '효과는 물량이 많을수록 컸다 / savings grew with volume'을 뺐고(표 7은 본문에 그대로), 3-4를 '일정 전체의 트럭·본선 시간 가중 합으로 평가한다 / scores … by the weighted truck and vessel time of whole schedules'로, 영문 3-5를 'We validated the method against … on synthetic scenarios built to reflect …'로 줄였다. 첫 안(국문 609자·영문 1,196자)은 넘쳤다. 국문 '두 시간 가중 합'은 '2시간'으로 읽혀 쓰지 않는다.
+- (이전 안) 길이: 국문 584자, 영문 1,104자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 자리를 내느라 3-7의 '효과는 물량이 많을수록 컸다 / savings grew with volume'을 뺐고(표 7은 본문에 그대로), 3-4를 '일정 전체의 트럭·본선 시간 가중 합으로 평가한다 / scores … by the weighted truck and vessel time of whole schedules'로, 영문 3-5를 'We validated the method against … on synthetic scenarios built to reflect …'로 줄였다. 첫 안(국문 609자·영문 1,196자)은 넘쳤다. 국문 '두 시간 가중 합'은 '2시간'으로 읽혀 쓰지 않는다.
+- 사용자 질문(12/18) "… 이 내용이 우리 연구와 논문의 내용에 적합한 배경이야?" — 판단: 3-1(상충관계)은 시뮬레이터 설정·학습 목표·결과·기여 3과 맞는다. 옛 3-2('효과가 수 시간 후에 나타나')는 4장 분석(일정 하나에 결정이 많고 한 결정의 영향이 오래 퍼져 결정별 기여를 가리기 어렵다)보다 약했다. 배경과 제안 사이에 '왜 규칙 대신 학습 정책인가'(규칙은 대기열과 무관한 고정 순서, 서론 3문단)가 빠져 있었다. 사용자 지시 "그럼 제안한 세 문장으로 1쪽 맞춰서 다시 보여줘"에 따라 3-1~3-3을 세 문장으로 바꿨다.
+- 근거: '3일에 약 24,000번'은 서론('A three-day schedule involves about 24,000 crane decisions'), '한 결정의 영향이 대개 하루 넘게'는 수치 파일 `single_decision_ripple`(결정 247쌍, 바뀐 트럭 중앙값 383대, 마지막 변화 중앙값 32.14시간)이다. 중앙값이라 '각 결정'이 아니라 '대개'로 쓴다. 서론 3문단의 '흔히 … 단순 규칙이 쓰이며 [4]'는 Kim 등(2003)이 규칙들을 시뮬레이션으로 비교한 논문이라, 현장 사용까지 받쳐 주는지 원문 확인이 필요하다(미확인).
+- 길이: 국문 586자, 영문 1,097자. 국문 원고 사본 Word 출력에서 국문 11줄·영문 10줄, 핵심어까지 1쪽, 전체 12쪽 유지. 자리를 내느라 결과 뒤의 행동 구절('대기열이 길 때 트럭을 우선 처리하였다')을 뺐고(3-2의 규칙 한계와 3-4의 어텐션 정책이 대신 받음, 행동 분석은 본문에 그대로), 3-2는 '대기열 길이나 본선 긴급도와'→'대기열과', 3-8은 '같은 초기 정책과 학습량에서'→'같은 조건에서', 3-6은 '구성하고,'→'구성해', 영문 3-7 'the best rule'. 첫 안(국문 634자·영문 1,187자)은 넘쳤다.
 
 ## 본문 (국·영문 함께)
 
