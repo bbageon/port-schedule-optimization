@@ -18,24 +18,25 @@
 - 이유는 결정의 구조에서 댄다. (1) 조합 수가 결정마다 바뀌고 순서가 없다. (2) 한 조합의 우선순위가 다른 조합에 달려 있다. 예를 들어 같은 작업을 두 크레인 중 누가 맡을지, 그 크레인이 대신 할 다른 작업이 있는지가 그렇다.
 - 진화 전략으로 단순 신경망과 트랜스포머를 비교한 실험은 없다. 그래서 '트랜스포머 덕분에 좋아졌다'라고 쓰지 않고, 238에서 비교하지 않았음을 밝힌다. 예전 PPO 진단(YR-332-av)의 구조 비교는 설정이 달라 원고 근거로 쓰지 않는다.
 
-## 233 초록 3차 안 (12/18 논문체, 강화학습 맥락 추가)
+## 233 초록 3차 안 (12/18 논문체, 강화학습 맥락, 긍정형)
 
 흐름: 규칙이 쓰인다 → 규칙은 상태를 고려하지 않는다 → 상태에 따른 순서를 배우는 길인 강화학습은 결정별 기여 평가가 어렵다 → 제안(트랜스포머가 후보 간 관계를, 진화 전략이 결정별 기여 문제를 받음) → 결과 → 학습된 행동 → 비교.
 
 | 순서 | 역할 | 국문 | 영문 |
 |---|---|---|---|
 | 3-1 | 배경 | 컨테이너 터미널의 야드크레인은 외부 트럭과 선박 작업을 함께 처리하며, 작업 순서는 흔히 최단 처리시간 우선(SPT) 등 우선순위 규칙으로 정한다. | Yard cranes in container terminals serve external trucks and vessels, usually in an order set by priority rules such as shortest processing time (SPT). |
-| 3-2 | 한계와 대안의 한계 | 그러나 이 규칙들은 대기열 상태를 고려하지 않으며, 상태에 따른 순서를 학습하는 강화학습은 결정의 효과가 수 시간 후에 나타나 결정별 기여를 평가하기 어렵다. | However, such rules ignore the queues, and reinforcement learning, which can learn state-dependent orders, struggles to credit decisions that take effect hours later. |
+| 3-2 | 한계와 대안의 한계 | 그러나 이 규칙들은 대기열 상태와 무관한 고정 순서를 따르며, 상태에 따른 순서를 학습하는 강화학습은 결정의 효과가 수 시간 후에 나타나 결정별 기여를 평가하기 어렵다. | However, such rules keep a fixed order regardless of queues, and reinforcement learning, which can learn state-dependent orders, struggles to credit decisions that take effect hours later. |
 | 3-3 | 제안(왜·어떻게) | 본 논문에서는 가변 개수의 작업–크레인 후보 간 관계를 어텐션으로 반영하는 트랜스포머 배차 정책을 SPT 모방 학습으로 초기화하고 진화 전략으로 학습한다. | We propose a Transformer dispatching policy that attends to a variable set of job–crane pairs, initialized by imitating SPT and trained with an evolution strategy. |
-| 3-4 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책을 같은 일정에서 시뮬레이션해 트럭 턴타임과 본선 작업시간의 가중 합으로 비교하므로 결정별 기여 평가가 필요 없다. | The evolution strategy simulates randomly perturbed policies on shared schedules and compares them by weighted truck and vessel time, crediting no single decision. |
-| 3-5 | 실험 결과 | 제안 방법은 학습에 사용하지 않은 시나리오 7개 모두에서 규칙 7개 중 최선인 SPT보다 가중 합을 평균 6.07% 줄였다. | The trained policy outperformed SPT, the best of seven rules, on weighted time in all seven scenarios unseen in training (6.07% on average). |
+| 3-4 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책을 같은 일정에서 시뮬레이션하여 일정 전체의 트럭 턴타임과 본선 작업시간의 가중 합으로 정책을 평가한다. | The evolution strategy simulates randomly perturbed policies on shared schedules and scores each by the weighted truck and vessel time of whole schedules. |
+| 3-5 | 실험 결과 | 제안 방법은 학습과 분리한 평가 시나리오 7개 모두에서 규칙 7개 중 최선인 SPT보다 가중 합을 평균 6.07% 줄였다. | The trained policy outperformed SPT, the best of seven rules, on weighted time in all seven unseen scenarios (6.07% on average). |
 | 3-6 | 학습된 행동 | 학습 정책은 트럭 대기열이 길 때 트럭을 우선 처리하여 본선 시간을 늘리는 대신 트럭 시간을 줄였으며, 효과는 물량이 많은 날에 컸고 관측된 물량에서는 작았다. | It prioritized trucks when their queues were long, trading vessel time for truck time; savings were large on busy days but small at observed volumes. |
 | 3-7 | 비교 | 같은 초기 정책과 학습량에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략(5.31~6.05%)보다 낮았다. | With equal initial policy and budget, the policy-gradient methods GRPO and GSPO saved at most 1.49% in three scenarios, against 5.31–6.05% for the evolution strategy. |
 
 - 사용자 의견(12/18) "본 논문에서는 결정마다 수가 바뀌는 … 진화 전략으로 개선한다. 이거너무 논문 문체같지않은데?" — 첫 3차 안의 3-3은 서술어 셋이 이어지고(보는·초기화해·개선한다) 꾸밈말이 세 겹이며 구어(함께 보는, 수가 바뀌는)가 섞였다. 지금은 "본 논문에서는 …을 …으로 초기화하고 …으로 학습한다" 형식이다. 다른 문장도 고쳤다: 몇 시간 뒤→수 시간 후, 쓰지 않은→사용하지 않은, 가장 좋은→최선인, 먼저 처리해→우선 처리하여, beat→outperformed, served trucks first→prioritized trucks, however many there are→a variable set of.
 - 사용자 의견(12/18) "강화학습은 결정별 기여를 평가하기 어렵다. 근데 갑자기 왜 강화학습이 나오는지 맥락이 없는데?" — 규칙의 한계 바로 뒤에 강화학습이 설명 없이 나왔다. 3-2에서 강화학습을 '상태에 따른 순서를 학습하는' 방법으로 소개해, 규칙의 한계 → 그 대안 → 대안의 한계로 잇는다.
 - 1쪽에 맞추느라 택하지 않은 안: 3-2를 두 문장("…고려하지 않는다. 상태에 따라 순서를 바꾸는 정책은 강화학습으로 학습할 수 있으나 …")으로 나누면 국문 605~612자로 1쪽을 넘는다. 3-3을 두 문장으로 나누는 안도 같은 이유로 택하지 않았다. 그 대신 3-4의 '가중 합이 감소하는 방향으로 갱신'을 '가중 합으로 비교'로 줄였다.
-- 길이: 국문 584자, 영문 1,104자. 국문 원고 사본에 넣어 Word로 출력해 보니 국문 11줄·영문 10줄이었고, 핵심어까지 1쪽에 들어가 전체 12쪽이 유지되었다. 숫자는 2차 안과 같다.
+- 사용자 의견(12/18) "시뮬레이션해 트럭 턴타임과 본선 작업시간의 가중 합으로 비교하므로 결정별 기여 평가가 필요 없다. 이런 부정형 문장은 안쓰면 좋겠어" — 3-4를 무엇을 하는지로 썼다: '일정 전체의 트럭 턴타임과 본선 작업시간의 가중 합으로 정책을 평가한다' / 'scores each by the weighted truck and vessel time of whole schedules'. 3-5의 '학습에 사용하지 않은 시나리오'는 '학습과 분리한 평가 시나리오'로, 3-2의 '고려하지 않으며'도 '대기열 상태와 무관한 고정 순서를 따르며' / 'keep a fixed order regardless of queues'로 바꿨다(영문은 'unseen in training'→'unseen'으로 자리 확보). 본문 제안 238·240의 부정형도 긍정형으로 바꿨다(비교하지 않았다→검증 범위 밖이다, 순서가 없다→순서와 무관한 집합이다, has no natural order→is unordered).
+- 길이: 국문 584자, 영문 1,105자. 국문 원고 사본에 넣어 Word로 출력해 보니 국문 11줄·영문 10줄이었고, 핵심어까지 1쪽에 들어가 전체 12쪽이 유지되었다. 숫자는 2차 안과 같다.
 
 ## 본문 (국·영문 함께)
 
@@ -45,17 +46,17 @@
 | 235 | 1장 연구 질문 | 신경망 정책을 초기화한 뒤 / initialize a neural policy | 트랜스포머 정책을 초기화한 뒤 / initialize a Transformer policy |
 | 236 | 3.3절 제목 | 정책 신경망과 모방학습 / Policy Network and Imitation Learning | 트랜스포머 정책과 모방학습 / Transformer Policy and Imitation Learning |
 | 237 | 그림 4 (a) 이름표 | 어텐션 신경망 f_θ / Attention network f_θ | 트랜스포머 f_θ / Transformer f_θ (국·영 원본, 국문 PNG·SVG) |
-| 238 | 5장 결론 | 첫 문장 '신경망 배차 정책' / 'a neural dispatcher'. 둘째 문단에 구조 비교 없음 | '트랜스포머 배차 정책' / 'a Transformer dispatcher'. '최적화 방법의 비교는 … 한정된다' 뒤에 "신경망 구조의 기여는 비교하지 않았다. / We did not compare network architectures." |
+| 238 | 5장 결론 | 첫 문장 '신경망 배차 정책' / 'a neural dispatcher'. 둘째 문단에 구조 비교 없음 | '트랜스포머 배차 정책' / 'a Transformer dispatcher'. '최적화 방법의 비교는 … 한정된다' 뒤에 "신경망 구조의 기여는 이번 검증 범위 밖이다. / The contribution of the network architecture lies outside the tested range." |
 | 239 | 참고문헌 | (없음) | X. Xiao, C. Zhang, W. Song, Z. Cao, "ReSched: Rethinking flexible job shop scheduling from a Transformer-based architecture with simplified states," ICLR 2026. 국문은 번호가 하나씩 밀린다. |
 | 240 | 3.3절 본문 | "신경망은 대기·이동·취급 등 후보별 특징 10개를 32차원 임베딩으로 변환하고 헤드 4개의 어텐션 두 층으로 점수를 산출한다." / "The network scores ten features … two four-head attention layers." | 아래 문단 |
 
 ### 240 국문
 
-결정마다 가능한 작업–크레인 조합의 수가 바뀌고 조합 사이에는 순서가 없다. 또 한 조합의 우선순위는 다른 조합에 따라 달라진다. 블록의 크레인 두 대 중 누가 같은 작업을 맡을지, 그 크레인이 대신 처리할 작업이 있는지가 그 예이다. 따라서 크기가 다른 집합을 마스크로 받고, 위치 인코딩 없이 순서에 무관하며, 어텐션으로 각 점수가 모든 조합을 반영하는 트랜스포머 인코더를 쓴다. 구조는 ReSched [n]를 따라 작업과 크레인을 노드로, 가능한 조합을 간선으로 둔다. 조합마다 트럭 대기시간, 본선 여유시간, 빈 이동거리, 취급시간, 트럭 대기열 길이 등 특징 10개를 32차원으로 임베딩하고, 각 노드는 연결된 조합 임베딩의 평균에서 출발한다. 두 층에서 작업 노드끼리 헤드 4개의 셀프 어텐션을 하고, 각 크레인은 조합 임베딩을 더한 쿼리·키·값으로 자기 조합과 자기 자신에 어텐션한다. 어텐션마다 잔차 연결, 층 정규화와 피드포워드 층이 뒤따른다. 점수 헤드는 조합의 작업·크레인·조합 임베딩을 이어 붙여 2층 신경망으로 f_θ(s,a)를 계산한다. 가중치 수(39,521개)는 3.4절에 있다.
+결정마다 가능한 작업–크레인 조합의 수가 바뀌며, 조합은 순서와 무관한 집합이다. 또 한 조합의 우선순위는 다른 조합에 따라 달라진다. 블록의 크레인 두 대 중 누가 같은 작업을 맡을지, 그 크레인이 대신 처리할 작업이 있는지가 그 예이다. 따라서 크기가 다른 집합을 마스크로 받고, 위치 인코딩을 생략해 입력 순서와 무관한 점수를 내며, 어텐션으로 각 점수에 모든 조합을 반영하는 트랜스포머 인코더를 쓴다. 구조는 ReSched [n]를 따라 작업과 크레인을 노드로, 가능한 조합을 간선으로 둔다. 조합마다 트럭 대기시간, 본선 여유시간, 빈 이동거리, 취급시간, 트럭 대기열 길이 등 특징 10개를 32차원으로 임베딩하고, 각 노드는 연결된 조합 임베딩의 평균에서 출발한다. 두 층에서 작업 노드끼리 헤드 4개의 셀프 어텐션을 하고, 각 크레인은 조합 임베딩을 더한 쿼리·키·값으로 자기 조합과 자기 자신에 어텐션한다. 어텐션마다 잔차 연결, 층 정규화와 피드포워드 층이 뒤따른다. 점수 헤드는 조합의 작업·크레인·조합 임베딩을 이어 붙여 2층 신경망으로 f_θ(s,a)를 계산한다. 가중치 수(39,521개)는 3.4절에 있다.
 
 ### 240 영문
 
-The set \(\mathcal F(s)\) changes size at every decision and has no natural order, and the priority of a pair depends on the others, for example which of a block's two cranes should take a job and what else that crane could do. We therefore use a Transformer encoder, which accepts sets of any size through masking, is order-independent without positional encoding, and lets every score reflect all pairs through attention. Following ReSched\cite{xiao2026}, jobs and cranes are nodes and feasible pairs are edges. Each pair has ten features, such as truck waiting time, vessel slack, empty travel, handling time and truck queue length, embedded in 32 dimensions, and each node starts as the mean of its pair embeddings. Each of two layers applies four-head self-attention among jobs and lets each crane attend to its pairs and to itself, with the pair embedding added to the query, key and value; residual connections, layer normalization and a feed-forward layer follow each attention. A two-layer head maps the concatenated job, crane and pair embeddings to \(f_\theta(s,a)\).
+The set \(\mathcal F(s)\) changes size at every decision and is unordered, and the priority of a pair depends on the others, for example which of a block's two cranes should take a job and what else that crane could do. We therefore use a Transformer encoder, which accepts sets of any size through masking, omits positional encoding so that scores are independent of input order, and lets every score reflect all pairs through attention. Following ReSched\cite{xiao2026}, jobs and cranes are nodes and feasible pairs are edges. Each pair has ten features, such as truck waiting time, vessel slack, empty travel, handling time and truck queue length, embedded in 32 dimensions, and each node starts as the mean of its pair embeddings. Each of two layers applies four-head self-attention among jobs and lets each crane attend to its pairs and to itself, with the pair embedding added to the query, key and value; residual connections, layer normalization and a feed-forward layer follow each attention. A two-layer head maps the concatenated job, crane and pair embeddings to \(f_\theta(s,a)\).
 
 ## 반영할 때
 
