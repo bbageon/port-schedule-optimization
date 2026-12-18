@@ -1,0 +1,62 @@
+# YR-332-cq · 원고 수정 목록 15 — 트랜스포머를 쓴 이유와 설계 233~240 (2026-12-18, 제안)
+
+- 상위: [[YR-332-cq]] · [수정 목록 14](YR-332-cq-fix-list-14.md)(230 초록 2차 안, 231·232). 상태 표기와 반영 규칙은 [목록 1](YR-332-cq-fix-list.md)을 따른다.
+- 사용자 지시(12/18) "그러면 트랜스포머를 왜 적용하고, 어떻게 설계한것에 대한 내용이 초록에 녹아들고, 본문 내용에 포함이 되어야할꺼같은데?"
+- 이 목록이 230 2차 안·231·232를 대신한다(233이 초록 3차 안, 236·239가 232를 넓힘). **원고는 고치지 않았다.**
+
+## 근거 (코드와 원고 대조)
+
+- 구조: [actor_critic.py](../../../src/yard_rl/v7/crane/actor_critic.py) `kind='transformer'`, 폭 32·헤드 4·층 2. 작업 노드와 크레인 노드를 두고, 가능한 작업–크레인 조합을 간선으로 둔다. 노드는 연결된 조합 임베딩의 평균에서 출발한다. 층마다 작업 간 셀프 어텐션, 그리고 크레인이 자기 조합과 자기 자신에 어텐션하는 크레인 어텐션(쿼리·키·값에 조합 임베딩을 더함)을 둔다. 각 어텐션 뒤에 잔차 연결·층 정규화·피드포워드가 온다. 점수 헤드는 작업·크레인·조합 임베딩을 이어 붙여 2층 신경망으로 점수를 낸다. 위치 인코딩은 없고 후보 수에 상한이 없다.
+- 진화 전략은 가중치 39,521개(임베딩·어텐션 블록·점수 헤드, 가치 헤드 제외)를 변형한다([es_training.py](../../../scripts/v7/es_training.py)). 3.4절에 '39,521차원'이 이미 있다.
+- 조합별 특징 10개([features.py](../../../src/yard_rl/v7/crane/features.py)): 본선 작업 여부, 처리 작업 여부, 트럭 누적 대기, 본선 여유시간, 빈 이동거리, 취급시간, 재조작, 처리 가능 후보 수, 트럭 대기열 길이, 반입 여부.
+- 블록마다 크레인 2대(42대/21블록)가 함께 결정하므로 같은 작업이 두 크레인과 각각 조합된다([on_policy.py](../../../src/yard_rl/v7/crane/on_policy.py) 175행 부근).
+- 출처: ReSched(Xiao·Zhang·Song·Cao, ICLR 2026)의 두 갈래 어텐션을 참고한 독립 구현([YR-332-av](YR-332-av-resched-ppo-diagnostic.md)). 원고는 이름도 인용도 없다.
+
+## 이유를 쓸 때 지킬 선
+
+- **트럭 대기열 길이는 이미 조합별 특징에 들어 있다.** 그러니 '어텐션이라야 대기열을 본다'라고 쓰지 않는다.
+- 이유는 결정의 구조에서 댄다. (1) 조합 수가 결정마다 바뀌고 순서가 없다. (2) 한 조합의 우선순위가 다른 조합에 달려 있다. 예를 들어 같은 작업을 두 크레인 중 누가 맡을지, 그 크레인이 대신 할 다른 작업이 있는지가 그렇다.
+- 진화 전략으로 단순 신경망과 트랜스포머를 비교한 실험은 없다. 그래서 '트랜스포머 덕분에 좋아졌다'라고 쓰지 않고, 238에서 비교하지 않았음을 밝힌다. 예전 PPO 진단(YR-332-av)의 구조 비교는 설정이 달라 원고 근거로 쓰지 않는다.
+
+## 233 초록 3차 안
+
+2의 두 한계를 3과 4가 하나씩 받는다. 규칙이 대기열을 고려하지 않는 문제는 3(조합 전체를 함께 보는 트랜스포머)이, 결정별 기여 문제는 4(진화 전략)가 받는다.
+
+| 순서 | 역할 | 국문 | 영문 |
+|---|---|---|---|
+| 3-1 | 배경 | 컨테이너 터미널의 야드크레인은 외부 트럭과 선박의 작업을 함께 처리하며, 작업 순서는 흔히 최단 처리시간 우선(SPT) 같은 우선순위 규칙으로 정한다. | Yard cranes in container terminals serve external trucks and vessels, usually in the order of priority rules such as shortest processing time (SPT). |
+| 3-2 | 한계 | 그러나 이 규칙들은 대기열을 고려하지 않고, 결정의 효과가 몇 시간 뒤에 나타나 강화학습은 결정별 기여를 평가하기 어렵다. | However, such rules ignore queues, and since decisions take effect hours later, reinforcement learning struggles to credit each decision. |
+| 3-3 | 제안(왜·어떻게) | 본 논문에서는 결정마다 수가 바뀌는 작업–크레인 조합 전체를 어텐션으로 함께 보는 트랜스포머 배차 정책을 SPT 모방으로 초기화해 진화 전략으로 개선한다. | We propose a Transformer policy that attends jointly to all feasible job–crane pairs, however many there are, initialize it to imitate SPT, and improve it with an evolution strategy. |
+| 3-4 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책들을 같은 일정으로 시뮬레이션해 트럭 턴타임과 본선 작업시간의 가중 합이 작은 쪽으로 갱신하므로 결정별 기여를 평가할 필요가 없다. | The strategy simulates randomly perturbed copies on shared schedules and moves toward those with lower weighted truck and vessel time, crediting no single decision. |
+| 3-5 | 실험 결과 | 실험에서 제안 방법은 학습에 쓰지 않은 시나리오 7개 모두에서 규칙 7개 중 가장 좋은 SPT보다 가중 합을 평균 6.07% 줄였다. | In simulations, the trained policy beat SPT, the best of seven rules, on weighted time in all seven scenarios unseen in training (6.07% on average). |
+| 3-6 | 학습된 행동 | 학습 정책은 트럭 대기열이 길면 트럭을 먼저 처리해 트럭 시간을 줄이고 본선 시간을 늘렸으며, 감소 폭은 트럭이 많은 날에 컸고 관측 수준의 물량에서는 작았다. | It served trucks first when their queues were long, trading vessel time for truck time; savings were larger on busy days and small at observed volumes. |
+| 3-7 | 비교 | 같은 초기 정책과 학습량에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략의 5.31~6.05%보다 낮았다. | With the same initial policy and budget, the policy-gradient methods GRPO and GSPO saved at most 1.49% in three scenarios, against 5.31–6.05% for the evolution strategy. |
+
+- 길이: 국문 580자, 영문 1,105자. 국문 원고 사본에 넣어 Word로 출력해 보니 국문 11줄·영문 10줄이었고, 핵심어까지 1쪽에 들어가 전체 12쪽이 유지되었다.
+- 3-3을 넣느라 줄인 곳: 3-4 '후보', 3-5 '시뮬레이션'(3-4에 있음), 3-7 '방법인', 3-1 'both'·'반출입과 양적하'→'작업'. 숫자는 2차 안과 같다.
+
+## 본문 (국·영문 함께)
+
+| 번호 | 위치 | 지금 | 제안 |
+|---|---|---|---|
+| 234 | 1장 관련 연구, Zhang·Wang 문장 뒤 | (없음) | Xiao 등은 작업 간 셀프 어텐션과 기계–작업 어텐션을 결합한 트랜스포머로 유연 잡숍 일정계획의 배차를 학습하였다 [ReSched]. / Xiao et al. learned flexible job-shop dispatching with a Transformer that combines self-attention among operations with attention from machines to operations\cite{xiao2026}. |
+| 235 | 1장 연구 질문 | 신경망 정책을 초기화한 뒤 / initialize a neural policy | 트랜스포머 정책을 초기화한 뒤 / initialize a Transformer policy |
+| 236 | 3.3절 제목 | 정책 신경망과 모방학습 / Policy Network and Imitation Learning | 트랜스포머 정책과 모방학습 / Transformer Policy and Imitation Learning |
+| 237 | 그림 4 (a) 이름표 | 어텐션 신경망 f_θ / Attention network f_θ | 트랜스포머 f_θ / Transformer f_θ (국·영 원본, 국문 PNG·SVG) |
+| 238 | 5장 결론 | 첫 문장 '신경망 배차 정책' / 'a neural dispatcher'. 둘째 문단에 구조 비교 없음 | '트랜스포머 배차 정책' / 'a Transformer dispatcher'. '최적화 방법의 비교는 … 한정된다' 뒤에 "신경망 구조의 기여는 비교하지 않았다. / We did not compare network architectures." |
+| 239 | 참고문헌 | (없음) | X. Xiao, C. Zhang, W. Song, Z. Cao, "ReSched: Rethinking flexible job shop scheduling from a Transformer-based architecture with simplified states," ICLR 2026. 국문은 번호가 하나씩 밀린다. |
+| 240 | 3.3절 본문 | "신경망은 대기·이동·취급 등 후보별 특징 10개를 32차원 임베딩으로 변환하고 헤드 4개의 어텐션 두 층으로 점수를 산출한다." / "The network scores ten features … two four-head attention layers." | 아래 문단 |
+
+### 240 국문
+
+결정마다 가능한 작업–크레인 조합의 수가 바뀌고 조합 사이에는 순서가 없다. 또 한 조합의 우선순위는 다른 조합에 따라 달라진다. 블록의 크레인 두 대 중 누가 같은 작업을 맡을지, 그 크레인이 대신 처리할 작업이 있는지가 그 예이다. 따라서 크기가 다른 집합을 마스크로 받고, 위치 인코딩 없이 순서에 무관하며, 어텐션으로 각 점수가 모든 조합을 반영하는 트랜스포머 인코더를 쓴다. 구조는 ReSched [n]를 따라 작업과 크레인을 노드로, 가능한 조합을 간선으로 둔다. 조합마다 트럭 대기시간, 본선 여유시간, 빈 이동거리, 취급시간, 트럭 대기열 길이 등 특징 10개를 32차원으로 임베딩하고, 각 노드는 연결된 조합 임베딩의 평균에서 출발한다. 두 층에서 작업 노드끼리 헤드 4개의 셀프 어텐션을 하고, 각 크레인은 조합 임베딩을 더한 쿼리·키·값으로 자기 조합과 자기 자신에 어텐션한다. 어텐션마다 잔차 연결, 층 정규화와 피드포워드 층이 뒤따른다. 점수 헤드는 조합의 작업·크레인·조합 임베딩을 이어 붙여 2층 신경망으로 f_θ(s,a)를 계산한다. 가중치 수(39,521개)는 3.4절에 있다.
+
+### 240 영문
+
+The set \(\mathcal F(s)\) changes size at every decision and has no natural order, and the priority of a pair depends on the others, for example which of a block's two cranes should take a job and what else that crane could do. We therefore use a Transformer encoder, which accepts sets of any size through masking, is order-independent without positional encoding, and lets every score reflect all pairs through attention. Following ReSched\cite{xiao2026}, jobs and cranes are nodes and feasible pairs are edges. Each pair has ten features, such as truck waiting time, vessel slack, empty travel, handling time and truck queue length, embedded in 32 dimensions, and each node starts as the mean of its pair embeddings. Each of two layers applies four-head self-attention among jobs and lets each crane attend to its pairs and to itself, with the pair embedding added to the query, key and value; residual connections, layer normalization and a feed-forward layer follow each attention. A two-layer head maps the concatenated job, crane and pair embeddings to \(f_\theta(s,a)\).
+
+## 반영할 때
+
+- 233·238은 국문 Word 원고와 영문 LaTeX를 함께 고친다. 국문 초록은 1쪽에 핵심어까지 들어가는지 다시 확인한다.
+- 240은 국문 약 20줄·영문 약 17줄(한 단의 3분의 1 남짓)이 늘어난다. 두 판이 12쪽을 넘으면 늘어난 만큼을 다른 곳에서 줄일지 묻는다.
+- 그림 4 (a)를 구조도(노드·간선 → 어텐션 2층 → 점수 헤드 → 탐욕적 선택)로 넓히는 안은 쪽수 부담이 커서 넣지 않았다. 필요하면 따로 제안한다.
