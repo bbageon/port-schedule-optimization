@@ -387,6 +387,23 @@ def scenario_statistics():
                     d_12804801=d["es_second_seed"] - d["es_main"]))
 
 
+def seven_time_changes():
+    """Item 241: truck and vessel time changes of the main run against SPT in the seven held-out scenarios.
+
+    Same sources and order as the cost changes of scenario_statistics (E-G on the registered capped ledgers).
+    Truck in minutes per visit, vessel in hours per call; the means back the abstract and Sec. 4.2.
+    """
+    abc, d, efg = months_abc(), month_d(), months_efg()
+    truck = ([abc[m]["es"]["truck_min"] - abc[m]["spt"]["truck_min"] for m in MONTHS_ABC] + [d["truck_min_main"]]
+             + [efg[m]["es_main"]["truck_min"] for m in MONTHS_EFG])
+    vessel = ([abc[m]["es"]["vessel_h"] - abc[m]["spt"]["vessel_h"] for m in MONTHS_ABC] + [d["vessel_h_main"]]
+              + [efg[m]["es_main"]["vessel_h"] for m in MONTHS_EFG])
+    return dict(order=list(MONTHS_ABC) + ["12804801"] + list(MONTHS_EFG),
+                truck_min_change=truck, vessel_h_change=vessel,
+                mean_truck_min_change=sum(truck) / len(truck), mean_vessel_h_change=sum(vessel) / len(vessel),
+                truck_fell_in_all=all(x < 0 for x in truck), vessel_rose_in_all=all(x > 0 for x in vessel))
+
+
 def other_rules():
     """YR-332-dr (2026-12-13): six other classical rules without the 24-minute promotion, 30-day replays.
 
@@ -550,6 +567,7 @@ def main():
                    guide_screen=guide_screen(), pretraining=pretraining(), training_wall_clock=training_wall_clock(),
                    sampled_arm=sampled_arm(), break_even=be, efg_uncapped=efg_uncapped(),
                    es_noise_scale=es_noise_scale(), scenario_statistics=scenario_statistics(),
+                   seven_time_changes=seven_time_changes(),
                    other_rules=other_rules(), ppo_rows=ppo_rows(),
                    job_type_change_abc=job_type_change_abc(), imitation_agreement=imitation_agreement(),
                    es_vs_imitation_abc=es_vs_imitation_abc(), faster_truck_days_abc=faster_truck_days_abc(),
