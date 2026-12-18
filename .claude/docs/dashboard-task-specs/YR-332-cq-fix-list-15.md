@@ -18,26 +18,27 @@
 - 이유는 결정의 구조에서 댄다. (1) 조합 수가 결정마다 바뀌고 순서가 없다. (2) 한 조합의 우선순위가 다른 조합에 달려 있다. 예를 들어 같은 작업을 두 크레인 중 누가 맡을지, 그 크레인이 대신 할 다른 작업이 있는지가 그렇다.
 - 진화 전략으로 단순 신경망과 트랜스포머를 비교한 실험은 없다. 그래서 '트랜스포머 덕분에 좋아졌다'라고 쓰지 않고, 238에서 비교하지 않았음을 밝힌다. 예전 PPO 진단(YR-332-av)의 구조 비교는 설정이 달라 원고 근거로 쓰지 않는다.
 
-## 233 초록 3차 안 (12/18 논문체, 강화학습 맥락, 긍정형, 합성 데이터 요약)
+## 233 초록 3차 안 (12/18 논문체, 긍정형, 합성 데이터 요약, 강화학습은 비교 문장에서만)
 
-흐름: 규칙이 쓰인다 → 규칙은 상태를 고려하지 않는다 → 상태에 따른 순서를 배우는 길인 강화학습은 결정별 기여 평가가 어렵다 → 제안(트랜스포머가 후보 간 관계를, 진화 전략이 결정별 기여 문제를 받음) → 결과 → 학습된 행동 → 비교.
+흐름: 규칙이 쓰인다 → 규칙은 대기열 상태와 무관한 고정 순서를 따르고, 결정의 효과가 수 시간 후에 나타나 결정별 평가가 어렵다(문제의 성질) → 제안(트랜스포머가 후보 간 관계를, 진화 전략이 정책 단위 평가로 문제의 성질을 받음) → 결과 → 학습된 행동 → 비교(여기서 강화학습이 처음 나온다).
 
 | 순서 | 역할 | 국문 | 영문 |
 |---|---|---|---|
 | 3-1 | 배경 | 컨테이너 터미널의 야드크레인은 외부 트럭과 선박 작업을 함께 처리하며, 작업 순서는 흔히 최단 처리시간 우선(SPT) 등 우선순위 규칙으로 정한다. | Yard cranes in container terminals serve external trucks and vessels, usually in an order set by priority rules such as shortest processing time (SPT). |
-| 3-2 | 한계와 대안의 한계 | 그러나 이 규칙들은 대기열 상태와 무관한 고정 순서를 따르며, 상태에 따른 순서를 학습하는 강화학습은 결정의 효과가 수 시간 후에 나타나 결정별 기여를 평가하기 어렵다. | However, such rules keep a fixed order regardless of queues, and reinforcement learning, which can learn state-dependent orders, struggles to credit decisions that take effect hours later. |
+| 3-2 | 한계와 문제의 성질 | 그러나 이 규칙들은 대기열 상태와 무관한 고정 순서를 따르며, 한 결정의 효과는 수 시간 후에 나타나 결정별로 평가하기 어렵다. | However, such rules keep a fixed order regardless of queues, and decisions take effect hours later, making each hard to evaluate. |
 | 3-3 | 제안(왜·어떻게) | 본 논문에서는 작업–크레인 후보 간 관계를 어텐션으로 반영하는 트랜스포머 배차 정책을 SPT 모방 학습으로 초기화하고 진화 전략으로 학습한다. | We propose a Transformer dispatching policy that attends to all job–crane candidates, initialized by imitating SPT and trained with an evolution strategy. |
 | 3-4 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책을 같은 일정에서 시뮬레이션하여 일정 전체의 트럭 턴타임과 본선 작업시간의 가중 합으로 정책을 평가한다. | The evolution strategy runs randomly perturbed policies on shared schedules and scores each by the weighted truck and vessel time of whole schedules. |
 | 3-5 | 합성 데이터와 결과 | 국내 터미널의 혼잡 시간대와 물량을 반영해 구성한 합성 평가 시나리오 7개에서 제안 방법은 고전 규칙 7개 중 최선인 SPT보다 가중 합을 평균 6.07% 줄였다. | On seven synthetic test scenarios reflecting peak hours and volumes at Korean terminals, the policy cut weighted time by 6.07% on average versus SPT, the best of seven classical rules. |
 | 3-6 | 학습된 행동 | 학습 정책은 트럭 대기열이 길 때 트럭을 우선 처리하여 본선 시간을 늘리는 대신 트럭 시간을 줄였으며, 효과는 물량이 많을수록 컸다. | It prioritized trucks when their queues were long, trading vessel time for truck time; savings grew with volume. |
-| 3-7 | 비교 | 같은 초기 정책과 학습량에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략(5.31~6.05%)보다 낮았다. | With equal initial policy and budget, policy-gradient methods GRPO and GSPO saved at most 1.49% in three scenarios, against 5.31–6.05% for the evolution strategy. |
+| 3-7 | 비교 | 같은 초기 정책과 학습량에서 선택한 결정의 확률을 조정하는 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략(5.31~6.05%)보다 낮았다. | With equal initial policy and budget, GRPO and GSPO, reinforcement learning methods that adjust chosen-action probabilities, saved at most 1.49% in three scenarios, versus 5.31–6.05% for the evolution strategy. |
 
 - 사용자 의견(12/18) "본 논문에서는 결정마다 수가 바뀌는 … 진화 전략으로 개선한다. 이거너무 논문 문체같지않은데?" — 첫 3차 안의 3-3은 서술어 셋이 이어지고(보는·초기화해·개선한다) 꾸밈말이 세 겹이며 구어(함께 보는, 수가 바뀌는)가 섞였다. 지금은 "본 논문에서는 …을 …으로 초기화하고 …으로 학습한다" 형식이다. 다른 문장도 고쳤다: 몇 시간 뒤→수 시간 후, 쓰지 않은→사용하지 않은, 가장 좋은→최선인, 먼저 처리해→우선 처리하여, beat→outperformed, served trucks first→prioritized trucks, however many there are→a variable set of.
-- 사용자 의견(12/18) "강화학습은 결정별 기여를 평가하기 어렵다. 근데 갑자기 왜 강화학습이 나오는지 맥락이 없는데?" — 규칙의 한계 바로 뒤에 강화학습이 설명 없이 나왔다. 3-2에서 강화학습을 '상태에 따른 순서를 학습하는' 방법으로 소개해, 규칙의 한계 → 그 대안 → 대안의 한계로 잇는다.
+- 사용자 의견(12/18) "강화학습은 결정별 기여를 평가하기 어렵다. 근데 갑자기 왜 강화학습이 나오는지 맥락이 없는데?" — 규칙의 한계 바로 뒤에 강화학습이 설명 없이 나왔다. 3-2에서 강화학습을 '상태에 따른 순서를 학습하는' 방법으로 소개해, 규칙의 한계 → 그 대안 → 대안의 한계로 잇는다. (이 안은 아래 "강화학습이 갑자기 초록에 나오는게 맞냐" 의견으로 바뀌었다.)
 - 1쪽에 맞추느라 택하지 않은 안: 3-2를 두 문장("…고려하지 않는다. 상태에 따라 순서를 바꾸는 정책은 강화학습으로 학습할 수 있으나 …")으로 나누면 국문 605~612자로 1쪽을 넘는다. 3-3을 두 문장으로 나누는 안도 같은 이유로 택하지 않았다. 그 대신 3-4의 '가중 합이 감소하는 방향으로 갱신'을 '가중 합으로 비교'로 줄였다.
 - 사용자 의견(12/18) "시뮬레이션해 트럭 턴타임과 본선 작업시간의 가중 합으로 비교하므로 결정별 기여 평가가 필요 없다. 이런 부정형 문장은 안쓰면 좋겠어" — 3-4를 무엇을 하는지로 썼다: '일정 전체의 트럭 턴타임과 본선 작업시간의 가중 합으로 정책을 평가한다' / 'scores each by the weighted truck and vessel time of whole schedules'. 3-5의 '학습에 사용하지 않은 시나리오'는 '학습과 분리한 평가 시나리오'로, 3-2의 '고려하지 않으며'도 '대기열 상태와 무관한 고정 순서를 따르며' / 'keep a fixed order regardless of queues'로 바꿨다(영문은 'unseen in training'→'unseen'으로 자리 확보). 본문 제안 238·240의 부정형도 긍정형으로 바꿨다(비교하지 않았다→검증 범위 밖이다, 순서가 없다→순서와 무관한 집합이다, has no natural order→is unordered).
 - 사용자 의견(12/18) "학습에 사용하지 않은 시나리오 7개 보다는 합성데이터를 구성해서 고전규칙과 제안방법을 비교하여 평균 6.07 퍼를 줄였다. 여기서 합성데이터에 대한 요약이 등장하는게 좋아보여" — 3-5를 '국내 터미널의 혼잡 시간대와 물량을 반영해 구성한 합성 평가 시나리오 7개에서 제안 방법은 고전 규칙 7개 중 최선인 SPT보다 가중 합을 평균 6.07% 줄였다'로. 근거: 2.2절(시나리오마다 30일, 트럭 방문·선박 작업·처음 야드 재고 생성, 시간대 첨두는 관측 혼잡 시간대, 하루 3,500~15,000회 다섯 단계 중 3,500·5,000은 관측 수준·나머지는 혼잡한 날 시험), 2.4절(규칙 7개는 개발 시나리오에서 비교). 자리를 내려고 3-3 '가변 개수의'와 3-5의 '30일'을 빼고, 3-6 '물량이 많은 날에 컸고 관측된 물량에서는 작았다'→'물량이 많을수록 컸다'(표 7의 −0.11→−2.75→−4.36→−9.53→−13.41%). 영문은 'reflecting peak hours and volumes at Korean terminals', 'savings grew with volume'. 1쪽 맞춤 중 영문 첫 안(1,123자)은 11줄·13쪽이 되어 줄였다. 전부 담는 한 문장 안(국문 630~657자)은 1쪽을 넘는다.
-- 길이: 국문 584자, 영문 1,106자. 국문 원고 사본에 넣어 Word로 출력해 보니 국문 11줄·영문 10줄이었고, 핵심어까지 1쪽에 들어가 전체 12쪽이 유지되었다. 숫자는 2차 안과 같다.
+- 사용자 의견(12/18) "내 말은 강화학습이 갑자기 초록에 나오는게 맞냐는말이야" — 강화학습은 초록에 남기되 문제 제기에서는 뺀다. 이 논문의 주제는 진화 전략이고, 강화학습은 기여 2(같은 조건의 GRPO·GSPO 비교)로만 등장한다. 그래서 3-2는 문제의 성질(효과가 수 시간 후에 나타나 결정별 평가가 어렵다, 원고 1장 "Credit assignment to individual decisions is difficult in this problem")만 말하고, 3-4의 "정책을 평가한다"가 그 답이 된다. 3-7에서 강화학습을 "선택한 결정의 확률을 조정하는" 방법으로 처음 소개해 3-4의 정책 단위 평가와 대비한다. GRPO·GSPO도 일정의 최종 비용만 쓰므로(원고 4장 "like the evolution strategy, use only the final cost") "결정별 비용을 쓴다"라고는 쓰지 않는다. 강화학습을 초록에서 아예 빼는 안은 기여 2(진화 전략을 택한 실험 근거)가 초록에서 사라져 택하지 않았다.
+- 길이: 국문 578자, 영문 1,095자. 국문 원고 사본에 넣어 Word로 출력해 보니 국문 11줄·영문 10줄이었고, 핵심어까지 1쪽에 들어가 전체 12쪽이 유지되었다(영문 첫 안 1,106자는 "strategy." 한 단어가 11줄째로 넘어가 13쪽 → 3-7을 "adjust chosen-action probabilities", "versus"로 줄임). 3-3의 "가변 개수의"는 넣으면 585자라 1쪽 경계여서 넣지 않았다. 숫자는 2차 안과 같다.
 
 ## 본문 (국·영문 함께)
 
