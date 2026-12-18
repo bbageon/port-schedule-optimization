@@ -18,22 +18,24 @@
 - 이유는 결정의 구조에서 댄다. (1) 조합 수가 결정마다 바뀌고 순서가 없다. (2) 한 조합의 우선순위가 다른 조합에 달려 있다. 예를 들어 같은 작업을 두 크레인 중 누가 맡을지, 그 크레인이 대신 할 다른 작업이 있는지가 그렇다.
 - 진화 전략으로 단순 신경망과 트랜스포머를 비교한 실험은 없다. 그래서 '트랜스포머 덕분에 좋아졌다'라고 쓰지 않고, 238에서 비교하지 않았음을 밝힌다. 예전 PPO 진단(YR-332-av)의 구조 비교는 설정이 달라 원고 근거로 쓰지 않는다.
 
-## 233 초록 3차 안
+## 233 초록 3차 안 (12/18 논문체로 다시 씀)
 
-2의 두 한계를 3과 4가 하나씩 받는다. 규칙이 대기열을 고려하지 않는 문제는 3(조합 전체를 함께 보는 트랜스포머)이, 결정별 기여 문제는 4(진화 전략)가 받는다.
+2의 두 한계를 3과 4가 하나씩 받는다. 규칙이 대기열을 고려하지 않는 문제는 3(후보 간 관계를 어텐션으로 반영하는 트랜스포머)이, 결정별 기여 문제는 4(진화 전략)가 받는다.
 
 | 순서 | 역할 | 국문 | 영문 |
 |---|---|---|---|
-| 3-1 | 배경 | 컨테이너 터미널의 야드크레인은 외부 트럭과 선박의 작업을 함께 처리하며, 작업 순서는 흔히 최단 처리시간 우선(SPT) 같은 우선순위 규칙으로 정한다. | Yard cranes in container terminals serve external trucks and vessels, usually in the order of priority rules such as shortest processing time (SPT). |
-| 3-2 | 한계 | 그러나 이 규칙들은 대기열을 고려하지 않고, 결정의 효과가 몇 시간 뒤에 나타나 강화학습은 결정별 기여를 평가하기 어렵다. | However, such rules ignore queues, and since decisions take effect hours later, reinforcement learning struggles to credit each decision. |
-| 3-3 | 제안(왜·어떻게) | 본 논문에서는 결정마다 수가 바뀌는 작업–크레인 조합 전체를 어텐션으로 함께 보는 트랜스포머 배차 정책을 SPT 모방으로 초기화해 진화 전략으로 개선한다. | We propose a Transformer policy that attends jointly to all feasible job–crane pairs, however many there are, initialize it to imitate SPT, and improve it with an evolution strategy. |
-| 3-4 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책들을 같은 일정으로 시뮬레이션해 트럭 턴타임과 본선 작업시간의 가중 합이 작은 쪽으로 갱신하므로 결정별 기여를 평가할 필요가 없다. | The strategy simulates randomly perturbed copies on shared schedules and moves toward those with lower weighted truck and vessel time, crediting no single decision. |
-| 3-5 | 실험 결과 | 실험에서 제안 방법은 학습에 쓰지 않은 시나리오 7개 모두에서 규칙 7개 중 가장 좋은 SPT보다 가중 합을 평균 6.07% 줄였다. | In simulations, the trained policy beat SPT, the best of seven rules, on weighted time in all seven scenarios unseen in training (6.07% on average). |
-| 3-6 | 학습된 행동 | 학습 정책은 트럭 대기열이 길면 트럭을 먼저 처리해 트럭 시간을 줄이고 본선 시간을 늘렸으며, 감소 폭은 트럭이 많은 날에 컸고 관측 수준의 물량에서는 작았다. | It served trucks first when their queues were long, trading vessel time for truck time; savings were larger on busy days and small at observed volumes. |
-| 3-7 | 비교 | 같은 초기 정책과 학습량에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략의 5.31~6.05%보다 낮았다. | With the same initial policy and budget, the policy-gradient methods GRPO and GSPO saved at most 1.49% in three scenarios, against 5.31–6.05% for the evolution strategy. |
+| 3-1 | 배경 | 컨테이너 터미널의 야드크레인은 외부 트럭과 선박 작업을 함께 처리하며, 작업 순서는 흔히 최단 처리시간 우선(SPT) 등 우선순위 규칙으로 정한다. | Yard cranes in container terminals serve external trucks and vessels, usually in an order set by priority rules such as shortest processing time (SPT). |
+| 3-2 | 한계 | 그러나 이러한 규칙은 대기열을 고려하지 않으며, 결정의 효과가 수 시간 후에 나타나 강화학습은 결정별 기여를 평가하기 어렵다. | However, such rules ignore queues, and since decisions take effect hours later, reinforcement learning struggles to credit each decision. |
+| 3-3 | 제안(왜·어떻게) | 본 논문에서는 가변 개수의 작업–크레인 후보 간 관계를 어텐션으로 반영하는 트랜스포머 배차 정책을 SPT 모방 학습으로 초기화하고 진화 전략으로 학습한다. | We propose a Transformer dispatching policy that attends to a variable set of job–crane pairs, initialized by imitating SPT and trained with an evolution strategy. |
+| 3-4 | 방법의 핵심 | 진화 전략은 무작위로 변형한 정책을 같은 일정에서 시뮬레이션하고 트럭 턴타임과 본선 작업시간의 가중 합이 감소하는 방향으로 갱신하므로 결정별 기여 평가가 필요 없다. | The evolution strategy simulates randomly perturbed policies on shared schedules and moves toward lower weighted truck and vessel time, crediting no single decision. |
+| 3-5 | 실험 결과 | 실험에서 제안 방법은 학습에 사용하지 않은 시나리오 7개 모두에서 규칙 7개 중 최선인 SPT보다 가중 합을 평균 6.07% 줄였다. | In simulations, the trained policy outperformed SPT, the best of seven rules, on weighted time in all seven scenarios unseen in training (6.07% on average). |
+| 3-6 | 학습된 행동 | 학습 정책은 트럭 대기열이 길 때 트럭을 우선 처리하여 본선 시간을 늘리는 대신 트럭 시간을 줄였으며, 이 효과는 물량이 많은 날에 컸고 관측된 물량에서는 작았다. | It prioritized trucks when their queues were long, trading vessel time for truck time; savings were larger on busy days and small at observed volumes. |
+| 3-7 | 비교 | 같은 초기 정책과 학습량에서 강화학습 GRPO와 GSPO의 감소율은 시나리오 3개에서 최대 1.49%로 진화 전략(5.31~6.05%)보다 낮았다. | With the same initial policy and budget, the policy-gradient methods GRPO and GSPO saved at most 1.49% in three scenarios, against 5.31–6.05% for the evolution strategy. |
 
-- 길이: 국문 580자, 영문 1,105자. 국문 원고 사본에 넣어 Word로 출력해 보니 국문 11줄·영문 10줄이었고, 핵심어까지 1쪽에 들어가 전체 12쪽이 유지되었다.
-- 3-3을 넣느라 줄인 곳: 3-4 '후보', 3-5 '시뮬레이션'(3-4에 있음), 3-7 '방법인', 3-1 'both'·'반출입과 양적하'→'작업'. 숫자는 2차 안과 같다.
+- 사용자 의견(12/18) "본 논문에서는 결정마다 수가 바뀌는 작업–크레인 조합 전체를 어텐션으로 함께 보는 트랜스포머 배차 정책을 SPT 모방으로 초기화해 진화 전략으로 개선한다. 이거너무 논문 문체같지않은데?" — 첫 3차 안의 3-3은 서술어 셋이 이어지고(보는·초기화해·개선한다) 꾸밈말이 세 겹이며 구어(함께 보는, 수가 바뀌는)가 섞였다. 지금 안은 "본 논문에서는 …을 …으로 초기화하고 …으로 학습한다" 형식이고, 용어는 가변 개수·후보 간 관계·어텐션으로 반영·모방 학습이다. 영문은 'however many there are'를 'a variable set of'로 바꿨다.
+- 같은 구어를 다른 문장에서도 고쳤다: 몇 시간 뒤→수 시간 후, 작은 쪽으로→감소하는 방향으로, 쓰지 않은→사용하지 않은, 가장 좋은→최선인, 먼저 처리해→우선 처리하여, beat→outperformed, served trucks first→prioritized trucks.
+- 3-3을 두 문장(제안한다 / 이 정책은 … 초기화된다)으로 나눈 안은 국문 608자로 1쪽을 26자 넘었다. 넣으려면 3-6의 '관측된 물량에서는 작았다'를 빼야 해서 한 문장 안을 택했다.
+- 길이: 국문 583자, 영문 1,097자. 국문 원고 사본에 넣어 Word로 출력해 보니 국문 11줄·영문 10줄이었고, 핵심어까지 1쪽에 들어가 전체 12쪽이 유지되었다. 숫자는 2차 안과 같다.
 
 ## 본문 (국·영문 함께)
 
