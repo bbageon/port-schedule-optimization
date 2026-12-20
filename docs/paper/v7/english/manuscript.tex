@@ -35,6 +35,16 @@
 % keep section words whole and DOI/URL characters unspaced in the references
 \hyphenation{Observations Settings}
 \biburlbigskip=0mu\relax\biburlnumskip=0mu\relax\biburlucskip=0mu\relax\biburllcskip=0mu\relax
+% J-KICS reference form: article number in the page position, conference pages before the place,
+% language note in parentheses, and the DOI last as (https://doi.org/...)
+\DeclareFieldFormat{doi}{\mkbibparens{\url{https://doi.org/#1}}}
+\DeclareFieldFormat{addendum}{\mkbibparens{#1}}
+\renewbibmacro*{doi+eprint+url}{}
+\renewbibmacro*{eid}{}
+\renewbibmacro*{pages}{\setunit{\bibpagespunct}\printfield{pages}\setunit{\bibpagespunct}\printfield{eid}}
+\renewbibmacro*{event+venue+date}{\printfield{pages}\clearfield{pages}\newunit}
+\renewbibmacro*{addendum+pubstate}{\setunit{\addspace}\printfield{addendum}\newunit\newblock\printfield{pubstate}}
+\renewbibmacro*{finentry}{\finentry\iffieldundef{doi}{}{\space\printfield{doi}}}
 
 \begin{document}
 \begin{frontmatter}
