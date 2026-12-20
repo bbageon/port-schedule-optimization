@@ -3,6 +3,7 @@
 \begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
   every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\def\snum#1{\expandafter\snumi#1\relax}\def\snumi#1#2\relax{\ifx-#1\(-\)#2\else\ifx+#1\(+\)#2\else#1#2\fi\fi}% numbers in the text font, signs from math
 \definecolor{esshared}{HTML}{174E77}
 \definecolor{esmain}{HTML}{7A7A7A}
 \definecolor{gspo}{HTML}{C0581F}
@@ -13,7 +14,7 @@
 \begin{scope}[shift={(20,89)}]
   \foreach \y in {0,-2,-4,-6,-8,-10}{
     \draw[black!19,line width=.45bp] (0,{8.9*\y})--(128,{8.9*\y});
-    \node[tick,anchor=east] at (-4,{8.9*\y}) {\(\y\)};}
+    \node[tick,anchor=east] at (-4,{8.9*\y}) {\snum{\y}};}
   \draw[black!60,line width=.6bp] (0,0)--(128,0);
   \draw[black!60,line width=.5bp] (0,0)--(0,-89)--(128,-89);
   \foreach \x in {0,4,8,12,16}{
@@ -29,10 +30,10 @@
     \draw[grpo,dashed,line width=1.35bp,mark=diamond*,mark size=2.4bp] plot coordinates
       {(0,-1.8132) (4,-1.5439) (8,-0.8544) (12,-0.4665) (16,-0.4071)};
   \end{scope}
-  \node[grpo,anchor=west] at (134,{8.9*-0.35}) {GRPO\(^\dagger\) \(-0.41\)};
-  \node[gspo,anchor=west] at (134,{8.9*-2.05}) {GSPO\(^\dagger\) \(-1.79\)};
-  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at (134,{8.9*-7.25}) {ES\(^\dagger\) \(-7.94\)};
-  \node[esmain,anchor=west] at (134,{8.9*-9.05}) {ES \(-8.26\)};
+  \node[grpo,anchor=west] at (134,{8.9*-0.35}) {GRPO\(^\dagger\) \snum{-0.41}};
+  \node[gspo,anchor=west] at (134,{8.9*-2.05}) {GSPO\(^\dagger\) \snum{-1.79}};
+  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at (134,{8.9*-7.25}) {ES\(^\dagger\) \snum{-7.94}};
+  \node[esmain,anchor=west] at (134,{8.9*-9.05}) {ES \snum{-8.26}};
 \end{scope}
 \node at (84,-23) {\langlabel{Training generation}{학습 세대}};
 \end{tikzpicture}

@@ -9,7 +9,7 @@
 \definecolor{esshared}{HTML}{174E77}\definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
 \node[draw=black!45,fill=black!4,rounded corners=1.5pt,text width=7.3cm,align=center,inner sep=2.5pt] (shared) at (4.05,1.0)
   {\langlabel{Shared: initial policy, training schedules, 96 rollouts per iteration;\\one cost \(C\) per completed rollout}{공통: 초기 정책, 학습 일정, 반복당 롤아웃 96회\\롤아웃이 끝나면 비용 \(C\) 하나}};
-\foreach \x/\c/\n in {2.65/esshared/{ES\(^\dagger\)},4.7/grpo/GRPO,6.75/gspo/GSPO}{
+\foreach \x/\c/\n in {2.65/esshared/{ES\(^\dagger\)},4.7/grpo/{GRPO\(^\dagger\)},6.75/gspo/{GSPO\(^\dagger\)}}{
   \draw[flow,black!45] (\x,.66)--(\x,.36);
   \node[text=\c,font=\sffamily\footnotesize\bfseries] at (\x,.18) {\n};}
 \node[rowlab] at (1.62,-.42) {\langlabel{Search space}{탐색 공간}};

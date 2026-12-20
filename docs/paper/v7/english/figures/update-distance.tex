@@ -6,13 +6,14 @@
 \begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
   every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
+\def\snum#1{\expandafter\snumi#1\relax}\def\snumi#1#2\relax{\ifx-#1\(-\)#2\else\ifx+#1\(+\)#2\else#1#2\fi\fi}% numbers in the text font, signs from math
 \definecolor{esshared}{HTML}{174E77}\definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
 \path[use as bounding box] (0,-88) rectangle (222,68);
 \node[anchor=west] at (0,63) {\langlabel{Validation cost vs.\ SPT (\%)}{SPT 대비 검증 비용 변화율 (\%)}};
 \begin{scope}[shift={(22,0)}]
   \foreach \y in {-8,-4,4,8}{
     \draw[black!19,line width=.45bp] (0,{5.3*\y})--(145,{5.3*\y});}
-  \foreach \y in {-8,-4,0,4,8}{\node[tick,anchor=east] at (-4,{5.3*\y}) {\(\y\)};}
+  \foreach \y in {-8,-4,0,4,8}{\node[tick,anchor=east] at (-4,{5.3*\y}) {\snum{\y}};}
   \draw[black!60,line width=.6bp] (0,0)--(145,0);
   \draw[black!60,line width=.5bp] (0,53)--(0,-50)--(145,-50);
   \foreach \x in {0,2,4,6,8,10}{

@@ -16,9 +16,11 @@
  every node/.style={inner sep=1.5pt}]
 \colorlet{land}{black!62}\colorlet{quay}{black!92}
 \node[anchor=west] at (0,67) {\planlabel{Visits/h}{방문 수/시간}};
-\draw[black,densely dotted,line width=.85pt] (64,67)--++(11,0);\node[anchor=west] at (76,67) {3,500\planlabel{/day}{회/일}};
-\draw[land,dashed,line width=.85pt] (121,67)--++(11,0);\node[anchor=west] at (133,67) {7,500\planlabel{/day}{회/일}};
-\draw[quay,solid,line width=.85pt] (178,67)--++(11,0);\node[anchor=west] at (190,67) {15,000\planlabel{/day}{회/일}};
+% legend x positions (line start, label); Korean labels are wider, so their items are spaced further apart
+\ifdefined\KoreanPlan \def\lgA{59}\def\lgB{123}\def\lgC{187}\else \def\lgA{64}\def\lgB{121}\def\lgC{178}\fi
+\draw[black,densely dotted,line width=.85pt] (\lgA,67)--++(11,0);\node[anchor=west] at (\lgA+12,67) {3,500\planlabel{/day}{회/일}};
+\draw[land,dashed,line width=.85pt] (\lgB,67)--++(11,0);\node[anchor=west] at (\lgB+12,67) {7,500\planlabel{/day}{회/일}};
+\draw[quay,solid,line width=.85pt] (\lgC,67)--++(11,0);\node[anchor=west] at (\lgC+12,67) {15,000\planlabel{/day}{회/일}};
 \begin{scope}[shift={(22,8)},x=8.25bp,y=0.040000000bp]
 % Busiest gate periods observed at a Korean container terminal (Park and Kim 2016, Fig. 5): 10-12 h and 13-17 h.
 \fill[black!9] (10,0) rectangle (12,1200);
