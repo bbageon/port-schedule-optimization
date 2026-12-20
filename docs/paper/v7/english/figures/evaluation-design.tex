@@ -15,7 +15,7 @@
 % hatching drawn as plain segments (no fill pattern) so that SVG copies render the same
 \foreach \k in {0,...,52}{\pgfmathsetmacro{\hs}{max(2.5,1.74+.11*\k)}\pgfmathsetmacro{\he}{min(7.5,2.5+.11*\k)}
   \draw[black!28,line width=.4pt] (\hs,{\hs-4.32-.11*\k})--(\he,{\he-4.32-.11*\k});}
-\node[fill=phrep!7,inner sep=1.5pt,font=\sffamily\scriptsize] at (5.0,-2.2) {\langlabel{plans over block capacity}{블록 용량 초과 계획}};
+\node[fill=phrep!7,inner sep=1.5pt,font=\sffamily\scriptsize] at (5.0,-2.2) {\langlabel{plans over block capacity; no policy finished}{블록 용량 초과 계획, 모든 정책 미완료}};
 % column headers
 \foreach \x/\en/\ko/\f in {2.75/SPT/SPT/,3.25/{Other rules}/{기타 규칙}/,3.75/PPO/PPO/,
   4.25/Imitation/{모방 정책}/,4.75/ES/ES/\bfseries,5.25/{ES, sampled}/{ES 확률적 선택}/,

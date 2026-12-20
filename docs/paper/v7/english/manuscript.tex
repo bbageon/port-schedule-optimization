@@ -28,9 +28,9 @@
 \def\artidx{xx} % article index
 \def\paperdoi{xx.xxxx/kics.xxxx.xx.x.x} % template placeholder only
 
-\title{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies}
-\shorttitle{Learning to Prioritize Truck and Vessel Jobs for Yard Cranes}
-\hypersetup{pdftitle={Learning to Prioritize Truck and Vessel Jobs for Yard Cranes Using Evolution Strategies},pdfauthor={}}
+\title{A Study on Evolution-Strategy-Based Policy Learning for Job Prioritization of Container Terminal Yard Cranes}
+\shorttitle{Policy Learning for Job Prioritization of Container Terminal Yard Cranes}
+\hypersetup{pdftitle={A Study on Evolution-Strategy-Based Policy Learning for Job Prioritization of Container Terminal Yard Cranes},pdfauthor={}}
 \addbibresource{references.bib}
 % keep section words whole and DOI/URL characters unspaced in the references
 \hyphenation{Observations Settings}
@@ -91,9 +91,9 @@ The timing of truck arrivals affects gate and yard queues\cite{chen2011}, the pr
 \includegraphics[width=\linewidth]{figures/truck-entries.pdf}\par\smallskip
 (a) Hourly truck gate entries\par\medskip
 \includegraphics[width=\linewidth]{figures/quay-workload.pdf}\par\smallskip
-(b) Hourly scheduled discharge and loading moves
+(b) Scheduled moves on day 4 of scenario A
 \end{minipage}
-\caption{Hourly truck entries and vessel handling plan. (a) Days with 3,500, 7,500 and 15,000 visits; shading, congested gate hours observed at a Korean container terminal\cite{park2016}. (b) Day 4 of scenario A.}\label{fig:demand}
+\caption{Hourly truck entries and vessel handling plan.}\label{fig:demand}
 \end{figure}
 
 Daily volume takes one of the five levels in Table~\ref{tab:environment}. Levels of 3,500 and 5,000 visits are comparable to about 3,800 trucks\cite{park2016} and 5,400 gate containers\cite{kim2022} per day observed at Korean container terminals, and higher levels test congested days. As in comparisons of gate congestion under rising arrival rates\cite{chamchang2021}, the hourly shares and crane capacity stay fixed across levels so that only volume changes.
@@ -231,7 +231,7 @@ Later experiments reused the trained policy on four further scenarios (Fig.~\ref
 
 \begin{figure}[tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/evaluation-design}}
-\caption{Scenarios and the policies evaluated on each. \(\times\), no policy completed the workload.}\label{fig:design}
+\caption{Scenarios and evaluated policies.}\label{fig:design}
 \end{figure}
 
 \section{Results and Discussion}
@@ -305,7 +305,7 @@ Treating each scenario as one paired observation\cite{law2023}, the seven cost c
 
 \begin{figure}[tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/held-out-summary}}
-\caption{Cost change and break-even time weight on the seven held-out scenarios. Dashed line and band, mean of ES and its 95\% confidence interval; vertical line, training weight of 67; bold, pre-registered scenarios.}\label{fig:summary}
+\caption{Cost change and break-even time weight on the seven held-out scenarios.}\label{fig:summary}
 \end{figure}
 
 Simulated on A--C under the same conditions, the other six classical rules all completed the workload but cost at least 38\% more than SPT. SPT thus remained the best classical rule tested, and the savings above are savings over it.
@@ -318,7 +318,7 @@ GRPO and GSPO changed the weights far less from the initial policy, in Euclidean
 
 \begin{figure}[tbp]
 \centering\resizebox{\linewidth}{!}{\input{figures/update-distance}}
-\caption{Validation cost along each update direction. Black dot, shared initial policy; circles, weights after 16 iterations; dotted segment, not evaluated.}\label{fig:distance}
+\caption{Validation cost along each update direction.}\label{fig:distance}
 \end{figure}
 
 We attribute the gap to the difficulty of assigning credit to single decisions: a three-day schedule returns one cost for its many decisions. In an earlier test that changed one SPT decision and resampled the noise of later truck arrivals, the mean outcome of three resampled continuations ordered the two alternatives correctly in 60.0\% of 150 pairs, against 50\% by chance. Within one group update, the mean gradient estimate was smaller than its sampling error. For PPO started from the imitation policy, gradient directions estimated on different schedules were uncorrelated (mean cosine \(-0.09\) to \(0.01\)) under every baseline and credit window tried.
@@ -330,7 +330,7 @@ The trained policy changes its priority with the truck queue. In the development
 
 \begin{figure}[tbp]
 \centering\input{figures/work-types}
-\caption{Dispatch priority of the trained policy and time change by job type. (a) Decisions that offered both a vessel job and a truck job (development scenario). (b), (c) Trained policy minus SPT, scenarios A--C pooled.}
+\caption{Dispatch priority of the trained policy and time change by job type.}
 \label{fig:types}
 \end{figure}
 

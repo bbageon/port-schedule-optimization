@@ -10,12 +10,18 @@
 \def\xa#1{\fpeval{20+12*(#1+8)}}
 \def\xb#1{\fpeval{148+0.12*#1}}
 % legend
-\begin{scope}[shift={(20,30)}]
+\begin{scope}[shift={(20,44)}]
   \draw[esmain,line width=.9bp] (0,0) circle (2.3bp); \node[anchor=west] at (5,0) {ES};
   \fill[esshared] (32,0) circle (2.3bp); \node[anchor=west] at (37,0) {ES\(^\dagger\)};
   \fill[gspo] (72,2.6)--(74.6,-1.6)--(69.4,-1.6)--cycle; \node[anchor=west] at (78,0) {GSPO\(^\dagger\)};
   \fill[grpo] (124,2.8)--(126.6,0)--(124,-2.8)--(121.4,0)--cycle; \node[anchor=west] at (130,0) {GRPO\(^\dagger\)};
 \end{scope}
+% legend for the mean line and band, and for bold scenario labels
+\begin{scope}[shift={(20,33)}]
+  \fill[black!9] (-3,-3.2) rectangle (3,3.2); \draw[esmain,dashed,line width=.7bp] (0,-3.2)--(0,3.2);
+  \node[anchor=west] at (6,0) {\langlabel{ES mean and 95\% confidence interval}{ES 평균과 95\% 신뢰구간}};
+\end{scope}
+\node[anchor=west] at (17,22) {\langlabel{Bold: pre-registered scenarios}{굵은 글자: 사전 등록 시나리오}};
 % panel frames, grid and reference lines
 \fill[black!9] ({\xa{-6.7526}},6) rectangle ({\xa{-5.3805}},-72);
 \foreach \v in {-8,-6,-4,-2}{\draw[black!19,line width=.45bp] ({\xa{\v}},6)--({\xa{\v}},-72);}
@@ -27,7 +33,7 @@
 \draw[black!60,line width=.5bp] (148,-72)--({\xb{600}},-72);
 \foreach \v in {0,200,400,600}{\draw[black!60] ({\xb{\v}},-72)--++(0,-2.5); \node[tick,anchor=north] at ({\xb{\v}},-77) {\v};}
 \draw[black!60,line width=.6bp] ({\xb{67}},6)--({\xb{67}},-72);
-\node[tick,anchor=south] at ({\xb{67}},8) {67};
+\node[tick,anchor=south] at ({\xb{67}},8) {\langlabel{Training weight 67}{학습 가중치 67}};
 % rows: scenario labels (A-C bold: pre-registered), ES in all rows
 \foreach \s/\r/\es/\be in {A/0/-7.0913/398.951,B/1/-4.8562/364.752,C/2/-6.0761/208.178,D/3/-6.2042/290.188,
                             E/4/-5.4272/209.220,F/5/-6.6592/585.368,G/6/-6.1517/363.069}{
