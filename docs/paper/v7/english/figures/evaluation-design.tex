@@ -1,45 +1,39 @@
-% Scenarios in chronological order (top to bottom) and the policies evaluated on each (Sec. 3.6).
-% Dots: policy evaluated against SPT on that scenario. Sources: Tables 2 and 4-6, Sec. 4.2,
-% numbers file keys other_rules, months_abc, month_d_12804801 (es_main, es_second_seed), months_efg.
+% Evaluation stages in chronological order (top to bottom), drawn as a CONSORT-style flow diagram:
+% one box per stage with its scenarios (left) and the policies run on them (right); the text beside an
+% arrow tells which scenarios were dropped or how later ones were screened (Sec. 3.6).
+% Sources: Tables 2 and 4-6, Sec. 4.2, numbers file keys other_rules, months_abc,
+% month_d_12804801 (es_main, es_second_seed), months_efg.
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+  stage/.style={draw=#1,fill=#1!7,line width=.5pt,rounded corners=1pt,inner xsep=5pt,inner ysep=4pt,anchor=north west},
+  flowarrow/.style={-{Stealth[length=1.6mm]},line width=.6pt,black!60},
+  flownote/.style={anchor=west,align=left,text width=5.9cm,inner sep=0pt,font=\sffamily\scriptsize,text=black!80}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
 \definecolor{phdev}{HTML}{7A7A7A}\definecolor{phreg}{HTML}{174E77}
 \definecolor{phrep}{HTML}{5A5A5A}\definecolor{phopt}{HTML}{C0581F}
-% phase bands
-\fill[phdev!9] (1.95,.2) rectangle (7.5,-.2);
-\fill[phreg!9] (1.95,-.4) rectangle (7.5,-1.6);
-\fill[phrep!7] (1.95,-1.8) rectangle (7.5,-3.0);
-\fill[phopt!9] (1.95,-3.3) rectangle (7.5,-4.5);
-% excluded scenarios of the replication study
-% hatching drawn as plain segments (no fill pattern) so that SVG copies render the same
-\foreach \k in {0,...,52}{\pgfmathsetmacro{\hs}{max(2.5,1.74+.11*\k)}\pgfmathsetmacro{\he}{min(7.5,2.5+.11*\k)}
-  \draw[black!28,line width=.4pt] (\hs,{\hs-4.32-.11*\k})--(\he,{\he-4.32-.11*\k});}
-\node[fill=phrep!7,inner sep=1.5pt,font=\sffamily\scriptsize] at (5.0,-2.2) {\langlabel{plans over block capacity; no policy finished}{블록 용량 초과 계획, 모든 정책 미완료}};
-% column headers
-\foreach \x/\en/\ko/\f in {2.75/SPT/SPT/,3.25/{Other rules}/{기타 규칙}/,3.75/PPO/PPO/,
-  4.25/Imitation/{모방 정책}/,4.75/ES/ES/\bfseries,5.25/{ES, sampled}/{ES 확률적 선택}/,
-  5.75/{ES, replication}/{ES 재현 실행}/,6.25/{ES$^\dagger$}/{ES$^\dagger$}/,
-  6.75/{GSPO$^\dagger$}/{GSPO$^\dagger$}/,7.25/{GRPO$^\dagger$}/{GRPO$^\dagger$}/}
-  \node[rotate=62,anchor=south west,inner sep=1pt,font=\sffamily\footnotesize\f] at (\x-.07,.28) {\langlabel{\en}{\ko}};
-% scenario labels
-\foreach \y/\s in {-.6/A,-1.0/B,-1.4/C,-2.8/D,-3.5/E,-3.9/F,-4.3/G}
-  \node at (2.2,\y) {\s};
-\foreach \y in {-2.0,-2.4} \node[black!55] at (2.2,\y) {$\times$};
-% phase labels and brackets
-\node[anchor=east,align=right] at (1.75,0) {\langlabel{Development}{개발}};
-\node[anchor=east,align=right] at (1.75,-1.0) {\langlabel{Pre-registered\\test}{사전 등록\\시험}};
-\node[anchor=east,align=right] at (1.75,-2.4) {\langlabel{Replication\\study}{재현 실험}};
-\node[anchor=east,align=right] at (1.75,-3.9) {\langlabel{Optimizer\\comparison}{최적화 방법\\비교}};
-\foreach \a/\b/\c in {.15/-.15/phdev,-.45/-1.55/phreg,-1.85/-2.95/phrep,-3.35/-4.45/phopt}
-  \draw[\c,line width=.9pt] (1.88,\a)--(1.88,\b);
-% screening gate
-\draw[black!60,dashed,line width=.5pt] (1.88,-3.15)--(7.5,-3.15);
-\node[fill=white,inner sep=1.5pt,font=\sffamily\scriptsize] at (4.85,-3.15) {\langlabel{screened: planned peak inventory $\le$ 90\%}{사전 선별: 계획 최대 재고 $\le$ 90\%}};
-% evaluated policies
-\def\evaldots#1#2#3{\foreach \x in {#3} \fill[#2] (\x,#1) circle (.078);}
-\evaldots{0}{phdev}{2.75,3.25,3.75,4.25,4.75,5.75,6.25,6.75,7.25}
-\foreach \y in {-.6,-1.0,-1.4} {\evaldots{\y}{phreg}{2.75,3.25,4.25,4.75,5.25}}
-\evaldots{-2.8}{phrep}{2.75,4.75,5.75}
-\foreach \y in {-3.5,-3.9,-4.3} {\evaldots{\y}{phopt}{2.75,4.75,6.25,6.75,7.25}}
+\ifdefined\KoreanCharts \def\stageL{2.5cm}\def\stageR{4.8cm}\else \def\stageL{3.05cm}\def\stageR{4.35cm}\fi
+\def\stagerow#1#2{\begin{tabular}{@{}p{\stageL}@{\hspace{6pt}}p{\stageR}@{}}\raggedright #1 & \raggedright #2\end{tabular}}
+\node[stage=phdev] (b1) at (0,0) {\stagerow{\textbf{\langlabel{Development scenario}{개발 시나리오}}}
+  {\langlabel{SPT, other classical rules, PPO, imitation policy, ES, ES~replication, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}%
+             {SPT, 다른 고전 규칙, PPO, 모방 정책, ES, ES 재현 실행, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}}};
+\node[stage=phreg] (b2) at ([yshift=-.5cm]b1.south west) {\stagerow{\textbf{\langlabel{Pre-registered test}{사전 등록 시험}}\newline \langlabel{scenarios A, B, C}{시나리오 A, B, C}}
+  {\langlabel{SPT, other classical rules, imitation policy, ES (greedy and sampled)}%
+             {SPT, 다른 고전 규칙, 모방 정책, ES(탐욕적 선택, 확률적 선택)}}};
+\node[stage=phrep] (b3) at ([yshift=-.95cm]b2.south west) {\stagerow{\textbf{\langlabel{Replication study}{재현 실험}}\newline \langlabel{scenario D}{시나리오 D}}
+  {\langlabel{SPT, ES, ES replication}{SPT, ES, ES 재현 실행}}};
+\node[stage=phopt] (b4) at ([yshift=-.95cm]b3.south west) {\stagerow{\textbf{\langlabel{Optimizer comparison}{최적화 방법 비교}}\newline \langlabel{scenarios E, F, G}{시나리오 E, F, G}}
+  {\langlabel{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}}};
+% stage colour bars
+\foreach \b/\c in {b1/phdev,b2/phreg,b3/phrep,b4/phopt}
+  \draw[\c,line width=2.2pt] ([xshift=1.1pt]\b.north west)--([xshift=1.1pt]\b.south west);
+% flow between stages
+\foreach \a/\b in {b1/b2,b2/b3,b3/b4}
+  \draw[flowarrow] ([xshift=1.2cm]\a.south west)--([xshift=1.2cm]\b.north west);
+% replication: two of the three held-out scenarios dropped (CONSORT-style side branch)
+\draw[flowarrow] ([xshift=1.2cm,yshift=-.475cm]b2.south west)--++(.35,0)
+  node[flownote,anchor=west,xshift=2pt] {\langlabel{2 of 3 held-out scenarios dropped: plans over block capacity, no policy finished}%
+                                                     {따로 둔 3곳 중 2곳 제외: 블록 용량 초과 계획, 모든 정책 미완료}};
+% optimizer comparison: scenarios screened before any run
+\node[flownote] at ([xshift=1.45cm,yshift=-.475cm]b3.south west) {\langlabel{Screened before runs: every block's planned peak inventory $\le$ 90\% of capacity; first three that passed}%
+                                                     {실행 전 선별: 모든 블록의 계획 최대 재고 $\le$ 용량의 90\%, 통과한 첫 세 곳}};
 \end{tikzpicture}
