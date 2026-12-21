@@ -7,7 +7,7 @@
   learn/.style={processbox,draw=quay,fill=quay!5}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
 \node[panel] at (0,\ifdefined\KoreanCharts .14\else 0\fi) {\langlabel{(a) Yard crane dispatch}{(a) 야드크레인 배차}};
-\node[op] (state) at (.99,-.68) {\langlabel{Feasible crane--job pairs}{가능한\\작업–크레인\\조합}};
+\node[op] (state) at (.99,-.68) {\langlabel{Feasible job--crane pairs}{가능한\\작업–크레인\\조합}};
 \node[op] (score) at (3.43,-.68) {\langlabel{Transformer\\\(f_\theta\)}{트랜스포머\\\(f_\theta\)}};
 \node[op] (act) at (5.87,-.68) {\langlabel{Greedy\\selection}{탐욕적\\선택}};
 \draw[flow] (state)--(score);
