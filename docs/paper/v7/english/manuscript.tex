@@ -9,7 +9,8 @@
 \definecolor{quay}{HTML}{9B502D}
 \tikzset{flow/.style={-{Stealth[length=1.8mm]},line width=.65pt},
   panel/.style={font=\sffamily\bfseries\footnotesize,anchor=west},
-  labeltext/.style={font=\sffamily\footnotesize,align=center}}
+  labeltext/.style={font=\sffamily\footnotesize,align=center},
+  subcap/.style={font=\sffamily\footnotesize,anchor=north,align=center}}
 \usepackage[hidelinks]{hyperref}
 
 % set distance between text columns (template setting)
@@ -78,9 +79,9 @@ The ten-row width and six-tier stacking limit of a block follow the equipment sp
 \centering
 \begin{minipage}{.95\columnwidth}
 \centering\sffamily\footnotesize
-\includegraphics[width=\linewidth]{figures/terminal-layout.pdf}\par\smallskip
+\includegraphics{figures/terminal-layout.pdf}\par\smallskip
 (a) Terminal layout\par\medskip
-\includegraphics[width=\linewidth]{figures/yard-block.pdf}\par\smallskip
+\includegraphics{figures/yard-block.pdf}\par\smallskip
 (b) Yard block layout
 \end{minipage}
 \caption{Terminal and yard block layouts.}\label{fig:layout}
@@ -97,9 +98,9 @@ The timing of truck arrivals affects gate and yard queues\cite{chen2011}, the pr
 \centering
 \begin{minipage}{.95\columnwidth}
 \centering\sffamily\footnotesize
-\includegraphics[width=\linewidth]{figures/truck-entries.pdf}\par\smallskip
+\includegraphics{figures/truck-entries.pdf}\par\smallskip
 (a) Hourly truck gate entries\par\medskip
-\includegraphics[width=\linewidth]{figures/quay-workload.pdf}\par\smallskip
+\includegraphics{figures/quay-workload.pdf}\par\smallskip
 (b) Scheduled moves on day 4 of scenario A
 \end{minipage}
 \caption{Hourly truck entries and vessel handling plan.}\label{fig:demand}
@@ -211,7 +212,7 @@ where \(K\) is the number of directions and \(\sigma\) is the perturbation size 
 To examine the effect of the optimizer, we trained policies with two policy-gradient methods that, like the evolution strategy, use only the final cost of each schedule (Fig.~\ref{fig:optimizers}). Group relative policy optimization (GRPO) standardizes the costs of a group of rollouts on the same schedule and applies the result to every decision through a clipped per-decision probability ratio\cite{shao2024,guo2025}. Group sequence policy optimization (GSPO) applies the same standardized cost through a single sequence-level ratio for the whole rollout\cite{zheng2025}. Both methods started from the same network as ES\(^\dagger\), a variant run of the evolution strategy, and used the same training schedules; tables and figures label these runs GRPO\(^\dagger\) and GSPO\(^\dagger\). ES\(^\dagger\) differs from the main run only in redefining one input, vessel slack, as the time until a quay crane would stall, with the first-layer weights of that input starting at zero. Each iteration ran three schedules 32 times each, matching the 96 rollouts of an evolution-strategy generation (Table~\ref{tab:training}), and after 16 iterations all three methods were evaluated with greedy selection. Each policy-gradient method was trained once with settings fixed in advance, whereas the perturbation size of the evolution strategy was set by a pilot study (Sec.~\ref{subsec:es}); this difference in tuning can favor the proposed method\cite{patterson2024}. The two earlier PPO policies (Sec.~\ref{subsec:whylearn}) assigned credit to each decision by the block cost over the next 30~min or by one-hour discounting; they are reported for reference in Table~\ref{tab:development} as PPO (30 min) and PPO (1 h).
 
 \begin{figure}[tbp]
-\centering\resizebox{\linewidth}{!}{\input{figures/optimizer-comparison}}
+\centering\input{figures/optimizer-comparison}
 \caption{Comparison of the three policy optimization methods.}\label{fig:optimizers}
 \end{figure}
 
@@ -237,7 +238,7 @@ The stop condition, checked after each run, was a daily mean truck time more tha
 In later experiments, the same trained policy was evaluated on four more scenarios (Fig.~\ref{fig:design}). A replication study retrained the policy with new perturbation and schedule seeds (the replication run) and held out three scenarios. In two of them, the generated plans exceeded block capacity and no policy, including SPT, completed the workload; the pre-registered verdict was therefore a failed replication, although no policies could be compared there. We report the remaining scenario as D. Subsequent scenarios were screened before any run, and the optimizers were compared on the first three that passed (E--G), whose pre-registered aggregation caps truck turn time at 24~h and vessel handling time at 72~h (Sec.~\ref{subsec:spt}). A post hoc check found that the planned inventory of one block in scenario C, Y17, also exceeded capacity. In every 30-day comparison, all policies completed the same number of jobs.
 
 \begin{figure}[tbp]
-\centering\resizebox{\linewidth}{!}{\input{figures/evaluation-design}}
+\centering\input{figures/evaluation-design}
 \caption{Scenarios and evaluated policies.}\label{fig:design}
 \end{figure}
 
@@ -246,7 +247,7 @@ In later experiments, the same trained policy was evaluated on four more scenari
 On 20,286 validation decisions, pretraining raised agreement with SPT's choices from 34.1\% to 98.1\%. Figure~\ref{fig:validation} shows the cost relative to SPT, pooled over two fixed three-day validation schedules and measured every four generations. The cost of the main run (ES) was close to SPT's after pretraining and fell steadily over the generations.
 
 \begin{figure}[tbp]
-\centering\resizebox{\linewidth}{!}{\input{figures/method-validation}}
+\centering\input{figures/method-validation}
 \caption{Validation cost by training generation.}\label{fig:validation}
 \end{figure}
 
@@ -308,7 +309,7 @@ The trained policy also cost less than SPT in the four further scenarios (Fig.~\
 With each scenario treated as one paired observation\cite{law2023}, the cost changes in the seven scenarios averaged \(-6.07\%\) (Fig.~\ref{fig:summary}(a)), with a paired-\(t\) 95\% confidence interval of \(-6.75\) to \(-5.38\%\). Truck time decreased and vessel time increased in all seven scenarios, by 11.2~min and 1.25~h on average (D: \(-10.88\)~min and \(+1.19\)~h). The sign test and the Wilcoxon signed-rank test both gave two-sided \(p=0.016\), the smallest value attainable with seven pairs. Only A--C were pre-registered (Sec.~\ref{subsec:eval}). The interval reflects variation across scenarios for one training run.
 
 \begin{figure}[tbp]
-\centering\resizebox{\linewidth}{!}{\input{figures/held-out-summary}}
+\centering\input{figures/held-out-summary}
 \caption{Cost change and break-even time weight on the seven test scenarios.}\label{fig:summary}
 \end{figure}
 
@@ -321,7 +322,7 @@ From the same initial policy, only the evolution strategy (ES\(^\dagger\)) reduc
 GRPO and GSPO moved the weights much less from the initial policy, in Euclidean norm, than ES\(^\dagger\) did (Fig.~\ref{fig:distance}). The probability-ratio clipping range bounds how much action probabilities can change in one update. Along the direction of the evolution strategy, validation cost stayed close to that of the initial policy over the distances that GRPO and GSPO reached. The update direction, however, also matters: when the GRPO and GSPO directions were extended as far as ES\(^\dagger\) moved, their costs remained well above that of ES\(^\dagger\), and that of GRPO above SPT's.
 
 \begin{figure}[tbp]
-\centering\resizebox{\linewidth}{!}{\input{figures/update-distance}}
+\centering\input{figures/update-distance}
 \caption{Validation cost along each update direction.}\label{fig:distance}
 \end{figure}
 

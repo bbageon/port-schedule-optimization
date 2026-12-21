@@ -8,7 +8,8 @@
   \setsansfont{Malgun Gothic}
   \newcommand{\planlabel}[2]{#2}
 \else
-  \usepackage{lmodern}
+  \usepackage[T1]{fontenc}
+  \usepackage{tgheros}
   \newcommand{\planlabel}[2]{#1}
 \fi
 \definecolor{tier0}{gray}{1.00}
@@ -19,9 +20,9 @@
 \definecolor{tier5}{gray}{0.40}
 \definecolor{tier6}{gray}{0.24}
 \begin{document}
-\begin{tikzpicture}[x=1bp,y=-1bp,font=\sffamily\fontsize{9}{10}\selectfont,
+\begin{tikzpicture}[x=1bp,y=-1bp,scale=.815,font=\sffamily\fontsize{8}{9.6}\selectfont,
  every node/.style={inner sep=0pt,outer sep=0pt},mid/.style={anchor=base},
- tick/.style={font=\sffamily\fontsize{8.3}{9.5}\selectfont},
+ tick/.style={font=\sffamily\fontsize{7}{8.4}\selectfont},
  leader/.style={draw=black!55,line width=.5bp}]
 % Initial stack heights in month A. The first string is row 10, from bay 1 to 24.
 \begin{scope}[shift={(16,17)},x=9.1bp,y=-3.65bp]
@@ -55,14 +56,14 @@
 }
 \foreach \x/\n in {.5/1,5.5/6,11.5/12,17.5/18,23.5/24}
   \node[mid,tick] at (\x,14.35) {\n};
-\node[mid,tick] at (25.7,14.35) {\planlabel{Bay}{베이}};
+\node[mid] at (25.7,14.35) {\planlabel{Bay}{베이}};
 \node[anchor=base east,tick] at (-.45,.82) {10};
 \node[anchor=base east,tick] at (-.45,5.82) {5};
 \node[anchor=base east,tick] at (-.45,11.15) {0};
-\node[anchor=base east,tick] at (-.38,-2.15) {\planlabel{Row}{열}};
+\node[anchor=base east] at (-.38,-2.15) {\planlabel{Row}{열}};
 \end{scope}
 
-\node[anchor=west,tick] at (17,81) {\planlabel{Stack height}{적재 단수}};
+\node[anchor=west] at (17,81) {\planlabel{Stack height}{적재 단수}};
 \foreach \h in {0,...,6}{
   \pgfmathsetmacro{\sx}{84+20*\h}
   \filldraw[fill=tier\h,draw=black!55,line width=.35bp] (\sx,77) rectangle ++(7,6);

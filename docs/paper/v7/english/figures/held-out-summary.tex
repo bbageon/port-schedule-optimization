@@ -2,20 +2,20 @@
 % mean of ES and paired-t 95% CI. (b) Break-even time weight (truck-minutes saved per added vessel-minute).
 % Values: docs/paper/v7/es-manuscript-numbers.json (scenario_statistics.seven_capped_efg, months_efg, break_even).
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
-\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
-  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{8}{9.6}\selectfont,
+  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{7}{8.4}\selectfont}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
 \def\snum#1{\expandafter\snumi#1\relax}\def\snumi#1#2\relax{\ifx-#1\(-\)#2\else\ifx+#1\(+\)#2\else#1#2\fi\fi}% numbers in the text font, signs from math
 \definecolor{esshared}{HTML}{174E77}\definecolor{esmain}{HTML}{7A7A7A}
 \definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
-\def\xa#1{\fpeval{20+12*(#1+8)}}
-\def\xb#1{\fpeval{148+0.12*#1}}
+\def\xa#1{\fpeval{20+11.6*(#1+8)}}
+\def\xb#1{\fpeval{138+0.115*#1}}
 % legend
 \begin{scope}[shift={(20,44)}]
   \draw[esmain,line width=.9bp] (0,0) circle (2.3bp); \node[anchor=west] at (5,0) {ES};
-  \fill[esshared] (32,0) circle (2.3bp); \node[anchor=west] at (37,0) {ES\(^\dagger\)};
-  \fill[gspo] (72,2.6)--(74.6,-1.6)--(69.4,-1.6)--cycle; \node[anchor=west] at (78,0) {GSPO\(^\dagger\)};
-  \fill[grpo] (124,2.8)--(126.6,0)--(124,-2.8)--(121.4,0)--cycle; \node[anchor=west] at (130,0) {GRPO\(^\dagger\)};
+  \fill[esshared] (28,0) circle (2.3bp); \node[anchor=west] at (33,0) {ES\(^\dagger\)};
+  \fill[gspo] (64,2.6)--(66.6,-1.6)--(61.4,-1.6)--cycle; \node[anchor=west] at (70,0) {GSPO\(^\dagger\)};
+  \fill[grpo] (111,2.8)--(113.6,0)--(111,-2.8)--(108.4,0)--cycle; \node[anchor=west] at (117,0) {GRPO\(^\dagger\)};
 \end{scope}
 % legend for the mean line and band, and for bold scenario labels
 \begin{scope}[shift={(20,33)}]
@@ -31,7 +31,7 @@
 \draw[black!60,line width=.5bp] (20,-72)--({\xa{1}},-72);
 \foreach \v in {-8,-6,-4,-2,0}{\draw[black!60] ({\xa{\v}},-72)--++(0,-2.5); \node[tick,anchor=north] at ({\xa{\v}},-77) {\snum{\v}};}
 \foreach \v in {200,400,600}{\draw[black!19,line width=.45bp] ({\xb{\v}},6)--({\xb{\v}},-72);}
-\draw[black!60,line width=.5bp] (148,-72)--({\xb{600}},-72);
+\draw[black!60,line width=.5bp] (138,-72)--({\xb{600}},-72);
 \foreach \v in {0,200,400,600}{\draw[black!60] ({\xb{\v}},-72)--++(0,-2.5); \node[tick,anchor=north] at ({\xb{\v}},-77) {\v};}
 \draw[black!60,line width=.6bp] ({\xb{67}},6)--({\xb{67}},-72);
 \node[tick,anchor=south] at ({\xb{67}},8) {\langlabel{Time weight 67}{시간 가중치 67}};
@@ -39,7 +39,7 @@
 \foreach \s/\r/\es/\be in {A/0/-7.0913/398.951,B/1/-4.8562/364.752,C/2/-6.0761/208.178,D/3/-6.2042/290.188,
                             E/4/-5.4272/209.220,F/5/-6.6592/585.368,G/6/-6.1517/363.069}{
   \pgfmathsetmacro{\yy}{-11*\r}
-  \ifnum\r<3 \node[font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at (7,\yy) {\s};\else \node at (7,\yy) {\s};\fi
+  \ifnum\r<3 \node[font=\sffamily\bfseries\fontsize{8}{9.6}\selectfont] at (7,\yy) {\s};\else \node at (7,\yy) {\s};\fi
   \draw[esmain,line width=.9bp] ({\xa{\es}},\yy) circle (2.3bp);
   \draw[esmain,line width=.9bp] ({\xb{\be}},\yy) circle (2.3bp);}
 % E-G: methods sharing one initial policy, schedules and budget
@@ -48,6 +48,6 @@
   \fill[esshared] ({\xa{\esd}},\yy) circle (2.3bp);
   \fill[gspo] ({\xa{\gs}},\yy+2.2+2.6)--({\xa{\gs}+2.6},\yy+2.2-1.6)--({\xa{\gs}-2.6},\yy+2.2-1.6)--cycle;
   \fill[grpo] ({\xa{\gr}},\yy-2.2+2.8)--({\xa{\gr}+2.6},\yy-2.2)--({\xa{\gr}},\yy-2.2-2.8)--({\xa{\gr}-2.6},\yy-2.2)--cycle;}
-\node[tick,anchor=north] at ({\xa{-3.5}},-91) {\langlabel{(a) Cost change from SPT (\%)}{(a) SPT 대비 비용 변화율 (\%)}};
-\node[tick,anchor=north,align=center] at ({\xb{300}},-91) {\langlabel{(b) Break-even\\time weight\\(truck min/vessel min)}{(b) 손익분기 시간가치\\(트럭 분/본선 분)}};
+\node[subcap] at ({\xa{-3.5}},-89) {\langlabel{(a) Cost change from SPT (\%)}{(a) SPT 대비 비용 변화율 (\%)}};
+\node[subcap] at ({\xb{300}},-89) {\langlabel{(b) Break-even\\time weight\\(truck min/vessel min)}{(b) 손익분기 시간가치\\(트럭 분/본선 분)}};
 \end{tikzpicture}

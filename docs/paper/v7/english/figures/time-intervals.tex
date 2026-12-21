@@ -2,22 +2,22 @@
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
 \begin{tikzpicture}[x=.94cm,y=1cm,font=\sffamily\footnotesize]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
- \node[panel] at (0,0) {\langlabel{(a) Truck turn time \(T_i\)}{(a) 트럭 턴타임 \(T_i\)}};
- \draw[flow,black!50] (.36,-.85)--(7.94,-.85);
- \draw[land,line width=1.25pt] (.53,-.85)--(6.00,-.85);
- \foreach \x in {.53,3.35,6.00}{\fill[land] (\x,-.85) circle (1.7pt);}
- \node[anchor=south west,inner xsep=0pt] at (.37,-.80) {\langlabel{Gate entry}{게이트 진입}};
- \node[anchor=south] at (3.35,-.80) {\langlabel{Block arrival}{블록 도착}};
- \node[anchor=south] at (5.6,-.80) {\langlabel{Last yard job}{마지막 야드 작업}};
- \fill[black!45] (7.53,-.85) circle (1.7pt);
- \node[anchor=north,black!60] at (7.53,-.90) {\langlabel{Exit}{출구}};
- \node[land,anchor=north] at (3.27,-.92) {\(T_i\)};
- \node[panel] at (0,-1.74) {\langlabel{(b) Vessel handling time \(V_j\)}{(b) 본선 작업시간 \(V_j\)}};
- \draw[flow,black!50] (.36,-2.63)--(7.94,-2.63);
- \draw[quay,line width=1.25pt] (.53,-2.63)--(7.05,-2.63);
- \foreach \x in {.53,4.25,7.05}{\fill[quay] (\x,-2.63) circle (1.7pt);}
- \node[anchor=south west,inner xsep=0pt] at (.37,-2.57) {\langlabel{Scheduled start}{예정 시작}};
- \node[anchor=south] at (4.25,-2.57) {\langlabel{Quay crane 1 ends}{안벽크레인 1 종료}};
- \node[anchor=north east,inner xsep=0pt] at (7.6,-2.70) {\langlabel{Quay crane 2 ends}{안벽크레인 2 종료}};
- \node[quay,anchor=north] at (3.79,-2.70) {\(V_j\)};
+ \draw[flow,black!50] (.36,0)--(7.94,0);
+ \draw[line width=1.25pt] (.53,0)--(6.00,0);
+ \foreach \x in {.53,3.35,6.00}{\fill (\x,0) circle (1.7pt);}
+ \node[anchor=south west,inner xsep=0pt] at (.37,.05) {\langlabel{Gate entry}{게이트 진입}};
+ \node[anchor=south] at (3.35,.05) {\langlabel{Block arrival}{블록 도착}};
+ \node[anchor=south] at (5.6,.05) {\langlabel{Last yard job}{마지막 야드 작업}};
+ \fill[black!45] (7.53,0) circle (1.7pt);
+ \node[anchor=north,black!60] at (7.53,-.05) {\langlabel{Exit}{출구}};
+ \node[anchor=north] at (3.27,-.07) {\(T_i\)};
+ \node[subcap] at (4.15,-.6) {\langlabel{(a) Truck turn time \(T_i\)}{(a) 트럭 턴타임 \(T_i\)}};
+ \draw[flow,black!50] (.36,-1.85)--(7.94,-1.85);
+ \draw[line width=1.25pt] (.53,-1.85)--(7.05,-1.85);
+ \foreach \x in {.53,4.25,7.05}{\fill (\x,-1.85) circle (1.7pt);}
+ \node[anchor=south west,inner xsep=0pt] at (.37,-1.80) {\langlabel{Scheduled start}{예정 시작}};
+ \node[anchor=south] at (4.25,-1.80) {\langlabel{Quay crane 1 ends}{안벽크레인 1 종료}};
+ \node[anchor=north east,inner xsep=0pt] at (7.6,-1.92) {\langlabel{Quay crane 2 ends}{안벽크레인 2 종료}};
+ \node[anchor=north] at (3.79,-1.92) {\(V_j\)};
+ \node[subcap] at (4.15,-2.45) {\langlabel{(b) Vessel handling time \(V_j\)}{(b) 본선 작업시간 \(V_j\)}};
 \end{tikzpicture}

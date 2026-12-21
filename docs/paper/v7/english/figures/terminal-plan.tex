@@ -6,13 +6,14 @@
 \ifdefined\KoreanPlan
   \usepackage{fontspec}
   \setsansfont{Malgun Gothic}
-  \newcommand{\planlabel}[2]{#2}
+  \newcommand{\planlabel}[2]{#2}\def\figscale{.83}% Korean labels are wider
 \else
-  \usepackage{lmodern}
-  \newcommand{\planlabel}[2]{#1}
+  \usepackage[T1]{fontenc}
+  \usepackage{tgheros}
+  \newcommand{\planlabel}[2]{#1}\def\figscale{.862}
 \fi
 \begin{document}
-\begin{tikzpicture}[x=1bp,y=-1bp,font=\sffamily\fontsize{8.6}{10}\selectfont,
+\begin{tikzpicture}[x=1bp,y=-1bp,scale=\figscale,font=\sffamily\fontsize{8}{9.6}\selectfont,
   every node/.style={inner sep=1pt},route/.style={<->,>=Stealth,line width=.7bp}]
 % Block long axes run parallel to the quay. Distances are schematic.
 \draw[black!60] (212,4)--(212,66);

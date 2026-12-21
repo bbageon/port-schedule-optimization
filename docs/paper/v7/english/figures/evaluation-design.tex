@@ -5,27 +5,22 @@
 % month_d_12804801 (es_main, es_second_seed), months_efg.
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
-  stage/.style={draw=#1,fill=#1!7,line width=.5pt,rounded corners=1pt,inner xsep=5pt,inner ysep=4pt,anchor=north west},
+  stage/.style={draw=black!60,fill=white,line width=.5pt,rounded corners=1pt,inner xsep=5pt,inner ysep=4pt,anchor=north west},
   flowarrow/.style={-{Stealth[length=1.6mm]},line width=.6pt,black!60},
   flownote/.style={anchor=west,align=left,text width=5.9cm,inner sep=0pt,font=\sffamily\scriptsize,text=black!80}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
-\definecolor{phdev}{HTML}{7A7A7A}\definecolor{phreg}{HTML}{174E77}
-\definecolor{phrep}{HTML}{5A5A5A}\definecolor{phopt}{HTML}{C0581F}
-\ifdefined\KoreanCharts \def\stageL{2.5cm}\def\stageR{4.8cm}\else \def\stageL{3.05cm}\def\stageR{4.35cm}\fi
+\ifdefined\KoreanCharts \def\stageL{2.5cm}\def\stageR{4.45cm}\else \def\stageL{3.05cm}\def\stageR{4.0cm}\fi
 \def\stagerow#1#2{\begin{tabular}{@{}p{\stageL}@{\hspace{6pt}}p{\stageR}@{}}\raggedright #1 & \raggedright #2\end{tabular}}
-\node[stage=phdev] (b1) at (0,0) {\stagerow{\textbf{\langlabel{Development scenario}{개발 시나리오}}}
+\node[stage] (b1) at (0,0) {\stagerow{\textbf{\langlabel{Development scenario}{개발 시나리오}}}
   {\langlabel{SPT, other classical rules, PPO, imitation policy, ES, ES~replication, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}%
              {SPT, 다른 고전 규칙, PPO, 모방 정책, ES, ES 재현 실행, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}}};
-\node[stage=phreg] (b2) at ([yshift=-.5cm]b1.south west) {\stagerow{\textbf{\langlabel{Pre-registered test}{사전 등록 시험}}\newline \langlabel{scenarios A, B, C}{시나리오 A, B, C}}
+\node[stage] (b2) at ([yshift=-.5cm]b1.south west) {\stagerow{\textbf{\langlabel{Pre-registered test}{사전 등록 시험}}\newline \langlabel{scenarios A, B, C}{시나리오 A, B, C}}
   {\langlabel{SPT, other classical rules, imitation policy, ES (greedy and sampled)}%
              {SPT, 다른 고전 규칙, 모방 정책, ES(탐욕적 선택, 확률적 선택)}}};
-\node[stage=phrep] (b3) at ([yshift=-.95cm]b2.south west) {\stagerow{\textbf{\langlabel{Replication study}{재현 실험}}\newline \langlabel{scenario D}{시나리오 D}}
+\node[stage] (b3) at ([yshift=-.95cm]b2.south west) {\stagerow{\textbf{\langlabel{Replication study}{재현 실험}}\newline \langlabel{scenario D}{시나리오 D}}
   {\langlabel{SPT, ES, ES replication}{SPT, ES, ES 재현 실행}}};
-\node[stage=phopt] (b4) at ([yshift=-.95cm]b3.south west) {\stagerow{\textbf{\langlabel{Optimizer comparison}{최적화 방법 비교}}\newline \langlabel{scenarios E, F, G}{시나리오 E, F, G}}
+\node[stage] (b4) at ([yshift=-.95cm]b3.south west) {\stagerow{\textbf{\langlabel{Optimizer comparison}{최적화 방법 비교}}\newline \langlabel{scenarios E, F, G}{시나리오 E, F, G}}
   {\langlabel{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}}};
-% stage colour bars
-\foreach \b/\c in {b1/phdev,b2/phreg,b3/phrep,b4/phopt}
-  \draw[\c,line width=2.2pt] ([xshift=1.1pt]\b.north west)--([xshift=1.1pt]\b.south west);
 % flow between stages
 \foreach \a/\b in {b1/b2,b2/b3,b3/b4}
   \draw[flowarrow] ([xshift=1.2cm]\a.south west)--([xshift=1.2cm]\b.north west);

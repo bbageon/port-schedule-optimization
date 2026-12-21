@@ -3,12 +3,12 @@
 % Values: docs/paper/v7/es-manuscript-numbers.json (diagnosis.gspo/grpo extension, es-at-gspo/grpo,
 % validation_vs_spt_pct generation 0 and 16).
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
-\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
-  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{8}{9.6}\selectfont,
+  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{7}{8.4}\selectfont}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
 \def\snum#1{\expandafter\snumi#1\relax}\def\snumi#1#2\relax{\ifx-#1\(-\)#2\else\ifx+#1\(+\)#2\else#1#2\fi\fi}% numbers in the text font, signs from math
 \definecolor{esshared}{HTML}{174E77}\definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
-\path[use as bounding box] (0,-88) rectangle (222,68);
+\path[use as bounding box] (0,-88) rectangle (216,68);
 \node[anchor=west] at (0,63) {\langlabel{Validation cost vs.\ SPT (\%)}{SPT 대비 검증 비용 변화율 (\%)}};
 \begin{scope}[shift={(22,0)}]
   \foreach \y in {-8,-4,4,8}{
@@ -25,7 +25,7 @@
     \draw[gspo,line width=1.35bp,mark=triangle*,mark size=2.4bp] plot coordinates
       {(0,-1.8132) (0.4672,-1.7902) (2.3359,0.2903) (4.6718,-2.8349) (9.3436,-3.3125)};
     \draw[esshared,line width=.9bp,dotted] (0.4672,-1.5391)--(9.5288,-7.9412);
-    \node[esshared,rotate=-14.5,anchor=north,inner sep=1.5pt,font=\sffamily\fontsize{7.5}{8}\selectfont] at (5.0,-4.74) {\langlabel{not evaluated}{미평가 구간}};
+    \node[esshared,rotate=-14.5,anchor=north,inner sep=1.5pt,font=\sffamily\fontsize{7}{8.4}\selectfont] at (5.0,-4.74) {\langlabel{not evaluated}{미평가 구간}};
     \draw[esshared,line width=1.35bp,mark=*,mark size=2.1bp] plot coordinates
       {(0,-1.8132) (0.1454,-1.3269) (0.4672,-1.5391)};
     \fill[esshared] (9.5288,-7.9412) circle (2.1bp);
@@ -36,12 +36,12 @@
   \end{scope}
   \node[grpo,anchor=west] at ({14.5*8.726+7},{5.3*9.3505}) {GRPO\(^\dagger\)};
   \node[gspo,anchor=west] at ({14.5*9.3436+7},{5.3*-3.3125}) {GSPO\(^\dagger\)};
-  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at ({14.5*9.5288+7},{5.3*-7.9412}) {ES\(^\dagger\)};
+  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{8}{9.6}\selectfont] at ({14.5*9.5288+7},{5.3*-7.9412}) {ES\(^\dagger\)};
 \end{scope}
 \node at (94.5,-69) {\langlabel{Euclidean norm of the weight change}{가중치 변화의 유클리드 노름}};
 % legend: shared start and weights after 16 iterations; the dotted ES segment is labeled in place
-\begin{scope}[shift={(8,-82)},every node/.style={inner sep=0pt,anchor=west,font=\sffamily\fontsize{8.5}{9}\selectfont}]
+\begin{scope}[shift={(8,-82)},every node/.style={inner sep=0pt,anchor=west,font=\sffamily\fontsize{8}{9.6}\selectfont}]
   \fill[black!75] (0,0) circle (2.1bp); \node at (4.5,0) {\langlabel{Shared initial policy}{공통 초기 정책}};
-  \draw[black!75,line width=.7bp] ({\langlabel{98}{78}},0) circle (4.4bp); \node at ({\langlabel{105}{85}},0) {\langlabel{After 16 iterations}{16회 반복 뒤}};
+  \draw[black!75,line width=.7bp] ({\langlabel{103}{78}},0) circle (4.4bp); \node at ({\langlabel{110}{85}},0) {\langlabel{After 16 iterations}{16회 반복 뒤}};
 \end{scope}
 \end{tikzpicture}

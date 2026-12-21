@@ -1,14 +1,14 @@
 % Pooled weighted cost of the two fixed validation schedules relative to SPT, by training generation.
 % Values: docs/paper/v7/es-manuscript-numbers.json (validation_vs_spt_pct), from scripts/paper/v7_es_manuscript_numbers.py.
-\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{9}{10}\selectfont,
-  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{8.5}{9}\selectfont}]
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{8}{9.6}\selectfont,
+  every node/.style={inner sep=0pt},tick/.style={font=\sffamily\fontsize{7}{8.4}\selectfont}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
 \def\snum#1{\expandafter\snumi#1\relax}\def\snumi#1#2\relax{\ifx-#1\(-\)#2\else\ifx+#1\(+\)#2\else#1#2\fi\fi}% numbers in the text font, signs from math
 \definecolor{esshared}{HTML}{174E77}
 \definecolor{esmain}{HTML}{7A7A7A}
 \definecolor{gspo}{HTML}{C0581F}
 \definecolor{grpo}{HTML}{6B4C9A}
-\path[use as bounding box] (0,-29) rectangle (222,110);
+\path[use as bounding box] (0,-29) rectangle (216,110);
 \node[anchor=west] at (0,104)
   {\langlabel{Validation cost vs.\ SPT (\%)}{SPT 대비 검증 비용 변화율 (\%)}};
 \begin{scope}[shift={(20,89)}]
@@ -32,7 +32,7 @@
   \end{scope}
   \node[grpo,anchor=west] at (134,{8.9*-0.35}) {GRPO\(^\dagger\) \snum{-0.41}};
   \node[gspo,anchor=west] at (134,{8.9*-2.05}) {GSPO\(^\dagger\) \snum{-1.79}};
-  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{9}{10}\selectfont] at (134,{8.9*-7.25}) {ES\(^\dagger\) \snum{-7.94}};
+  \node[esshared,anchor=west,font=\sffamily\bfseries\fontsize{8}{9.6}\selectfont] at (134,{8.9*-7.25}) {ES\(^\dagger\) \snum{-7.94}};
   \node[esmain,anchor=west] at (134,{8.9*-9.05}) {ES \snum{-8.26}};
 \end{scope}
 \node at (84,-23) {\langlabel{Training generation}{학습 세대}};

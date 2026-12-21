@@ -3,17 +3,16 @@
 \begin{tikzpicture}[font=\sffamily\footnotesize,
   processbox/.style={draw,rounded corners=1pt,text width=1.77cm,align=center,
                minimum height=.78cm,inner sep=2pt},
-  op/.style={processbox,draw=land,fill=land!5},
-  learn/.style={processbox,draw=quay,fill=quay!5}]
+  op/.style={processbox,draw=black!60,fill=white},
+  learn/.style={processbox,draw=black!60,fill=white}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
-\node[panel] at (0,\ifdefined\KoreanCharts .14\else 0\fi) {\langlabel{(a) Yard crane dispatch}{(a) 야드크레인 배차}};
 \node[op] (state) at (.99,-.68) {\langlabel{Feasible job--crane pairs}{가능한\\작업–크레인\\조합}};
 \node[op] (score) at (3.43,-.68) {\langlabel{Transformer\\\(f_\theta\)}{트랜스포머\\\(f_\theta\)}};
 \node[op] (act) at (5.87,-.68) {\langlabel{Greedy\\selection}{탐욕적\\선택}};
 \draw[flow] (state)--(score);
 \draw[flow] (score)--(act);
-\draw[flow,land] (act.south)--++(0,-.32) -| (state.south);
-\node[panel] at (0,-1.94) {\langlabel{(b) Evolution-strategy training}{(b) 진화 전략 학습}};
+\draw[flow] (act.south)--++(0,-.32) -| (state.south);
+\node[subcap] at ([yshift=-.38cm]score |- act.south) {\langlabel{(a) Yard crane dispatch}{(a) 야드크레인 배차}};
 \node[learn] (guide) at (.99,-2.65) {\langlabel{SPT\\choices}{SPT의\\선택}};
 \node[learn] (init) at (3.43,-2.65) {\langlabel{Pretrained\\weights \(\theta_0\)}{사전학습\\가중치 \(\theta_0\)}};
 \node[learn] (pairs) at (5.87,-2.65) {\langlabel{Mirrored pairs\\\(\theta\pm\sigma\epsilon_k\)}{대칭 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
@@ -22,5 +21,6 @@
 \node[learn] (update) at (.99,-3.93) {\langlabel{Updated\\weights \(\theta\)}{갱신된\\가중치 \(\theta\)}};
 \draw[flow] (guide)--(init); \draw[flow] (init)--(pairs);
 \draw[flow] (pairs)--(roll); \draw[flow] (roll)--(rank); \draw[flow] (rank)--(update);
-\draw[flow,quay] (update.south)--++(0,-.28) -| (7.12,-2.65) -- (pairs.east);
+\draw[flow] (update.south)--++(0,-.28) -| (7.12,-2.65) -- (pairs.east);
+\node[subcap] at ([yshift=-.34cm]rank |- update.south) {\langlabel{(b) Evolution-strategy training}{(b) 진화 전략 학습}};
 \end{tikzpicture}

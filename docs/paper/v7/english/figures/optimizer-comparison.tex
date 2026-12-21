@@ -1,32 +1,46 @@
 % Three optimizers that use only the final cost of each rollout (Sec. 3.5; settings in Table 3).
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize,
-  cell/.style={draw=#1,fill=#1!7,rounded corners=1.5pt,minimum height=.66cm,text width=1.86cm,align=center,inner sep=1.2pt},
-  wide/.style={draw=black!45,fill=black!4,rounded corners=1.5pt,minimum height=.66cm,text width=3.92cm,align=center,inner sep=1.2pt},
-  pill/.style={fill=#1,rounded corners=4.5pt,minimum height=.46cm,text width=1.86cm,align=center,inner sep=1.2pt,text=white,font=\sffamily\scriptsize\bfseries},
-  rowlab/.style={anchor=east,align=right,text width=1.5cm}]
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\footnotesize,
+  box/.style={draw=black!60,fill=white,rounded corners=1.5pt,align=center,inner sep=1.5pt,anchor=north},
+  rowlab/.style={anchor=east,align=right,text width=35pt,inner sep=0pt}]
 \ifdefined\KoreanCharts \def\langlabel#1#2{#2}\else \def\langlabel#1#2{#1}\fi
 \definecolor{esshared}{HTML}{174E77}\definecolor{gspo}{HTML}{C0581F}\definecolor{grpo}{HTML}{6B4C9A}
-\node[draw=black!45,fill=black!4,rounded corners=1.5pt,text width=7.3cm,align=center,inner sep=2.5pt] (shared) at (4.05,1.0)
-  {\langlabel{Shared: initial policy, training schedules, 96 rollouts per iteration;\\one cost \(C\) per completed rollout}{공통: 초기 정책, 학습 일정, 반복당 롤아웃 96회\\롤아웃이 끝나면 비용 \(C\) 하나}};
-\foreach \x/\c/\n in {2.65/esshared/{ES\(^\dagger\)},4.7/grpo/{GRPO\(^\dagger\)},6.75/gspo/{GSPO\(^\dagger\)}}{
-  \draw[flow,black!45] (\x,.66)--(\x,.36);
-  \node[text=\c,font=\sffamily\footnotesize\bfseries] at (\x,.18) {\n};}
-\node[rowlab] at (1.62,-.42) {\langlabel{Search space}{탐색 공간}};
-\node[cell=esshared] at (2.65,-.42) {\langlabel{Parameter space\\\(\theta\pm\sigma\epsilon\), mirrored}{가중치 공간\\\(\theta\pm\sigma\epsilon\) 대칭 쌍}};
-\node[wide] at (5.725,-.42) {\langlabel{Action space\\actions sampled from the policy}{행동 공간\\행동 확률에 따른 표본추출}};
-\node[rowlab] at (1.62,-1.16) {\langlabel{Rollouts\\per schedule}{일정당\\롤아웃}};
-\node[cell=esshared] at (2.65,-1.16) {\langlabel{32 candidates\\\(\times\) 1, greedy}{후보 32개 \(\times\) 1회\\탐욕적 선택}};
-\node[wide] at (5.725,-1.16) {\langlabel{1 policy \(\times\) 32\\sampled}{단일 정책 \(\times\) 32회\\확률적 선택}};
-\node[rowlab] at (1.62,-1.9) {\langlabel{Learning\\signal}{학습 신호}};
-\node[cell=esshared] at (2.65,-1.9) {\langlabel{Rank utilities}{순위 점수}};
-\node[wide] at (5.725,-1.9) {\langlabel{Costs standardized\\within the group}{그룹 안에서\\표준화한 비용}};
-\node[rowlab] at (1.62,-2.64) {\langlabel{Weight\\update}{가중치 갱신}};
-\node[cell=esshared] at (2.65,-2.64) {\langlabel{Search gradient\\\(\to\) Adam}{탐색 기울기\\\(\to\) Adam}};
-\node[cell=grpo] at (4.7,-2.64) {\langlabel{Per-decision\\clipped ratio}{결정 단위\\확률비 클리핑}};
-\node[cell=gspo] at (6.75,-2.64) {\langlabel{Sequence-level\\clipped ratio}{시퀀스 단위\\확률비 클리핑}};
-\node[rowlab,font=\sffamily\scriptsize\bfseries] at (1.62,-3.3) {\langlabel{Credit\\assigned to}{신용 할당\\단위}};
-\node[pill=esshared] at (2.65,-3.3) {\langlabel{Whole policy}{정책 전체}};
-\node[pill=grpo] at (4.7,-3.3) {\langlabel{Each decision}{개별 결정}};
-\node[pill=gspo] at (6.75,-3.3) {\langlabel{Whole rollout}{롤아웃 전체}};
+% column centres and text widths (pt): row labels end at 35; ES, GRPO and GSPO cells; GRPO and GSPO share the wide cell.
+% Row heights (pt) fit the longest entry of each row in each language.
+\ifdefined\KoreanCharts
+  \def\xE{69.95}\def\wE{60.5pt}\def\xR{131.55}\def\wR{50.9pt}\def\xS{188.35}\def\wS{50.9pt}\def\xW{159.95}\def\wW{107.7pt}
+  \def\hA{23pt}\def\hB{23pt}\def\hC{23pt}\def\hD{23pt}\def\hE{23pt}
+\else
+  \def\xE{70.2}\def\wE{61pt}\def\xR{129.6}\def\wR{46pt}\def\xS{186.0}\def\wS{55pt}\def\xW{160.05}\def\wW{106.9pt}
+  \def\hA{32.5pt}\def\hB{30pt}\def\hC{23pt}\def\hD{23pt}\def\hE{30pt}
+\fi
+\node[box,anchor=south,text width=209.8pt,inner sep=2.5pt] (shared) at (107.6,36)
+  {\langlabel{Shared: initial policy, training schedules,\\96 rollouts per iteration; one cost \(C\) per completed rollout}{공통: 초기 정책, 학습 일정, 반복당 롤아웃 96회\\롤아웃이 끝나면 비용 \(C\) 하나}};
+\foreach \x/\c/\n in {\xE/esshared/{ES\(^\dagger\)},\xR/grpo/{GRPO\(^\dagger\)},\xS/gspo/{GSPO\(^\dagger\)}}{
+  \draw[flow,black!45] (\x,34)--(\x,24);
+  \node[text=\c,font=\sffamily\footnotesize\bfseries,anchor=base] at (\x,13) {\n};}
+% row 1: search space
+\node[box,text width=\wE,minimum height=\hA] (e1) at (\xE,9) {\langlabel{Parameter space\\\(\theta\pm\sigma\epsilon\), mirrored}{가중치 공간\\\(\theta\pm\sigma\epsilon\) 대칭 쌍}};
+\node[box,text width=\wW,minimum height=\hA] at (\xW,9) {\langlabel{Action space\\actions sampled from the policy}{행동 공간\\행동 확률에 따른 표본추출}};
+\node[rowlab] at (35,0 |- e1.center) {\langlabel{Search\\space}{탐색 공간}};
+% row 2: rollouts per schedule
+\node[box,text width=\wE,minimum height=\hB] (e2) at ([yshift=-3pt]e1.south) {\langlabel{32 candidates\\\(\times\) 1, greedy}{후보 32개 \(\times\) 1회\\탐욕적 선택}};
+\node[box,text width=\wW,minimum height=\hB] at (\xW,0 |- e2.north) {\langlabel{1 policy \(\times\) 32\\sampled}{단일 정책 \(\times\) 32회\\확률적 선택}};
+\node[rowlab] at (35,0 |- e2.center) {\langlabel{Rollouts\\per\\schedule}{일정당\\롤아웃}};
+% row 3: learning signal
+\node[box,text width=\wE,minimum height=\hC] (e3) at ([yshift=-3pt]e2.south) {\langlabel{Rank utilities}{순위 점수}};
+\node[box,text width=\wW,minimum height=\hC] at (\xW,0 |- e3.north) {\langlabel{Costs standardized\\within the group}{그룹 안에서\\표준화한 비용}};
+\node[rowlab] at (35,0 |- e3.center) {\langlabel{Learning\\signal}{학습 신호}};
+% row 4: weight update
+\node[box,text width=\wE,minimum height=\hD] (e4) at ([yshift=-3pt]e3.south) {\langlabel{Search gradient\\\(\to\) Adam}{탐색 기울기\\\(\to\) Adam}};
+\node[box,text width=\wR,minimum height=\hD] at (\xR,0 |- e4.north) {\langlabel{Per-decision\\clipped ratio}{결정 단위\\확률비 클리핑}};
+\node[box,text width=\wS,minimum height=\hD] at (\xS,0 |- e4.north) {\langlabel{Sequence-level\\clipped ratio}{시퀀스 단위\\확률비 클리핑}};
+\node[rowlab] at (35,0 |- e4.center) {\langlabel{Weight\\update}{가중치\\갱신}};
+% row 5: credit assignment
+\begin{scope}[every node/.append style={font=\sffamily\footnotesize\bfseries}]
+\node[box,text width=\wE,minimum height=\hE] (e5) at ([yshift=-3pt]e4.south) {\langlabel{Whole policy}{정책 전체}};
+\node[box,text width=\wR,minimum height=\hE] at (\xR,0 |- e5.north) {\langlabel{Each decision}{개별 결정}};
+\node[box,text width=\wS,minimum height=\hE] at (\xS,0 |- e5.north) {\langlabel{Whole rollout}{롤아웃 전체}};
+\node[rowlab] at (35,0 |- e5.center) {\langlabel{Credit\\assigned\\to}{신용 할당\\단위}};
+\end{scope}
 \end{tikzpicture}
