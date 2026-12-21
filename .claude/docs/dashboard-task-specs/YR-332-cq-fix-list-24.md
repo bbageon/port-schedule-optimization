@@ -28,7 +28,7 @@
 - 원문에서 새로 확인한 것(원고에 아직 없음)
   - Kim 등은 Q-러닝(표 형식 강화학습)으로 야드크레인의 트럭 순서 규칙 집합을 학습하고(3절), 네 규칙, DPRHS와 비교했다(표 6, 7). 트럭 도착 위치가 몰릴 때는 학습한 규칙이, 고르게 퍼질 때는 SPT가 가장 좋았다.
   - 결론(291~292쪽): "SPT는 여러 상황에서 안정적으로 높은 성능을 보였다." 우리 2.4절의 결과(일곱 규칙 중 SPT가 가장 좋음)와 같은 방향이다.
-- 제안(승인 전 원고 미반영)
+- 제안(12/21 "341, 342 둘 다 반영해줘"로 두 판에 반영, 결과는 [수정 목록 25](YR-332-cq-fix-list-25.md))
   - **341 (서론 3문단, 권장)**: 학습으로 야드크레인 배차 규칙을 만든 가장 이른 선행연구라 심사자가 언급을 기대할 수 있다. 영문 "… with a dynamic-programming method by simulation\cite{kim2003}." → "… with a dynamic-programming method and a rule set learned by Q-learning in simulation\cite{kim2003}." / 국문 "… 단순 규칙을 동적계획 방법과 함께 시뮬레이션으로 비교하였다[4]." → "… 단순 규칙을 동적계획 방법, Q-러닝으로 학습한 규칙 집합과 함께 시뮬레이션으로 비교하였다[4]." (영문 약 +30자, 국문 약 +18자)
   - **342 (2.4절, 선택)**: SPT를 기준 규칙으로 삼는 근거를 선행연구로 받친다. 영문 "SPT gave the shortest truck and vessel times of the seven rules, …" 문단 끝에 "Kim et al.\ likewise found SPT robust across truck arrival patterns\cite{kim2003}." / 국문 같은 문단 끝에 "Kim 등[4]도 트럭 배차에서 SPT가 여러 도착 상황에서 안정적으로 좋은 성능을 보였다고 보고하였다." (영문 약 +80자, 국문 한두 줄. 반영 때 영문 12쪽, 국문 13쪽 유지를 빌드로 확인)
 

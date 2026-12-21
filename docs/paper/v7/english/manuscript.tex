@@ -60,7 +60,7 @@ In yard layouts parallel to the quay, truck deliveries and pickups share the han
 
 Truck waiting accumulates in truck turn time, whereas a late supply of containers for loading lengthens vessel handling time only insofar as it delays the last quay move. We evaluate truck turn time, vessel handling time and a weighted cost that combines the two through truck waiting charges\cite{molit2026} and vessel charter rates\cite{kmi2023}. We time trucks from gate entry to the last yard job and vessels from the scheduled start of handling to the last quay move.
 
-For yard cranes serving trucks, Kim et al.\ compared simple dispatching rules, such as first-come, first-served (FCFS), uni-directional travel, nearest job and shortest processing time (SPT), with a dynamic-programming method by simulation\cite{kim2003}. SPT minimizes the total completion time of jobs waiting at a single machine\cite{smith1956}, which makes it a theoretically grounded rule for reducing truck waits. Each rule, however, follows a fixed order regardless of the length of the truck queue or the urgency of a vessel.
+For yard cranes serving trucks, Kim et al.\ compared simple dispatching rules, such as first-come, first-served (FCFS), uni-directional travel, nearest job and shortest processing time (SPT), with a dynamic-programming method and a rule set learned by Q-learning in simulation\cite{kim2003}. SPT minimizes the total completion time of jobs waiting at a single machine\cite{smith1956}, which makes it a theoretically grounded rule for reducing truck waits. Each rule, however, follows a fixed order regardless of the length of the truck queue or the urgency of a vessel.
 
 Simulation-based search has been used to tune such rules. Wu et al.\ tuned the dispatching criteria of two stacking cranes with a genetic algorithm\cite{wu2012}, and Kim et al.\ optimized the criterion weights of a crane dispatching policy with noisy optimization over simulated scenarios\cite{kim2021}. Evolutionary search is also widely used to design dispatching rules for production scheduling\cite{branke2016}. Deep reinforcement learning, in contrast, assigns credit to individual decisions. Zhang et al.\ learned dispatching policies for job shop scheduling in this way\cite{zhang2020}, and Wang et al.\ used proximal policy optimization (PPO)\cite{schulman2017} to train a yard crane policy shared by multiple blocks\cite{wang2026}. Xiao et al.\ learned dispatching policies for flexible job shop scheduling with a Transformer that combines self-attention among operations with machine--operation attention\cite{xiao2026}.
 
@@ -171,7 +171,7 @@ Vessel first, FCFS & 269.60 & 36.02 & \(+109.69\)\\\bottomrule
 \end{tabular}
 \end{table}
 
-SPT gave the shortest truck and vessel times of the seven rules, and every other rule had a longer daily mean truck time than SPT on all 28 evaluation days. The two vessel-first rules also had longer vessel times than SPT and more than doubled truck time. The gaps were largest on days with many trucks.
+SPT gave the shortest truck and vessel times of the seven rules, and every other rule had a longer daily mean truck time than SPT on all 28 evaluation days. The two vessel-first rules also had longer vessel times than SPT and more than doubled truck time. The gaps were largest on days with many trucks. Kim et al.\ likewise found SPT robust across truck arrival patterns\cite{kim2003}.
 
 \section{Learning Dispatch Policies with Evolution Strategies}
 \subsection{Choice of the Initial Dispatch Policy}\label{subsec:whylearn}
