@@ -25,6 +25,81 @@
 - 판단: 원고의 "Kim 등은 … 선착순, 단방향 이동, 최근접 작업, SPT 같은 단순 규칙을 동적계획 방법과 함께 시뮬레이션으로 비교하였다[4]"는 공개 정보로는 **네 규칙 이름과 '비교'가 확인되지 않는다**. 동적계획 모형과 학습으로 규칙을 도출한 점은 확인된다.
 - 제안(승인 전 원고 미반영): (A) 학교 도서관에서 원문 PDF를 받아 주면 네 규칙과 비교 실험을 직접 확인한다. (B) 원문 없이 투고해야 하면, 서론 문장을 확인된 범위로 바꾼다 — 국문 "Kim 등은 트럭 도착이 미리 알려진 경우의 야드크레인 작업 순서를 동적계획 모형으로 정하고, 트럭이 계속 도착하는 경우에는 학습으로 배차 규칙을 도출하였다[4]." / 영문 "Kim et al.\ sequenced yard crane jobs for trucks known in advance with a dynamic-programming model and derived dispatching rules by learning for continuously arriving trucks\cite{kim2003}." 이 경우 2.4절 "기본 규칙은 … 단방향 이동[4]이다"의 [4]도 원문 확인 전까지 빼거나 다른 근거로 바꾼다.
 
-## 영문판 전체 문체 검토 (274~)
+## 영문판 전체 문체 검토 (274~340, 제안 — 승인 전 원고 미반영)
 
-- 진행 중. 원고를 고치지 않는 별도 검토자가 영문 tex 전체를 문장마다 읽고 있다. 결과를 확인한 뒤 이 절에 번호를 달아 제안으로 올린다(승인 전 원고 미반영).
+- 방법: 원고를 고치지 않는 별도 검토자가 영문 tex 전체를 문장마다 읽었다(64건). 지적한 "현재" 문구가 tex에 정확히 한 번씩 있음을 다시 확인했고, 하나씩 판단을 달았다. 원고 글은 외부로 보내지 않았다.
+- 총평: 문법 오류는 없고 투고 수준에 가깝다. 남은 문제는 **같은 것을 다른 말로 부르는 곳**(가중 비용, 시간 가중치, candidate, truck time)과 **두 갈래로 읽히는 구절** 몇 개다.
+- 판단: **필수** = 원어민 심사자가 짚을 곳, **권장** = 고치면 낫다, **선택** = 취향, **보류** = 고치지 않기를 권함. 국문 표시가 있는 항목은 국문판도 같이 고친다.
+- 분량: 필수만 넣으면 영문 본문 약 +26자. 권장을 모두 넣어도 줄이는 항목(285, 291, 317, 318, 331)이 있어 12쪽 안에 들어갈 것으로 본다(반영 때 빌드로 확인). 초록은 국문판 1쪽 10줄 제한이 있어 반영 때 다시 잰다.
+
+| 번호 | 곳 | 현재 → 제안 | 판단 |
+|---|---|---|---|
+| 274 | 초록 | interact in queues → interact through queues | 보류(초록 길이) |
+| 275 | 초록 | job--crane candidates → job--crane pairs | 권장, 국문 "작업–크레인 후보" → "작업–크레인 조합" |
+| 276 | 초록 | by whole-schedule weighted truck and vessel time → by the weighted cost of truck and vessel time over whole schedules | 권장, 국문 "일정 전체의 트럭과 본선 시간 가중 합" → "일정 전체에서 트럭과 본선 시간을 합한 가중 비용" (10줄을 넘으면 "by the weighted cost of whole schedules") |
+| 277 | 초록 | reinforcement learning (GRPO, GSPO) → policy-gradient methods (GRPO, GSPO) | 보류(국문 "강화학습"과 맞춤) |
+| 278 | 초록 | "…by 11.2~min on average versus SPT, the best classical rule, lowering weighted time by 6.07\%" → "…, cut truck turn time by 11.2~min and lowered weighted cost by 6.07\% on average versus SPT, the best classical rule" | **필수**("weighted time"은 본문에 없는 말), 국문 "가중 합을 6.07% 줄였다" → "가중 비용을 6.07% 줄였다" |
+| 279 | 1장 2문단 | We measure trucks from → We time trucks from | 권장 |
+| 280 | 1장 3문단 | first-come-first-served → first-come, first-served | 권장 |
+| 281 | 1장 3문단 | follows one fixed order → follows a fixed order | 권장 |
+| 282 | 1장 4문단 | to tune such policies → to tune such rules | 권장 |
+| 283 | 1장 4문단 | learned dispatching for (flexible) job shop scheduling → learned dispatching policies for … (2곳) | 권장 |
+| 284 | 1장 6문단 | can reduce weighted truck and vessel time below → can reduce the weighted cost below | 권장, 국문 "가중 시간을" → "가중 비용을" |
+| 285 | 1장 6문단 | to imitate the best, SPT, and improve it → to imitate SPT, the best of them, and improve it | 권장 |
+| 286 | 1장 6문단 | and we analyze why experimentally → and we analyze the cause experimentally | 권장(국문 "그 원인을 실험으로 분석") |
+| 287 | 1장 6문단 | trades truck time against → trades off truck time against | 권장 |
+| 288 | 2.1 | External trucks and yard tractors exchange containers with the cranes in row~0 beside each bay → In row~0 beside each bay, external trucks and yard tractors exchange containers with the cranes | 권장 |
+| 289 | 2.1 | 42 yard cranes were placed → are placed | 선택 |
+| 290 | 2.2 | vessel calls with their moves and the block assignment → …moves, and the block assignment | 권장 |
+| 291 | 2.2 | Evaluation covers days 3--30 of each scenario, the 28 evaluation days. → Days 3--30 of each scenario are the 28 evaluation days. | 권장 |
+| 292 | 2.2 | were assumed because hourly volumes are not published → are assumed because hourly volumes are unpublished | 권장(긍정형) |
+| 293 | 2.3 | ends before the exit travel → ends before exit travel | 선택 |
+| 294 | 2.3 | receives the weight of 67 → receives a time weight of 67 | 권장(시간 가중치 용어 통일) |
+| 295 | 2.3 | KRW 2.66 million, KRW 40,000 → KRW~2.66, KRW~40,000 | 권장(줄바꿈 방지) |
+| 296 | 2.4 | nearest job first → nearest job | 권장(서론, 표 2와 같게) |
+| 297 | 3.1 | follow one fixed order → follow a fixed order | 권장 |
+| 298 | 3.2 | Three of its properties → Three properties of the method | 권장 |
+| 299 | 3.3 | so that scores do not depend on input order → so that scores are invariant to input order | 권장(긍정형) |
+| 300 | 3.3 | Following ReSched, jobs → As in ReSched, jobs | 권장 |
+| 301 | 3.3 | Each pair has ten features, such as …, embedded in 32 dimensions, → The ten features of each pair, such as …, are embedded in 32 dimensions, | 권장 |
+| 302 | 3.3 | each attention is followed by → each attention block is followed by | 권장 |
+| 303 | 3.3 | of SPT's choice over 336,184 SPT decisions → of SPT's choices over 336,184 decisions | 권장 |
+| 304 | 3.4 | are added and subtracted to form → are added to and subtracted from \(\theta\) to form | 권장 |
+| 305 | 3.4 | As fixed in advance, … and only recorded the validation costs. → As specified in advance, … and recorded the validation costs for reference only. | 권장 |
+| 306 | 3.4 | that SPT did not complete was excluded by a rule set in advance → that SPT left incomplete was excluded under a rule fixed in advance | **필수**("a rule set"이 한 낱말로 읽힘) |
+| 307 | 3.5 | we trained two policy-gradient methods that → we trained policies with two policy-gradient methods that | 권장 |
+| 308 | 3.5 | applies the same value through → applies the same standardized cost through | 권장 |
+| 309 | 3.5 | tables and figures mark them → tables and figures label these runs | 권장 |
+| 310 | 3.6 | completed without a stop condition → completed without triggering the stop condition | **필수** |
+| 311 | 3.6 | The registered measurement days → The pre-registered measurement days | 권장 |
+| 312 | 3.6 | the registered verdict → the pre-registered verdict | 권장 |
+| 313 | 3.6 | caps truck time at 24~h and vessel time at 72~h → caps truck turn time at 24~h and vessel handling time at 72~h | **필수**(truck time은 방문 평균으로 정의, 상한은 방문별) |
+| 314 | 4.2 | In C, the truck time under sampling → In C, truck time under sampling | 선택 |
+| 315 | 4.2 | and the vessel cap only to one GRPO call → and the vessel cap to only one call under GRPO | 권장 |
+| 316 | 4.2 | With each scenario as one paired observation → With each scenario treated as one paired observation | 권장 |
+| 317 | 4.2 | reflects variation across scenarios only, not across training runs → reflects variation across scenarios for one training run | 권장(긍정형) |
+| 318 | 4.2 | the savings above are savings relative to → the savings above are relative to | 권장 |
+| 319 | 4.3 | whereas GSPO and GRPO stayed near the cost of → whereas those of GRPO and GSPO stayed near that of | 권장 |
+| 320 | 4.4 | The gap, however, also lies in the direction: → The update direction, however, also matters: | 권장 |
+| 321 | 4.4 | (mean cosine → (mean cosine similarity | 권장 |
+| 322 | 4.4 | By our estimate from generations 0--3, its gradient estimate → By our calculation from generations 0--3, its gradient estimate | 권장(estimate 반복) |
+| 323 | 4.5 | The trained policy changes its priority with the truck queue. → The trained policy adjusted its priorities to the truck queue. | 권장(결과는 과거형) |
+| 324 | 4.5 | whereas SPT's share → whereas SPT's vessel-job share | 권장 |
+| 325 | 4.5 | by scheduled start day and averaging → by scheduled start day, and averaging | 선택 |
+| 326 | 4.5 | In Eq.~(3), small savings → In (3), small savings | 선택 |
+| 327 | 4.5, 그림 8 | about three times the training weight → about three times the time weight used in training; 그림 8 표시 "Training weight 67" → "Time weight 67" | **필수**(신경망 가중치로 오해), 국문 "학습에 쓴 가중치" → "학습에 쓴 시간 가중치", 그림 8 "학습 가중치 67" → "시간 가중치 67"(두 판 그림 다시 빌드) |
+| 328 | 5장 1문단 | In three further scenarios with the same … → In three of these scenarios (E--G), with the same … | **필수**(E~G는 일곱 시나리오에 포함), 국문 "비교한 추가 시나리오 세 곳에서" → "이 중 같은 초기 정책과 학습 예산으로 비교한 세 곳(E~G)에서" |
+| 329 | 5장 1문단 | The savings concentrated on days → The savings were concentrated on days | 권장 |
+| 330 | 5장 2문단 | one network, a final cost, greedy → one network, a final-cost signal, greedy | 권장 |
+| 331 | 5장 3문단 | D--G are inputs in which the planned peak inventory → In scenarios D--G, the planned peak inventory | 권장 |
+| 332 | 5장 3문단 | crane speeds or of retraining → crane speeds, or of retraining | 선택 |
+| 333 | 표 1 | Vessel arrivals per day, S/M/L → Vessel calls per day, S/M/L | **필수**(본문은 모두 vessel calls) |
+| 334 | 표 5 | Cost vs.\ SPT, ES sampled → Cost change vs.\ SPT, ES sampled | 선택 |
+| 335 | 2.3 | This weight was fixed → This time weight was fixed | 권장(294, 327과 함께) |
+| 336 | 2.3 | decisions with at least two candidates → decisions with at least two feasible pairs | 권장(candidate는 3장의 후보 정책) |
+| 337 | 그림 4(영문) | Feasible crane--job pairs → Feasible job--crane pairs | 권장(본문, 국문 그림과 같은 순서) |
+| 338 | 4.2 | the four further scenarios → the four more scenarios | 선택(3.6절과 같게) |
+| 339 | 3.3 | handling time (입력 특징) → container handling time | 선택(vessel handling time과 구별) |
+| 340 | 2.2 | by planned block volumes → by planned moves per block | 선택(volume은 일일 트럭 물량에만) |
+
+- 검토자가 짚었지만 고치지 않을 것: 반입을 서론에서 "deliveries"로 썼다는 지적은 현재 원고에 해당 낱말이 없어 해당 없음. 연속 쉼표는 지금처럼 생략하고 뜻이 헷갈리는 곳(290, 332)에만 둔다. 표 4와 그림 6의 GSPO, GRPO 순서는 그대로 둔다.
