@@ -2,7 +2,7 @@
 
 - 상위: [cq 명세](YR-332-cq-paper-strengthening.md) · 이전: [수정 목록 25](YR-332-cq-fix-list-25.md)
 - 사용자 지시(2026-12-21): 그림 6을 보여 주며 "일부 그림을 보면, 다른 그림이랑 다르게 컬러로 되어있고 표현방식이 다른거같은데.. 점검해서 어떻게 수정할지 알려줄래?", "지금 논문 표현에 보면.. 영어논문에 맞는 표현인지,, 일반적인 기술적 용어로 사용된건지... 점검해서 알려줄래?"
-- 검토 요청이므로 제안만 기록하였다. 346~350은 같은 날 승인되어 반영하였다(아래 '반영 결과'). 351~은 제안으로 남는다.
+- 검토 요청이므로 제안만 기록하였다. 346~350은 같은 날 승인되어 반영하였다(아래 '반영 결과'). 351~366과 수정 목록 25의 345도 같은 날 "응 모두 반영해줘"로 승인되어 반영하였다(맨 아래 '351~366, 345 반영 결과').
 
 ## 346~350 그림 표현 점검 (제안)
 
@@ -68,3 +68,22 @@
 - 그대로 두어도 되는 말: vessel handling time, truck turn time(끝점을 식 (1)과 그림 3에서 밝힘), time weight와 break-even time weight(2.3절에서 정의), held-out, replication study와 failed replication, planned moves, gross quay crane rate, volume level, job–crane pair, greedy와 sampled selection, rollout, credit assignment, probability-ratio clipping range, search gradient, rank utilities, mirrored pairs, common random numbers, perturbation size(177번에서 정함), imitation policy, yard tractor, external truck, relocation, paired-t, Wilcoxon signed-rank test.
 - ES†, GRPO†, GSPO†의 †는 표에서 각주 표시로도 쓰이지만 3.5절 본문에서 뜻을 밝히므로 쓸 수 있다. 제목의 'A Study on'은 군더더기로 보는 문체 지침이 있으나 사용자가 12/20에 정한 제목이라 제안하지 않는다.
 - 반영 범위: 351, 353, 356, 357, 360~366은 영문만, 359는 국문만, 352, 354, 355, 358은 두 판을 함께 고친다. 352와 355는 원고 여러 곳이 바뀌므로 승인 때 방식을 정한다.
+
+## 351~366, 345 반영 결과
+
+사용자 승인(2026-12-21): 351~366과 345를 묻는 보고에 "응 모두 반영해줘". 방식을 정할 두 곳은 제안의 기본안으로 하였다. 352는 한 번 정의(최소안), 355는 저장소에서 외부 등록처(OSF 등) 기록을 찾지 못해 pre-specified다(저장소의 `registration.json`, `registry.json`은 내부 기록).
+
+- **351**: 1장 "truck drop-offs and pickups".
+- **352**: 서론 진화 전략 문장 뒤에 정의 한 문장을 두 판에 넣었다. 영문 "Here, a schedule is the set of truck visits, vessel calls and initial yard inventory of a given period, which a policy serves until all work is finished.", 국문 "여기서 일정은 정해진 기간의 트럭 방문, 본선 기항, 초기 야드 재고이며, 정책은 모든 작업이 끝날 때까지 이를 처리한다."
+- **353**: 3.5절 "effect of the optimization method", 3.6절 "the optimization methods were compared", 표 6 캡션 "optimization-method comparison scenarios", 5장 "comparison of optimization methods", 그림 6 "Optimization-method comparison". 남은 optimizer는 그림 원본 파일 이름뿐이다.
+- **354**: 그림 5 첫 행 이름 "Exploration in"(국문 '탐험 위치'). 영문은 이 말(40pt)이 칸에 닿아 행 이름 칸을 35→40pt로 넓히고 GRPO† 칸을 46→44pt(가장 긴 'Per-decision' 43.9pt)로 줄여 칸 위치를 다시 잡았다(폭 214.6→217.0pt).
+- **355**: 영문 pre-registered 9곳과 그림 6, 8을 pre-specified로, 국문 '사전 등록' 8곳과 그림 6, 8을 '사전에 정한'으로 바꾸었다. 문장이 어색한 곳은 기준을 밝혔다: 1장 "three of them with a pre-specified criterion"(국문 '판정 기준을 사전에 정한 세 곳'), 3.6절 "the verdict under the pre-specified criterion"(국문 '사전에 정한 기준의 판정'), 4.2절 "Only A--C had a pre-specified criterion"(국문 '판정 기준을 사전에 정한 시나리오는 A~C뿐이다').
+- **356**: "(E--G); their pre-specified evaluation caps each truck turn time at 24 h and each vessel handling time at 72 h".
+- **357**: 5장 세 곳 "outside the scope of this study"(국문 '이번 검증 범위 밖' 그대로).
+- **358**: 그림 7 가로축과 캡션 "Training iteration"(국문 '학습 반복', 캡션 '학습 반복별 검증 비용'), 4.1절 "every four iterations", "over the iterations", 4.3절 "over the iterations"(국문 '4회 반복마다', '반복할수록'). 진화 전략만 말하는 곳(16세대 정책, 0~3세대, 세대당 롤아웃 96회)은 generation/세대 그대로다. 3.5절이 "반복 하나 = 진화 전략의 한 세대와 같은 96회 롤아웃"을 밝힌다.
+- **359**: 국문 그림 8 캡션과 소제목, 4.5절 두 곳, 5장 한 곳의 '시간가치'를 '시간 가중치'로 바꾸었다(그림 8 폭 208.6→213.2pt).
+- **360~366**: stopping rule(두 곳), "would become idle", "the block cost discounted with a one-hour time constant"(코드 확인: [YR-332-br](YR-332-br-one-hour-discount.md)의 '1시간 할인'은 1시간 뒤 무게 37%, 즉 e^(−t/1h)), "5,400 containers observed passing through the gate per day", "discharge and loading moves"(두 곳), "One vessel-minute is weighted as 67 truck-minutes. This time weight is …"(용어 정의 유지), "was effective", "The number of planned moves was below", "within mirrored pairs", "a variant of the main evolution-strategy run". 초록 문장은 국문판 1쪽 영문 초록에도 같게 고쳤다(1,097자).
+- **345**: [13] 제목 링크를 https://openreview.net/forum?id=Hyg1G2AqtQ 로 바꾸었다(영문 bib, 국문 참고문헌 링크). ICLR 2019 공식 포스터 페이지와 mlanthology가 같은 주소를 준다. 지면 글자는 그대로다.
+- **검증(영문)**: 13쪽, 넘침 0, underfull 78(이전 79). 서론이 몇 줄 늘어 그림 2, 6~10과 표 4~7의 자리가 조금 옮겨졌으나 모두 처음 언급한 쪽이나 그다음 쪽에 있고, 마지막 쪽 왼쪽 단이 349→413pt까지 찬다. 원고에 pre-registered, optimizer, tested range, stop condition이 남지 않았다. 원본 묶음 20개를 따로 풀어 빌드하면 13쪽 글자가 저장소 PDF와 같다. PDF의 [13] 링크가 OpenReview다.
+- **검증(국문)**: Word 출력 13쪽, 그림 10개와 표 7개의 캡션이 이전과 같은 쪽, 같은 단, 같은 높이이고 11~13쪽 단 채움도 같다(서론 정의 문장은 2쪽 오른쪽 단 아래 빈칸에 들어감). 스키마 검증 384→384 통과, 가운뎃점 0, 1쪽 핵심어 그대로. 원고에 '등록', '시간가치', '세대별', '세대마다'가 남지 않았다. 단어 간격 점검에서 새로 걸린 줄은 7쪽 "합산한 SPT 대비 비용 변화율을 4회 반복마다" 하나로, 쪽 이미지에서 윗줄과 같은 간격이라(영문 글자 묶음을 단어로 못 읽은 탓) 두었고, 9쪽 줄 하나는 '반복할수록'으로 줄어 풀렸다.
+- 저장소의 국문 그림 PDF 4개(optimizer-comparison, evaluation-design, method-validation, held-out-summary)도 새 원본으로 바꾸었다. 하네스 규칙의 용어 목록에 사전에 정한 / pre-specified, 최적화 방법 / optimization method, 학습 반복 / iteration, 일정 / schedule, 반입 / drop-off를 더했다.

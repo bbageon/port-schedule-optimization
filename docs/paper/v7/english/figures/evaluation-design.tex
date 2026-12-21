@@ -14,12 +14,12 @@
 \node[stage] (b1) at (0,0) {\stagerow{\textbf{\langlabel{Development scenario}{개발 시나리오}}}
   {\langlabel{SPT, other classical rules, PPO, imitation policy, ES, ES~replication, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}%
              {SPT, 다른 고전 규칙, PPO, 모방 정책, ES, ES 재현 실행, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}}};
-\node[stage] (b2) at ([yshift=-.5cm]b1.south west) {\stagerow{\textbf{\langlabel{Pre-registered test}{사전 등록 시험}}\newline \langlabel{scenarios A, B, C}{시나리오 A, B, C}}
+\node[stage] (b2) at ([yshift=-.5cm]b1.south west) {\stagerow{\textbf{\langlabel{Pre-specified test}{사전에 정한 시험}}\newline \langlabel{scenarios A, B, C}{시나리오 A, B, C}}
   {\langlabel{SPT, other classical rules, imitation policy, ES (greedy and sampled)}%
              {SPT, 다른 고전 규칙, 모방 정책, ES(탐욕적 선택, 확률적 선택)}}};
 \node[stage] (b3) at ([yshift=-.95cm]b2.south west) {\stagerow{\textbf{\langlabel{Replication study}{재현 실험}}\newline \langlabel{scenario D}{시나리오 D}}
   {\langlabel{SPT, ES, ES replication}{SPT, ES, ES 재현 실행}}};
-\node[stage] (b4) at ([yshift=-.95cm]b3.south west) {\stagerow{\textbf{\langlabel{Optimizer comparison}{최적화 방법 비교}}\newline \langlabel{scenarios E, F, G}{시나리오 E, F, G}}
+\node[stage] (b4) at ([yshift=-.95cm]b3.south west) {\stagerow{\textbf{\langlabel{Optimization-method comparison}{최적화 방법 비교}}\newline \langlabel{scenarios E, F, G}{시나리오 E, F, G}}
   {\langlabel{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}}};
 % flow between stages
 \foreach \a/\b in {b1/b2,b2/b3,b3/b4}
@@ -28,7 +28,7 @@
 \draw[flowarrow] ([xshift=1.2cm,yshift=-.475cm]b2.south west)--++(.35,0)
   node[flownote,anchor=west,xshift=2pt] {\langlabel{2 of 3 held-out scenarios dropped: plans over block capacity, no policy finished}%
                                                      {따로 둔 3곳 중 2곳 제외: 블록 용량 초과 계획, 모든 정책 미완료}};
-% optimizer comparison: scenarios screened before any run
+% optimization-method comparison: scenarios screened before any run
 \node[flownote] at ([xshift=1.45cm,yshift=-.475cm]b3.south west) {\langlabel{Screened before runs: every block's planned peak inventory $\le$ 90\% of capacity; first three that passed}%
                                                      {실행 전 선별: 모든 블록의 계획 최대 재고 $\le$ 용량의 90\%, 통과한 첫 세 곳}};
 \end{tikzpicture}

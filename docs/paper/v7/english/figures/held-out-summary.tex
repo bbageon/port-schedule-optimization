@@ -22,7 +22,7 @@
   \fill[black!9] (-3,-3.2) rectangle (3,3.2); \draw[esmain,dashed,line width=.7bp] (0,-3.2)--(0,3.2);
   \node[anchor=west] at (6,0) {\langlabel{ES mean and 95\% confidence interval}{ES 평균과 95\% 신뢰구간}};
 \end{scope}
-\node[anchor=west] at (17,22) {\langlabel{Bold: pre-registered scenarios}{굵은 글자: 사전 등록 시나리오}};
+\node[anchor=west] at (17,22) {\langlabel{Bold: pre-specified scenarios}{굵은 글자: 사전에 정한 시나리오}};
 % panel frames, grid and reference lines
 \fill[black!9] ({\xa{-6.7526}},6) rectangle ({\xa{-5.3805}},-72);
 \foreach \v in {-8,-6,-4,-2}{\draw[black!19,line width=.45bp] ({\xa{\v}},6)--({\xa{\v}},-72);}
@@ -35,7 +35,7 @@
 \foreach \v in {0,200,400,600}{\draw[black!60] ({\xb{\v}},-72)--++(0,-2.5); \node[tick,anchor=north] at ({\xb{\v}},-77) {\v};}
 \draw[black!60,line width=.6bp] ({\xb{67}},6)--({\xb{67}},-72);
 \node[tick,anchor=south] at ({\xb{67}},8) {\langlabel{Time weight 67}{시간 가중치 67}};
-% rows: scenario labels (A-C bold: pre-registered), ES in all rows
+% rows: scenario labels (A-C bold: pre-specified), ES in all rows
 \foreach \s/\r/\es/\be in {A/0/-7.0913/398.951,B/1/-4.8562/364.752,C/2/-6.0761/208.178,D/3/-6.2042/290.188,
                             E/4/-5.4272/209.220,F/5/-6.6592/585.368,G/6/-6.1517/363.069}{
   \pgfmathsetmacro{\yy}{-11*\r}
@@ -49,5 +49,5 @@
   \fill[gspo] ({\xa{\gs}},\yy+2.2+2.6)--({\xa{\gs}+2.6},\yy+2.2-1.6)--({\xa{\gs}-2.6},\yy+2.2-1.6)--cycle;
   \fill[grpo] ({\xa{\gr}},\yy-2.2+2.8)--({\xa{\gr}+2.6},\yy-2.2)--({\xa{\gr}},\yy-2.2-2.8)--({\xa{\gr}-2.6},\yy-2.2)--cycle;}
 \node[subcap] at ({\xa{-3.5}},-89) {\langlabel{(a) Cost change from SPT (\%)}{(a) SPT 대비 비용 변화율 (\%)}};
-\node[subcap] at ({\xb{300}},-89) {\langlabel{(b) Break-even\\time weight\\(truck min/vessel min)}{(b) 손익분기 시간가치\\(트럭 분/본선 분)}};
+\node[subcap] at ({\xb{300}},-89) {\langlabel{(b) Break-even\\time weight\\(truck min/vessel min)}{(b) 손익분기 시간 가중치\\(트럭 분/본선 분)}};
 \end{tikzpicture}
