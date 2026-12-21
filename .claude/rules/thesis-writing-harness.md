@@ -12,6 +12,7 @@ paths:
   - 영문: `docs/paper/v7/english/manuscript.tex`, `docs/paper/v7/english/references.bib`, `docs/paper/v7/english/figures/`. 출력은 `docs/paper/v7/english/A Study on Evolution-Strategy-Based Policy Learning for Job Prioritization of Container Terminal Yard Cranes.pdf`, 투고용 원본 묶음은 `docs/paper/v7/A Study on Evolution-Strategy-Based Policy Learning for Job Prioritization of Container Terminal Yard Cranes.zip`이다.
   - 최신본 안내: `.claude/docs/dashboard-task-specs/YR-332-cq-paper-strengthening.md`(판마다 바뀐 내용과 검증), `.claude/docs/dashboard-task-specs/YR-332-cq-fix-list.md`(수정 목록).
   - **파일 이름은 논문 제목**이다(사용자 지시 2026-12-21). 국문 Word와 PDF는 국문 제목, 영문 PDF와 투고용 원본 묶음은 영문 제목으로 짓는다. 제목이 바뀌면 파일 이름도 함께 바꾼다. 묶음 안의 LaTeX 본 파일만 `manuscript.tex`로 둔다(공백 있는 이름은 LaTeX 빌드와 투고 시스템에서 깨질 수 있음). 빌드가 만든 `manuscript.pdf`는 제목 이름으로 복사한다. [수정 목록 24](../docs/dashboard-task-specs/YR-332-cq-fix-list-24.md)
+  - **투고 시스템에 올리는 사본**은 학회 규정(파일 이름은 영문자, 숫자, 하이픈만, 저자 정보 없음)에 맞춰 `docs/paper/v7/submission/ES-Yard-Crane-Job-Prioritization.pdf`와 `.zip`으로 둔다. 영문 PDF나 원본 묶음을 다시 만들면 이 두 사본도 같은 바이트로 바꾼다. 영문 tex의 `\pdfsuppressptexinfo=-1`은 PDF에 내 컴퓨터의 파일 경로(사용자 이름)가 남지 않게 한다. [수정 목록 26](../docs/dashboard-task-specs/YR-332-cq-fix-list-26.md) 368
   - `docs/paper/v7/manuscript.docx`·`.md`·`.pdf`는 2026-12-02 첫 판이며 편집 원본이 아니다.
 - 제출 양식·작성 지침
   - 영문: J-KICS 공식 LaTeX 양식 2026/10/08판. `docs/paper/v7/english/JKICS.cls`가 공식 파일과 같다. 대조 기록은 `.claude/docs/dashboard-task-specs/YR-332-du-official-latex-template.md`, 공식 예시와 다른 표기(T1~T5)는 `.claude/docs/dashboard-task-specs/YR-332-cq-restructure-plan.md` 1절에 있다.

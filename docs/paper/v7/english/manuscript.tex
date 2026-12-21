@@ -2,6 +2,8 @@
 % Compile with pdfLaTeX, Biber, then pdfLaTeX twice, or run latexmk with the template's latexmkrc.
 % Use [review] for an anonymous, separate title/abstract page.
 \documentclass[review]{JKICS}
+% keep local file paths (PTEX.FileName of included PDFs) out of the anonymous submission PDF
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
 \usepackage{amsmath,array,booktabs}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,plotmarks}
