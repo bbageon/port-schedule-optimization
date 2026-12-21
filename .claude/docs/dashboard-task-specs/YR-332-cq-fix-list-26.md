@@ -98,3 +98,11 @@
   - `main.tex` 주석: "IF IT HASN'T BEEN ACCEPTED FOR PUBLICATION, YOU MUST COMMENT THIS PART FOR DOUBLE BLIND REVIEW"(저자, 소속, 사사). 게재 확정 전에는 이중 익명 심사본으로 낸다.
   - 국문판도 1쪽이 제목과 국영문 초록, 키워드 쪽이고 본문은 2쪽부터다. 국문은 초록 두 개와 키워드 두 줄이 들어가 1쪽이 차 보이고, 영문은 초록 하나라 아래가 빈다.
 - **367 (제안)**: 심사 투고본은 공식 `main.tex`대로 `[review]`를 유지하고, 게재 확정본에서 옵션을 빼고 저자 정보를 넣는다(그때 영문 12쪽). 원고는 고치지 않았다.
+
+## 368 영문 초록 길이와 투고 파일 이름 (질문 답변, 제안)
+
+- 사용자 질문(12/21): "아니면 추상이 조금 더 길어야하나..? 해당학회의 영문 논문이 어떻게 되어있는지 확인하고 수정해줄래?"
+- 투고 규정([Submission and Publication](https://journal.kics.or.kr/static/submission)): "A Korean abstract with maximum 600 words or an English abstract with maximum 200 words", "The paper file name must be composed of English alphabet, numerals, or hyphen, and must not include author information. (A correct example: 20390212.pdf or ATM.hwp)". 쪽수 상한은 없고 게재료가 쪽당으로 붙는다.
+- 게재 논문: 학회 디지털 도서관(engjournal.kics.or.kr)의 2026년 51권 9~11호 51편을 읽어, 본문 전문에 한글이 거의 없는 영문 논문 17편을 골랐다. 영문 초록은 중앙값 166단어(65~212), 쪽수는 중앙값 11쪽(5~17)이다. 국문 논문 34편의 영문 초록은 중앙값 136단어다.
+- 판정: 우리 영문 초록은 168단어로 영문 논문의 중앙값과 같고 상한 200단어 안이다. 늘릴 근거가 없어 초록은 고치지 않았다. 1쪽 아래 여백은 초록 길이가 아니라 심사용 옵션 때문이다(367). 200단어로 늘려도 3줄쯤 늘 뿐 여백은 남는다.
+- **368 (제안, 필수)**: 투고 시스템에 올리는 파일 이름이 규정(영문자, 숫자, 하이픈만, 저자 정보 없음)에 어긋난다. 지금 이름은 공백(영문)과 한글(국문)을 쓴다. 저장소의 제목 이름 규칙(사용자 지시 12/21)은 두고, 올릴 때만 규정에 맞춘 사본(예: `ES-Yard-Crane-Job-Prioritization.pdf`, 원본 묶음 `.zip`도 같은 꼴)을 만드는 안을 제안한다. 원고와 파일은 바꾸지 않았다.
