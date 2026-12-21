@@ -10,7 +10,7 @@
 
 ## 이전 국·영문 원고 · 2026-12-04
 
-- [국문 Word](../../../docs/paper/v7/korean/manuscript.docx) · [국문 PDF](../../../docs/paper/v7/korean/manuscript.pdf) · [영문 PDF](../../../docs/paper/v7/english/manuscript.pdf) · [영문 소스 묶음](../../../docs/paper/v7/jkics-english-source.zip). 기존 J-KICS 국·영문 양식으로 각각 7쪽, 본문 4절, 그림 9개, 표 4개, 번호 수식 7개, 문헌 19건.
+- [국문 Word](<../../../docs/paper/v7/korean/컨테이너 터미널 야드크레인의 작업 우선순위 결정을 위한 진화 전략 기반 정책 학습 연구.docx>) · [국문 PDF](<../../../docs/paper/v7/korean/컨테이너 터미널 야드크레인의 작업 우선순위 결정을 위한 진화 전략 기반 정책 학습 연구.pdf>) · [영문 PDF](<../../../docs/paper/v7/english/A Study on Evolution-Strategy-Based Policy Learning for Job Prioritization of Container Terminal Yard Cranes.pdf>) · [영문 소스 묶음](<../../../docs/paper/v7/A Study on Evolution-Strategy-Based Policy Learning for Job Prioritization of Container Terminal Yard Cranes.zip>). 기존 J-KICS 국·영문 양식으로 각각 7쪽, 본문 4절, 그림 9개, 표 4개, 번호 수식 7개, 문헌 19건.
 - Ⅰ 서론의 도입부는 수평형 터미널의 육·해측 작업 수요와 크레인 공유, 트럭 체류와 본선 작업시간에 지연이 반영되는 경로, 평가 지표 순으로 서술한다. 개별 작업 사례의 시간순 나열을 두 문단의 연구 배경과 평가 근거로 대체하였다. 방문당·척당 평균시간의 비교와 총 소요시간을 이용한 가중 비용 산정을 구분한다.
 - Ⅱ 실험 환경과 정책 학습은 합성 수요, 측정 단위, 가중 비용, 규칙 가이드 사전학습, 진화 전략 및 두 실험의 판정 기준을 정의한다. Ⅲ은 일곱 규칙과 다섯 초기 신경망 설정의 선별 결과, 가이드 사전학습과 추가 학습, 미사용 시험 월, 작업 유형·물량별 차이, 후속 동시 단축 결과 순이다. Ⅳ는 연구 기여와 검증 범위를 요약한다.
 - Ⅱ.1은 시간대별 도착 확률과 대기열, 수요 증가 실험을 구분해 인용한다. 본문에서 일중 도착 비중을 고정한 이유를 설명하고, 표 1에 다섯 물량과 정규 성분의 중심 시각을 명시한다. 그림 2(a)의 24개 시간 구간은 시험 A월 가상 일정에서 각 물량이 처음 나타난 날짜의 게이트 진입 건수다. 3,500건은 1일차, 7,500건은 4일차, 15,000건은 2일차다.
