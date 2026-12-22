@@ -2,11 +2,11 @@
 
 2026-12-22 | [논문 보강 작업 명세](YR-332-cq-paper-strengthening.md) | [앞선 제안 346~368](YR-332-cq-fix-list-26.md) | [검토한 영문 PDF](<../../../docs/paper/v7/english/A Study on Evolution-Strategy-Based Policy Learning for Job Prioritization of Container Terminal Yard Cranes.pdf>)
 
-**판정**　학술 영어의 기본 문체와 그림 양식은 적절하다. 명백한 철자 오류나 문장이 성립하지 않는 곳은 발견하지 못했다. 먼저 고칠 곳은 어떤 대상을 비교했고 무엇을 실제로 측정했는지에 관한 7건이다. 나머지 16건은 표현과 가독성 개선안이다. 전부 제안 단계이며 원고와 투고 파일은 그대로 두었다.
+**판정**　학술 영어의 기본 문체와 그림 양식은 적절하다. 명백한 철자 오류나 문장이 성립하지 않는 곳은 발견하지 못했다. 먼저 고칠 곳은 어떤 대상을 비교했고 무엇을 실제로 측정했는지에 관한 7건이다. 나머지 16건은 표현과 가독성 개선안이다. 점검 뒤 사용자 승인으로 23건을 두 판과 투고 파일에 모두 반영했다. 반영 결과는 아래에 기록했다.
 
-- 쪽수는 영문 PDF, 줄 번호는 [영문 편집 원본](../../../docs/paper/v7/english/manuscript.tex) 기준이다. 원문을 인용한 부분은 검색할 수 있게 짧게 남겼다.
+- 아래 쪽수와 줄 번호는 수정 전 영문 심사본과 [영문 편집 원본](../../../docs/paper/v7/english/manuscript.tex) 기준이다. 원문을 인용한 부분은 검색할 수 있게 짧게 남겼다.
 - SPT는 예상 처리시간이 가장 짧은 작업을 먼저 고르는 규칙이다. ES는 진화 전략으로 학습한 주 정책이다. ES†는 본선 여유시간 입력을 바꿔 두 정책 경사 방법(GRPO, GSPO)과 비교한 별도 실행이다. †가 붙은 세 실행은 출발 정책을 공유한다.
-- 롤아웃은 정책을 주어진 일정에 따라 한 번 실행하는 것이다. 섭동은 신경망 가중치를 조금 바꿔 다른 정책을 만드는 것이다. 아래의 우선 수정은 국문판의 같은 설명도 함께 확인할 대상이다.
+- 롤아웃은 정책을 주어진 일정에 따라 한 번 실행하는 것이다. 섭동은 신경망 가중치를 조금 바꿔 다른 정책을 만드는 것이다. 우선 수정 7건의 국문 설명도 함께 대조했다.
 
 ## 투고 전 우선 수정 7건
 
@@ -78,7 +78,7 @@
 
 > At container terminals, yard crane dispatch decisions can affect queues for hours, making individual effects difficult to isolate. Our Transformer scores job–crane pairs and initially imitates the shortest-processing-time (SPT) rule. We then optimize the policy using an evolution strategy that ranks perturbed policies by the weighted cost of truck and vessel time on shared schedules. We tested the policy in seven synthetic scenarios informed by peak periods and traffic volumes at Korean terminals. Relative to SPT, the best of seven classical rules in the development scenario, the policy reduced weighted cost by 6.07% on average. Mean truck turn time from gate entry to completion of the last yard job fell by 11.2 min per visit, while mean vessel handling time rose by 1.25 h per call. In three of these scenarios, we compared methods using the same initial policy, training schedules and rollout budget. A variant of the evolution strategy reduced weighted cost by 5.31–6.05% relative to SPT, compared with a maximum reduction of 1.49% for the two policy-gradient methods (GRPO and GSPO).
 
-공백 기준 173단어다. 기존 초록은 168단어다. 이 예시를 국문판 첫 쪽에 넣을 때의 줄 수는 아직 확인하지 않았다.
+공백 기준 173단어다. 기존 초록은 168단어다. 국문판 첫 쪽에서 한글 초록과 이 영문 초록이 각각 10줄로 들어가며 핵심어까지 한 쪽에 맞는다.
 
 ## 그림과 표 권장안 7건
 
@@ -98,3 +98,19 @@
 - 본문과 그림 10개, 표 7개, 수식 5개의 번호 및 참조, 인용 37개와 [서지 파일](../../../docs/paper/v7/english/references.bib)의 연결을 확인했다. 철자 검사에서 나온 고유명사와 전문용어, 편집 명령과 줄 끝 분철은 원문을 보고 구별했다. 인용 문헌 37편의 주장과 원문 전체를 다시 대조한 검토는 아니다.
 - [수치 파일](../../../docs/paper/v7/es-manuscript-numbers.json)에서 7개 시나리오의 평균 변화, 표 2와 표 4~7의 결과, 그림 7~10의 표시값을 대조했다. 가중 비용 −6.07%, 트럭 방문당 −11.2분, 본선 기항당 +1.25시간이 맞다. E–G에 시간 상한을 적용한 집계이며 7개 모두에서 트럭 시간은 줄고 본선 시간은 늘었다. 5.31~6.05%는 ES†의 절감률이다. 두 정책 경사 방법의 최대 절감률은 1.49%이고 GRPO†는 G에서 비용이 0.24% 증가했다. 따라서 두 방법 모두 매번 비용을 절감했다고 쓰지 않는다.
 - 제목의 “A Study on”은 기존에 확정한 형식으로 유지할 수 있다. 다만 “Job Prioritization of Container Terminal Yard Cranes”는 우선순위를 매기는 대상이 크레인으로도 읽힐 수 있다. 추후 제목 자체를 다듬는다면 “Learning to Prioritize Yard Crane Jobs at Container Terminals Using an Evolution Strategy”가 더 직접적이다. “yard crane dispatching”, “job–crane pair”, “weighted cost”, “vessel handling time”, “evolution strategy”, “greedy selection”, “rollout”도 현재 맥락에 적합하다. 주요 보완점은 측정 범위, 기준 정책, 결과의 해석이다.
+
+## 원고 반영 결과 (2026-12-22)
+
+사용자 요청 “응 다 수정반영해주면 될꺼같아”에 따라 369~391을 모두 반영했다. 제목 변경은 목록 밖의 선택 사항이어서 확정한 제목과 파일 이름을 유지했다. 아래 쪽수는 수정 후 영문 심사본 기준이다.
+
+- **369~372, 2쪽과 5~6쪽**　섭동으로 선택이 바뀐 비율의 기준을 사전학습 정책으로 명시했다. 주 실행과 비교 실행의 여유시간 계산을 각각 설명했다. 음의 비용을 표준화하는 방향, 결정과 롤아웃 단위 확률비의 차이, 개별 완료와 학습 종료 시점 비용의 차이를 구분했다.
+- **373~375, 7~9쪽**　출구 포함 여부와 하루 차이 나는 평가 구간은 저장 기록에서 판정이 같았다고 적었다. Y17 포화는 자정 관측에 한정했다. 세 방법이 도달한 거리가 다르므로 각 방향에서 평가한 가장 먼 지점을 비교했다고 밝혔다.
+- **376~384, 초록과 본문**　주 실행의 일곱 시나리오 결과와 세 방법을 따로 비교한 세 시나리오 결과를 분리했다. 학습 조건, 시간 단위, 장비 속도, 67로 반올림한 비율과 19일 기준을 명확히 했다. 3.5절은 방법, 입력, 학습량, 앞선 정책으로 나눴다. 인과관계를 단정하던 문장과 코사인 유사도 해석을 고쳤다.
+- **385~389, 그림 3~8과 표 3~6**　완료 시점과 다음 배차 결정, 학습 신호와 재현 실험의 세 시나리오를 표시했다. 그림 7과 9의 축은 기준 대비 변화율로 적었다. 표 5는 탐욕적 선택과 확률적 선택을 두 행으로 구분했다. 그림 8(b)와 표 6에 주 실행 ES를 명시했다. 국문판에서 이전 표현이 남아 있던 표 5, 7과 그림 7의 영문 제목도 맞췄다.
+- **390~391, 그림 9와 10**　그림 9에서 가중치 이동거리 0~0.5를 확대했다. 16회 반복 후 지점과 외삽한 지점을 구분하고 실제로 평가하지 않은 ES† 구간의 선을 없앴다. 그림 10에서 두 작업 모두 가능한 때만 집계한 비율과 두 시간 변화의 기준을 밝혔다. 표 7에서 물량이 가장 많은 구간은 이틀뿐이라는 한계를 본문에 유지했다.
+
+### 결과물 검증
+
+- 국문 Word를 원본과 대조한 구조 검사를 통과했다. 문단은 384개에서 387개로 늘었고, 수식 개체와 위첨자 인용 54개, 참고문헌 37편이 유지됐다. 별도 Microsoft Open XML 검사에서도 원본과 동일한 양식 관련 경고 16건 외에 추가 지적은 없었다. Word로 PDF를 만들고 국문과 영문 각 13쪽을 화면으로 확인했다.
+- 두 원고의 영문 초록 173단어와 그림 10개 및 표 7개의 영문 제목이 일치한다. 영문 수식 5개와 표의 수치는 수정 전과 같다. 학습이나 실험을 새로 실행하지 않았다. 7개 시나리오 평균 가중 비용 절감률 6.07%와 세 시나리오에서 ES†의 절감률 5.31~6.05%는 그대로다.
+- [투고용 PDF](../../../docs/paper/v7/submission/ES-Yard-Crane-Job-Prioritization.pdf)와 [원본 묶음](../../../docs/paper/v7/submission/ES-Yard-Crane-Job-Prioritization.zip)은 각각 제목으로 저장한 파일과 바이트 단위로 같다. 묶음 안 20개 파일만 별도 폴더에 풀어 다시 조판했다. 저장된 PDF와 13쪽의 글자 및 60dpi 화면이 모두 같았다. 단 너비를 넘는 곳과 미해결 인용 또는 참조가 없고 PDF 저자 칸과 개인 작업 경로가 비어 있음을 확인했다.

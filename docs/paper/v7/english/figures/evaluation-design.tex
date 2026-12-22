@@ -1,6 +1,6 @@
 % Evaluation stages in chronological order (top to bottom), drawn as a CONSORT-style flow diagram:
 % one box per stage with its scenarios (left) and the policies run on them (right); the text beside an
-% arrow tells which scenarios were dropped or how later ones were screened (Sec. 3.6).
+% last arrow shows how the scenarios for the method comparison were screened (Sec. 3.6).
 % Sources: Tables 2 and 4-6, Sec. 4.2, numbers file keys other_rules, months_abc,
 % month_d_12804801 (es_main, es_second_seed), months_efg.
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
@@ -17,18 +17,14 @@
 \node[stage] (b2) at ([yshift=-.5cm]b1.south west) {\stagerow{\textbf{\langlabel{Pre-specified test}{사전에 정한 시험}}\newline \langlabel{scenarios A, B, C}{시나리오 A, B, C}}
   {\langlabel{SPT, other classical rules, imitation policy, ES (greedy and sampled)}%
              {SPT, 다른 고전 규칙, 모방 정책, ES(탐욕적 선택, 확률적 선택)}}};
-\node[stage] (b3) at ([yshift=-.95cm]b2.south west) {\stagerow{\textbf{\langlabel{Replication study}{재현 실험}}\newline \langlabel{scenario D}{시나리오 D}}
-  {\langlabel{SPT, ES, ES replication}{SPT, ES, ES 재현 실행}}};
+\node[stage] (b3) at ([yshift=-.5cm]b2.south west) {\stagerow{\textbf{\langlabel{Replication study}{재현 실험}}\newline \langlabel{3 new scenarios}{새 시나리오 3개}}
+  {\langlabel{SPT, ES, ES replication\newline 1 completed (D)\newline 2 incomplete for all policies}{SPT, ES, ES 재현 실행\newline 1개 완료(D)\newline 2개는 모든 정책에서 미완료}}};
 \node[stage] (b4) at ([yshift=-.95cm]b3.south west) {\stagerow{\textbf{\langlabel{Optimization-method comparison}{최적화 방법 비교}}\newline \langlabel{scenarios E, F, G}{시나리오 E, F, G}}
   {\langlabel{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}{SPT, ES, ES$^\dagger$, GSPO$^\dagger$, GRPO$^\dagger$}}};
 % flow between stages
 \foreach \a/\b in {b1/b2,b2/b3,b3/b4}
   \draw[flowarrow] ([xshift=1.2cm]\a.south west)--([xshift=1.2cm]\b.north west);
-% replication: two of the three held-out scenarios dropped (CONSORT-style side branch)
-\draw[flowarrow] ([xshift=1.2cm,yshift=-.475cm]b2.south west)--++(.35,0)
-  node[flownote,anchor=west,xshift=2pt] {\langlabel{2 of 3 held-out scenarios dropped: plans over block capacity, no policy finished}%
-                                                     {따로 둔 3곳 중 2곳 제외: 블록 용량 초과 계획, 모든 정책 미완료}};
 % optimization-method comparison: scenarios screened before any run
-\node[flownote] at ([xshift=1.45cm,yshift=-.475cm]b3.south west) {\langlabel{Screened before runs: every block's planned peak inventory $\le$ 90\% of capacity; first three that passed}%
+\node[flownote] at ([xshift=1.45cm,yshift=-.475cm]b3.south west) {\langlabel{First three scenarios with planned peak inventory $\le$ 90\% of capacity in every block}%
                                                      {실행 전 선별: 모든 블록의 계획 최대 재고 $\le$ 용량의 90\%, 통과한 첫 세 곳}};
 \end{tikzpicture}

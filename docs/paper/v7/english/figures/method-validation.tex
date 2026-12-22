@@ -10,13 +10,13 @@
 \definecolor{grpo}{HTML}{6B4C9A}
 \path[use as bounding box] (0,-29) rectangle (216,110);
 \node[anchor=west] at (0,104)
-  {\langlabel{Validation cost vs.\ SPT (\%)}{SPT 대비 검증 비용 변화율 (\%)}};
+  {\langlabel{Change in validation cost from SPT (\%)}{SPT 대비 검증 비용 변화율 (\%)}};
 \begin{scope}[shift={(20,89)}]
   \foreach \y in {0,-2,-4,-6,-8,-10}{
     \draw[black!19,line width=.45bp] (0,{8.9*\y})--(128,{8.9*\y});
     \node[tick,anchor=east] at (-4,{8.9*\y}) {\snum{\y}};}
   \draw[black!60,line width=.6bp] (0,0)--(128,0);
-  \draw[black!60,line width=.5bp] (0,0)--(0,-89)--(128,-89);
+  \draw[black!60,line width=.5bp] (0,3)--(0,-89)--(128,-89);
   \foreach \x in {0,4,8,12,16}{
     \draw[black!60] ({8*\x},-89)--++(0,-2.5);
     \node[tick,anchor=north] at ({8*\x},-93) {\x};}

@@ -11,16 +11,17 @@
 \node[op] (act) at (5.87,-.68) {\langlabel{Greedy\\selection}{탐욕적\\선택}};
 \draw[flow] (state)--(score);
 \draw[flow] (score)--(act);
-\draw[flow] (act.south)--++(0,-.32) -| (state.south);
-\node[subcap] at ([yshift=-.38cm]score |- act.south) {\langlabel{(a) Yard crane dispatch}{(a) 야드크레인 배차}};
-\node[learn] (guide) at (.99,-2.65) {\langlabel{SPT\\choices}{SPT의\\선택}};
-\node[learn] (init) at (3.43,-2.65) {\langlabel{Pretrained\\weights \(\theta_0\)}{사전학습\\가중치 \(\theta_0\)}};
-\node[learn] (pairs) at (5.87,-2.65) {\langlabel{Mirrored pairs\\\(\theta\pm\sigma\epsilon_k\)}{대칭 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
-\node[learn] (roll) at (5.87,-3.93) {\langlabel{Shared training\\schedules}{공유\\학습 일정}};
-\node[learn] (rank) at (3.43,-3.93) {\langlabel{Rank by\\summed cost}{합산 비용\\기준 순위}};
-\node[learn] (update) at (.99,-3.93) {\langlabel{Updated\\weights \(\theta\)}{갱신된\\가중치 \(\theta\)}};
+\draw[flow] (act.south)--++(0,-.36) -| (state.south);
+\node[fill=white,inner xsep=3pt,inner ysep=1pt] at ([yshift=-.36cm]score |- act.south) {\langlabel{Next decision}{다음 배차 결정}};
+\node[subcap] at ([yshift=-.55cm]score |- act.south) {\langlabel{(a) Yard crane dispatch}{(a) 야드크레인 배차}};
+\node[learn] (guide) at (.99,-2.84) {\langlabel{SPT\\choices}{SPT의\\선택}};
+\node[learn] (init) at (3.43,-2.84) {\langlabel{Pretrained\\weights \(\theta_0\)}{사전학습\\가중치 \(\theta_0\)}};
+\node[learn] (pairs) at (5.87,-2.84) {\langlabel{Mirrored pairs\\\(\theta\pm\sigma\epsilon_k\)}{대칭 쌍 정책\\\(\theta\pm\sigma\epsilon_k\)}};
+\node[learn] (roll) at (5.87,-4.12) {\langlabel{Shared training\\schedules}{공유\\학습 일정}};
+\node[learn] (rank) at (3.43,-4.12) {\langlabel{Rank by\\summed cost}{합산 비용\\기준 순위}};
+\node[learn] (update) at (.99,-4.12) {\langlabel{Updated\\weights \(\theta\)}{갱신된\\가중치 \(\theta\)}};
 \draw[flow] (guide)--(init); \draw[flow] (init)--(pairs);
 \draw[flow] (pairs)--(roll); \draw[flow] (roll)--(rank); \draw[flow] (rank)--(update);
-\draw[flow] (update.south)--++(0,-.28) -| (7.12,-2.65) -- (pairs.east);
+\draw[flow] (update.south)--++(0,-.28) -| (7.12,-2.84) -- (pairs.east);
 \node[subcap] at ([yshift=-.34cm]rank |- update.south) {\langlabel{(b) Evolution-strategy training}{(b) 진화 전략 학습}};
 \end{tikzpicture}
