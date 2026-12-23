@@ -44,7 +44,7 @@ paths:
 
 ## 장·절 제목을 편집할 때
 
-장 제목은 연구 대상과 방법을 짧게 드러내고, 절 제목에는 해당 절에서 정의하거나 비교하는 대상을 쓴다. 이 원고의 국문 제목과 번호는 [승인 목차, 124번](../docs/dashboard-task-specs/YR-332-cq-fix-list-5.md)을 따른다.
+장 제목은 연구 대상과 방법을 짧게 드러내고, 절 제목에는 해당 절에서 정의하거나 비교하는 대상을 쓴다. 이 원고의 장과 절은 [승인 목차 124번](../docs/dashboard-task-specs/YR-332-cq-fix-list-5.md)을 따른다. 두 곳은 12월 18일 승인 문구를 유지한다. [3.3절](../docs/dashboard-task-specs/YR-332-cq-fix-list-15.md)은 ‘트랜스포머 정책과 모방학습’(Transformer Policy and Imitation Learning), [4.5절](../docs/dashboard-task-specs/YR-332-cq-fix-list-16.md)은 ‘배차 우선순위와 트럭 및 본선 간 상충관계’(Dispatch Priorities and the Truck–Vessel Trade-off)다.
 
 ## 표와 그림을 편집할 때
 
