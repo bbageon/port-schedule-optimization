@@ -13,8 +13,8 @@
 
 ### 393. 초록, 4.2절, 결론 — 평균을 낸 단위 (55, 319, 372행)
 
-- “평균 6.07%”는 일곱 시나리오별 변화율의 산술평균이다. 방문 수나 기항 수로 합산한 절감률로도 읽힌다. 11.2분과 1.25시간도 시나리오별 평균 시간의 차이를 다시 평균한 값이다. E~G만 시간 상한을 적용했다.
-- 국문안　“비교를 완료한 일곱 합성 시험 시나리오 모두에서 학습 정책의 가중 비용은 SPT보다 낮았다. 일곱 시나리오에 같은 비중을 두고 계산한 평균 절감률은 6.07%였다.”
+- “평균 6.07%”만으로는 시나리오별 절감률을 평균했는지, 모든 방문과 기항의 비용을 합산해 절감률을 구했는지 구분하기 어렵다. 시험 규모는 ‘7개 시험 시나리오’로 한 번만 밝힌다. 11.2분과 1.25시간도 시나리오별 평균 시간의 차이를 다시 평균한 값이다. E~G만 시간 상한을 적용했다.
+- 국문안　“7개 시험 시나리오 모두에서 학습 정책의 가중 비용은 SPT 적용 시보다 낮았다. 시나리오별 절감률의 산술평균은 6.07%였다.” 초록의 방법 문장에 국내 터미널 자료를 참고해 합성 시나리오를 구성했고, 전체 작업이 완료된 경우를 비교 대상으로 삼았다는 점을 남긴다.
 - 영문안　“The trained policy reduced weighted cost relative to SPT in all seven synthetic test scenarios with complete runs. The mean of the seven percentage reductions was 6.07%.”
 - 4.2절에서 “방문당 트럭 턴타임과 기항당 본선 작업시간의 평균 차이도 시나리오별로 구한 뒤 같은 비중으로 평균하였다”를 덧붙인다. 신뢰구간은 한 번 학습한 정책의 시나리오 간 변동을 나타낸다는 기존 설명을 유지한다.
 
@@ -111,13 +111,13 @@
 
 **초록 결과 부분**
 
-> 비교를 완료한 일곱 합성 시험 시나리오 모두에서 학습 정책의 가중 비용이 SPT보다 낮았다. 일곱 시나리오에 같은 비중을 두고 계산한 평균 절감률은 6.07%였다. 게이트 진입부터 마지막 야드 작업 완료까지의 트럭 턴타임은 방문당 평균 11.2분 줄었고 본선 작업시간은 기항당 평균 1.25시간 늘었다. 이 중 세 시나리오에서 최적화 방법을 비교하였다. 세 방법은 초기 정책과 학습 일정이 같았고, 매 반복에서 정책 갱신에 사용한 롤아웃 수도 같았다. SPT 대비 가중 비용 절감률은 진화 전략의 변형 실행에서 5.31~6.05%였고, 두 정책 경사 방법(GRPO, GSPO)의 최대 절감률은 1.49%였다.
+> 국내 터미널의 혼잡 시간대와 물량을 참고해 구성한 합성 시나리오 중 전체 작업이 완료된 경우를 분석하였다. 7개 시험 시나리오 모두에서 학습 정책의 가중 비용은 SPT 적용 시보다 낮았다. 시나리오별 절감률의 산술평균은 6.07%였다. 게이트 진입부터 마지막 야드 작업 완료까지의 트럭 턴타임은 방문당 평균 11.2분 줄었고 본선 작업시간은 기항당 평균 1.25시간 늘었다. 이 중 3개 시나리오에서 최적화 방법을 비교하였다. 세 방법은 초기 정책과 학습 일정이 같았고, 매 반복에서 정책 갱신에 사용한 롤아웃 수도 같았다. SPT 대비 가중 비용 절감률은 진화 전략의 변형 실행에서 5.31~6.05%였고, 두 정책 경사 방법(GRPO, GSPO)의 최대 절감률은 1.49%였다.
 
 > The trained policy achieved a lower weighted cost than SPT in each of the seven synthetic test scenarios with complete runs. The mean reduction in weighted cost across scenarios was 6.07%. Mean truck turn time from gate entry to completion of the last yard job fell by 11.2 min per visit, while mean vessel handling time rose by 1.25 h per call. In three of these scenarios, we compared methods using the same initial policy, training schedules and number of training rollouts per iteration. Relative to SPT, the evolution strategy variant reduced weighted cost by 5.31–6.05%. The largest reduction for either policy-gradient method (GRPO or GSPO) was 1.49%.
 
 **결론 첫 문단**
 
-> 개발 시나리오에서 가중 비용이 가장 낮은 고전 규칙인 SPT를 모방하도록 트랜스포머 정책을 사전학습한 뒤, 같은 일정에서 후보 정책을 비교하는 진화 전략으로 개선하였다. 비교를 완료한 일곱 시험 시나리오 모두에서 학습 정책은 SPT보다 트럭 턴타임을 줄였지만 본선 작업시간은 늘렸다. 본선 1분을 트럭 67분과 같은 비용으로 계산했을 때 시나리오별 가중 비용은 SPT보다 평균 6.07% 낮았다. A~C에서는 트럭 턴타임 감소분의 대부분이 반출 작업에서 나타났으며, 일일 트럭 방문량이 많은 집단에서 비용 절감률이 컸다.
+> 개발 시나리오에서 가중 비용이 가장 낮은 고전 규칙인 SPT를 모방하도록 트랜스포머 정책을 사전학습한 뒤, 같은 일정에서 후보 정책을 비교하는 진화 전략으로 개선하였다. 비교를 완료한 7개 시험 시나리오 모두에서 학습 정책을 적용했을 때 트럭 턴타임은 SPT 적용 시보다 짧았고 본선 작업시간은 길었다. 본선 1분에 트럭 67분의 가중치를 적용한 결과, SPT 대비 가중 비용 절감률의 산술평균은 6.07%였다. A~C에서는 트럭 턴타임 감소분의 대부분이 반출 작업에서 나타났으며, 일일 트럭 방문량이 많은 집단에서 비용 절감률이 컸다.
 
 > We pretrained a Transformer policy to imitate SPT, the classical rule with the lowest weighted cost in the development scenario. We then used an evolution strategy to refine the policy by comparing perturbed policies on shared schedules. In all seven test scenarios with complete runs, the main policy shortened truck turn time and increased vessel handling time. With one vessel-minute weighted as 67 truck-minutes, the mean reduction in weighted cost relative to SPT was 6.07% across scenarios. In A–C, pickups accounted for most of the reduction in truck turn time, and cost reductions were larger on days with more truck visits.
 
