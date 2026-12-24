@@ -21,8 +21,9 @@
 ### 394. 2.2절과 4.5절 — 트럭 방문과 컨테이너 개수 (111, 367, 372행)
 
 - “3,500회와 5,000회는 … 약 3,800대, … 약 5,400개와 비슷하고”는 차량 수와 컨테이너 수를 같은 단위로 읽게 한다. 관측치의 단위와 모형 설정을 분리한다.
-- 국문안　“국내 터미널에서 보고된 일일 게이트 처리량은 한 연구에서는 트럭 약 3,800대[23], 다른 연구에서는 컨테이너 약 5,400개[22]였다. 이 수치를 참고해 하루 트럭 방문 3,500회와 5,000회를 설정하고, 더 높은 세 수준에서는 혼잡 상황을 모의하였다.”
-- 영문안　“Two studies of Korean terminals reported daily gate volumes of about 3,800 trucks [23] and 5,400 containers [22], respectively. We used these figures as approximate guides for the two lowest demand levels, 3,500 and 5,000 truck visits per day.” 결과와 결론에서는 “관측 물량에 가까운 날”을 “하루 3,500회와 5,000회인 두 집단”으로 구체화한다.
+- 국문안　“Park과 Kim[23]은 국내 컨테이너 터미널의 하루 트럭 통행량을 약 3,800대로, Kim 등[22]은 하루 컨테이너 반출입량을 약 5,400개로 보고한다. 이 수치를 참고하여 표 1과 같이 실험 환경을 구성한다.”
+- 영문안　“Park and Kim [23] report a daily gate volume of about 3,800 trucks at a Korean container terminal. Kim et al. [22] report about 5,400 containers per day. We use these figures to configure the simulation environment shown in Table 1.”
+- 2.2절에서는 표 1의 방문량을 다시 나열하지 않는다. 앞 문단의 표 1 안내는 이 문장과 합치고 인용이 없는 설정값은 가정이라는 설명을 남긴다. 4.5절과 결론에서는 “관측 물량에 가까운 날”을 “일일 트럭 방문량이 가장 낮은 두 집단”으로 구체화한다.
 
 ### 395. 2.3절과 3.3절 — 두 크레인의 배차 순서 (134, 187~192행)
 
@@ -39,15 +40,15 @@
 ### 397. 초록, 3.4~3.5절, 그림 5, 결론 — 같은 실행 횟수의 범위 (55, 72, 202, 220, 372~374행)
 
 - “같은 롤아웃 횟수”, “same rollout budget”에서 같게 맞춘 것은 정책 갱신에 쓰인 표본 수다. ES와 ES†는 매 세대 세 일정에서 후보를 96회 실행하고 섭동 전 정책을 별도로 각 1회 실행했다. [순위 계산](../../../scripts/v7/es_training.py#L223)에는 후보만 들어간다. [비교용 실행](../../../scripts/v7/ship_margin_es.py#L65)도 이 절차를 쓴다.
-- 국문안　“세 방법은 반복당 96회의 롤아웃을 정책 갱신에 사용하였다. 진화 전략에서는 갱신 전 정책도 세 일정에서 한 번씩 따로 평가했으며, 후보 순위는 가중치를 바꾼 정책의 결과로만 정하였다.”
-- 영문안　“Each method used 96 rollouts per iteration to update the policy. For the evolution strategy, we also evaluated the unperturbed policy once per schedule and ranked only the perturbed candidates.” 초록에서는 “the same number of training rollouts per iteration”으로 쓴다. 표 3에서 한 반복당 갱신 횟수가 방법마다 다르기 때문이다.
+- 국문안　“세 방법은 반복당 96회의 롤아웃을 정책 갱신에 사용한다. 진화 전략에서는 갱신 전 정책을 세 일정에서 한 번씩 별도로 평가한다. 후보 순위는 가중치를 바꾼 정책의 결과만으로 정한다.”
+- 영문안　“Each method uses 96 rollouts per iteration to update the policy. For the evolution strategy, we also evaluate the unperturbed policy once per schedule and rank only the perturbed candidates.” 초록에서는 “the same number of training rollouts per iteration”으로 쓴다. 표 3에서 한 반복당 갱신 횟수가 방법마다 다르기 때문이다.
 - 근거　[주 실행](../../../outputs/reports/yr332_es_training/runs/)과 [비교용 실행](../../../outputs/reports/yr332_ship_margin_es/runs/) 모두 16세대 각각에서 후보 기록 96개와 기존 정책 기록 3개를 확인했다. 96이라는 값은 유지한다. 전체 실행 시간과 계산량이 같다는 뜻으로 확장하지 않는다.
 
 ### 398. 2.2절, 3.6절, 4.2절 — 30일 비용과 28일 판정 (95, 244~246, 302행)
 
 - “평가 대상은 … 28일”과 “30일 가중 비용”이 멀리 떨어져 있다. “중단”도 실행 도중 멈췄다는 뜻으로 읽힌다. 일별 판정과 전체 비용의 기간, 종료점을 한곳에서 구분한다.
-- 국문안　“가중 비용은 30일 전체에 대해 계산하였다. 일별 비교에서는 게이트 진입일을 기준으로 3~30일차의 28일을 분석하였다. 실행이 끝난 뒤 하루라도 일평균 트럭 턴타임이 같은 날 SPT의 세 배를 초과했는지 확인하였다.”
-- 영문안　“We calculated weighted cost over all 30 days. For the daily comparison, we grouped visits by gate-entry date and analyzed days 3–30. After each run, we checked whether the daily mean truck turn time exceeded three times the corresponding SPT value on any of those days.”
+- 국문안　“가중 비용은 30일 전체에 대해 계산한다. 일별 비교에서는 게이트 진입일을 기준으로 3~30일차의 28일을 분석한다. 각 실행이 끝나면 일평균 트럭 턴타임이 같은 날 SPT의 세 배를 초과한 날이 있는지 확인한다.”
+- 영문안　“We calculate weighted cost over all 30 days. For the daily comparison, we group visits by gate-entry date and analyze days 3–30. After each run, we check whether the daily mean truck turn time exceeds three times the corresponding SPT value on any of those days.”
 - 바로 다음에 일별 판정에는 출구 이동을 포함했고 식 (1)은 마지막 야드 작업 완료까지라는 점을 둔다. A~C에서 종료점을 바꿔도 일수와 중단 판정이 같았고, 사전 계획인 2~29일차를 써도 최종 판정이 같았다는 두 결과는 분리해 유지한다. [판정 기록](YR-332-cq-fix-list-27.md)
 
 ### 399. 3.6절, 4.2절, 그림 6 — 완료 사례와 사전 판정의 범위 (248, 319행)
@@ -79,15 +80,15 @@
 
 | 번호 | 위치와 현재 표현 | 제안과 이유 |
 |---|---|---|
-| 403 | 제목과 초록 34, 55행. “개발 시나리오에서 고전 규칙 7종 중 성능이 가장 좋았던 SPT보다” | 제목과 핵심 용어는 유지한다. 긴 수식어는 방법 문장으로 옮긴다. “개발 시나리오에서 일곱 고전 규칙 중 가중 비용이 가장 낮았던 SPT를 모방하도록 정책을 사전학습하였다.” 영문은 “We pretrained a Transformer policy to imitate SPT, the lowest-cost rule among the seven evaluated in the development scenario.” 조합에 점수를 매긴다는 설명도 남긴다. |
+| 403 | 제목과 초록 34, 55행. “개발 시나리오에서 고전 규칙 7종 중 성능이 가장 좋았던 SPT보다” | 제목과 핵심 용어는 유지한다. 긴 수식어는 방법 문장으로 옮긴다. “개발 시나리오에서 고전 규칙 7종 중 가중 비용이 가장 낮았던 SPT를 모방하도록 정책을 사전학습한다.” 영문은 “We pretrain a Transformer policy to imitate SPT, the lowest-cost rule among the seven evaluated in the development scenario.” 조합에 점수를 매긴다는 설명도 남긴다. |
 | 404 | 서론 62~70행. “트럭을 상대하는”, “신용 할당을 수행한다” | “트럭 작업을 처리하는”, “각 배차 결정이 최종 결과에 얼마나 기여했는지 추정한다(신용 할당)”로 쓴다. 영문 “individual effects”의 대상은 “the effect of each dispatch decision”으로 구체화한다. |
-| 405 | 서론 66행과 3.1절. “기계 하나에서 … 최소로 하므로”, “같은 수준에서 출발” | 단일 기계의 이론적 성질과 이 모형의 비교 결과를 나눈다. “모든 작업이 처음부터 대기 중이고 처리시간이 고정된 단일 기계 문제에서 SPT는 완료시간의 합을 최소화한다[5]. 본 연구에서는 개발 시나리오의 가중 비용을 기준으로 초기 규칙을 선정하였다.” 3.1절은 “We therefore pretrained the policy to approximate SPT before optimizing weighted cost.” 표 4의 모방 정책과 SPT는 비용이 0.10% 다르다. |
-| 406 | 2.1절 76~92행 및 표 1. “그 터미널의 크레인 42대를 … 배치하였다” | 실물 장비 수와 모형 배치를 분리한다. “국내 터미널의 야드크레인 수(42대)를 참고하여 모형의 21개 블록에 두 대씩 배치하였다.” “We used the terminal’s reported fleet size of 42 yard cranes and assigned two cranes to each of the 21 simulated blocks.” 인용 [18]은 관측한 장비 수에 붙인다. |
-| 407 | 2.2절 95~97행. “생성기는 … 생성한다”, “일평균의 38%” | “같은 모형에서 난수 시드를 달리해 30일 단위 시나리오를 만들었다.” “하루 방문량의 38%를 24시간에 균등하게 배분하고 나머지를 세 시간대에 집중시켰다.” 영문은 “The arrival profile allocates 38% of daily visits uniformly over 24 hours and distributes the remainder across three Gaussian peaks.” 표본이 정확히 그 비율로 도착했다는 뜻은 피한다. [도착 모형](../../../src/yard_rl/v7/world/integrated/terminal_stream.py#L205) |
-| 408 | 2.2절 113~115행. “큰 기항일수록”, “계획 양적하”, “Because quay cranes waited …” | “선박이 클수록 더 많은 안벽크레인과 작업을 배정하였다.” “모형의 일평균 양적하 예정 건수는 장비 수를 참고한 터미널의 일평균 처리 건수보다 적었다.” 약 두 배라는 관측과 원인 해석을 분리한다. “In the simulation, vessel handling took about twice as long as planned. Quay cranes sometimes waited for yard tractors.” |
-| 409 | 2.3절 식 (3) 앞뒤 144~149행. “용선료로 환산”, “모든 경과시간에 같게 적용” | “트럭 턴타임의 합에 본선 작업시간 합의 67배를 더해 가중 비용을 구한다. 두 시간은 모두 분 단위이다.” “We sum truck turn times and add 67 times the sum of vessel handling times, with both measured in minutes.” 서론은 “두 요금의 비율을 가중치로 사용하였다”로 줄인다. 실제 지급액과의 구분은 유지한다. |
+| 405 | 서론 66행과 3.1절. “기계 하나에서 … 최소로 하므로”, “같은 수준에서 출발” | 단일 기계의 이론적 성질과 이 모형의 비교 결과를 나눈다. “모든 작업이 처음부터 대기 중이고 처리시간이 고정된 단일 기계 문제에서 SPT는 완료시간의 합을 최소화한다[5]. 본 연구에서는 개발 시나리오의 가중 비용을 기준으로 초기 규칙을 선정한다.” 3.1절은 “We therefore pretrain the policy to approximate SPT before optimizing weighted cost.” 표 4의 모방 정책과 SPT는 비용이 0.10% 다르다. |
+| 406 | 2.1절 76~92행 및 표 1. “그 터미널의 크레인 42대를 … 배치하였다” | 실물 장비 수와 모형 배치를 분리한다. “국내 터미널의 야드크레인 수(42대)를 참고하여 모형의 21개 블록에 두 대씩 배치한다.” “We use the terminal’s reported fleet size of 42 yard cranes and assign two cranes to each of the 21 simulated blocks.” 인용 [18]은 관측한 장비 수에 붙인다. |
+| 407 | 2.2절 95~97행. “생성기는 … 생성한다”, “일평균의 38%” | “같은 모형에서 난수 시드를 달리하여 30일 단위 시나리오를 생성한다.” “하루 방문량의 38%를 24시간에 균등하게 배분하고 나머지를 세 시간대에 집중시킨다.” 영문은 “The arrival profile allocates 38% of daily visits uniformly over 24 hours and distributes the remainder across three Gaussian peaks.” 표본이 정확히 그 비율로 도착했다는 뜻은 피한다. [도착 모형](../../../src/yard_rl/v7/world/integrated/terminal_stream.py#L205) |
+| 408 | 2.2절 113~115행. “큰 기항일수록”, “계획 양적하”, “Because quay cranes waited …” | “선박이 클수록 더 많은 안벽크레인과 작업을 배정한다.” “모형의 일평균 양적하 예정 건수는 장비 수를 참고한 터미널의 일평균 처리 건수보다 적었다.” 약 두 배라는 관측과 원인 해석을 분리한다. “In the simulation, vessel handling took about twice as long as planned. Quay cranes sometimes waited for yard tractors.” |
+| 409 | 2.3절 식 (3) 앞뒤 144~149행. “용선료로 환산”, “모든 경과시간에 같게 적용” | “트럭 턴타임의 합에 본선 작업시간 합의 67배를 더해 가중 비용을 구한다. 두 시간은 모두 분 단위이다.” “We sum truck turn times and add 67 times the sum of vessel handling times, with both measured in minutes.” 서론은 “두 요금의 비율을 가중치로 사용한다”로 줄인다. 실제 지급액과의 구분은 유지한다. |
 | 410 | 3.3절 192행. “크기가 다른 집합을 마스크로 받고”, “조합의 작업, 크레인, 조합 임베딩” | 구조 선택 이유와 계산 절차를 두 문단으로 나눈다. “결정마다 조합 수가 달라 패딩한 자리는 마스크로 제외한다. 입력 순서가 각 조합의 점수에 영향을 주지 않도록 위치 인코딩을 생략한다.” 끝은 “작업, 크레인, 두 대상을 연결한 조합의 임베딩을 이어 붙여 점수를 계산한다.” 영문은 “For each feasible pair, the scoring network concatenates the job, crane and pair embeddings.” |
-| 411 | 3.3절 194행. “사전학습의 정답 레이블은 SPT의 선택이다[33].” | [33]이 이 연구의 SPT 정답도 정한 것처럼 읽힌다. “선행연구에서는 모방학습으로 배차 규칙을 도출하였다[33]. 본 연구에서는 각 상태에서 SPT가 선택한 조합을 정답으로 사용하였다.” 영문은 “Following prior work on imitation learning for dispatching [33], we used the pair selected by SPT as the training label.” [원 논문의 초록](https://link.springer.com/article/10.1007/s10951-017-0534-0)은 최적화 모형으로 정답을 만든다. |
+| 411 | 3.3절 194행. “사전학습의 정답 레이블은 SPT의 선택이다[33].” | [33]이 이 연구의 SPT 정답도 정한 것처럼 읽힌다. “선행연구에서는 모방학습으로 배차 규칙을 도출하였다[33]. 본 연구에서는 각 상태에서 SPT가 선택한 조합을 정답으로 사용한다.” 영문은 “Following prior work on imitation learning for dispatching [33], we use the pair selected by SPT as the training label.” [원 논문의 초록](https://link.springer.com/article/10.1007/s10951-017-0534-0)은 최적화 모형으로 정답을 만든다. |
 | 412 | 3.4절 202~213행, 식 (5). “방향마다 섭동을 더하거나 빼서”, “rank differences” | “매 세대 표준정규분포에서 독립적으로 뽑은 방향 벡터 16개를 사용한다. 각 벡터 εₖ에 크기 σ를 곱한 뒤 현재 가중치에 더하고 빼서 후보 정책 32개를 만든다.” 식 (5) 앞은 “For each mirrored pair, we use the difference in rank utilities to compute the update direction.” 순위 번호와 변환한 순위 점수를 구분한다. [설정값](../../../scripts/v7/es_training.py#L47) |
 | 413 | 3.4절 206행. “순위가 대체로 같았다”, “Rankings usually agreed” | 32개 전체의 순위로 읽히지 않도록 “각 대칭 쌍에서 어느 후보의 비용이 더 낮은지 두 일정씩 비교하였다. 사전학습 정책의 선택이 약 20% 바뀔 때는 48번 중 40번, 약 5% 바뀔 때는 48번 중 22번 같은 후보의 비용이 낮았다.” “The same candidate had the lower cost on both schedules in 40 of 48 comparisons at the 20% setting and in 22 of 48 at the 5% setting.” [집계 기준](../../../scripts/paper/v7_es_manuscript_numbers.py#L258) |
 | 414 | 3.5절 216~218행. “비용에 음의 부호를 붙여 그룹 안에서 표준화하여”와 본선 여유시간의 긴 수식어 | “같은 일정에서 얻은 평균 비용에서 각 롤아웃의 비용을 뺀 뒤 그 차이를 비용의 표준편차로 나눈다. 모든 비용이 같으면 점수는 0이다.” “Within each schedule, we subtract each rollout cost from the mean cost and divide the difference by the standard deviation. If all costs are equal, we assign a score of zero to each rollout.” 여유시간은 “야드의 추가 지원 없이 작업할 수 있는 시간에, 같은 본선에서 가장 늦게 끝나는 크레인과의 예상 완료 시각 차이를 더한다”로 분리한다. [표준화](../../../scripts/v7/group_dispatch_objective.py#L62) 및 [여유시간](../../../scripts/v7/ship_margin_feature.py#L49) |
