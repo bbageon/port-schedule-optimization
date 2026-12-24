@@ -11,39 +11,39 @@
 \ifdefined\KoreanCharts
   \def\xL{35}\def\wL{35pt}\def\xC{107.6}\def\wC{209.8pt}
   \def\xE{69.95}\def\wE{60.5pt}\def\xR{131.55}\def\wR{50.9pt}\def\xS{188.35}\def\wS{50.9pt}\def\xW{159.95}\def\wW{107.7pt}
-  \def\hA{23pt}\def\hB{23pt}\def\hC{23pt}\def\hD{23pt}\def\hE{23pt}
+  \def\hA{23pt}\def\hB{23pt}\def\hC{23pt}\def\hD{23pt}\def\hE{31pt}
 \else
   \def\xL{40}\def\wL{40pt}\def\xC{108.7}\def\wC{212.4pt}
   \def\xE{74.8}\def\wE{61pt}\def\xR{133.1}\def\wR{44pt}\def\xS{188.4}\def\wS{55pt}\def\xW{163.5}\def\wW{104.8pt}
   \def\hA{32.5pt}\def\hB{30pt}\def\hC{23pt}\def\hD{23pt}\def\hE{30pt}
 \fi
 \node[box,anchor=south,text width=\wC,inner sep=2.5pt] (shared) at (\xC,36)
-  {\langlabel{Same initial policy and training schedules\\96 rollouts per iteration, one cost \(C\) per rollout}{동일한 초기 정책과 학습 일정\\반복당 롤아웃 96회, 롤아웃당 비용 \(C\) 하나}};
+  {\langlabel{Same initial policy and training schedules\\96 rollouts for updates per iteration, one cost per rollout}{동일한 초기 정책과 학습 일정\\반복당 갱신용 롤아웃 96회, 롤아웃당 비용 하나}};
 \foreach \x/\c/\n in {\xE/esshared/{ES\(^\dagger\)},\xR/grpo/{GRPO\(^\dagger\)},\xS/gspo/{GSPO\(^\dagger\)}}{
   \draw[flow,black!45] (\x,34)--(\x,24);
   \node[text=\c,font=\sffamily\footnotesize\bfseries,anchor=base] at (\x,13) {\n};}
 % row 1: where exploration noise enters
 \node[box,text width=\wE,minimum height=\hA] (e1) at (\xE,9) {\langlabel{Parameter space\\\(\theta\pm\sigma\epsilon\), mirrored}{가중치 공간\\\(\theta\pm\sigma\epsilon\) 대칭 쌍}};
 \node[box,text width=\wW,minimum height=\hA] at (\xW,9) {\langlabel{Action space\\actions sampled from the policy}{행동 공간\\행동 확률에 따른 표본추출}};
-\node[rowlab] at (\xL,0 |- e1.center) {\langlabel{Exploration}{탐험 위치}};
+\node[rowlab] at (\xL,0 |- e1.center) {\langlabel{Search\\space}{탐색 공간}};
 % row 2: rollouts per schedule
 \node[box,text width=\wE,minimum height=\hB] (e2) at ([yshift=-3pt]e1.south) {\langlabel{32 candidates\\\(\times\) 1, greedy}{후보 32개 \(\times\) 1회\\탐욕적 선택}};
 \node[box,text width=\wW,minimum height=\hB] at (\xW,0 |- e2.north) {\langlabel{1 policy \(\times\) 32\\sampled}{단일 정책 \(\times\) 32회\\확률적 선택}};
 \node[rowlab] at (\xL,0 |- e2.center) {\langlabel{Rollouts\\per\\schedule}{일정당\\롤아웃}};
 % row 3: learning signal
 \node[box,text width=\wE,minimum height=\hC] (e3) at ([yshift=-3pt]e2.south) {\langlabel{Rank utilities}{순위 점수}};
-\node[box,text width=\wW,minimum height=\hC] at (\xW,0 |- e3.north) {\langlabel{Standardized negative costs}{그룹 내에서 표준화한\\음의 비용}};
+\node[box,text width=\wW,minimum height=\hC] at (\xW,0 |- e3.north) {\langlabel{Relative score\\within a schedule}{그룹 내 상대 성능 점수}};
 \node[rowlab] at (\xL,0 |- e3.center) {\langlabel{Learning\\signal}{학습 신호}};
 % row 4: weight update
 \node[box,text width=\wE,minimum height=\hD] (e4) at ([yshift=-3pt]e3.south) {\langlabel{Search gradient\\\(\to\) Adam}{탐색 기울기\\\(\to\) Adam}};
 \node[box,text width=\wR,minimum height=\hD] at (\xR,0 |- e4.north) {\langlabel{Per-decision\\clipped ratio}{결정 단위\\확률비 클리핑}};
-\node[box,text width=\wS,minimum height=\hD] at (\xS,0 |- e4.north) {\langlabel{Sequence-level\\clipped ratio}{시퀀스 단위\\확률비 클리핑}};
+\node[box,text width=\wS,minimum height=\hD] at (\xS,0 |- e4.north) {\langlabel{Rollout-level\\clipped ratio}{롤아웃 단위\\확률비 클리핑}};
 \node[rowlab] at (\xL,0 |- e4.center) {\langlabel{Weight\\update}{가중치\\갱신}};
 % row 5: credit assignment
 \begin{scope}[every node/.append style={font=\sffamily\footnotesize\bfseries}]
-\node[box,text width=\wE,minimum height=\hE] (e5) at ([yshift=-3pt]e4.south) {\langlabel{Whole policy}{정책 전체}};
+\node[box,text width=\wE,minimum height=\hE] (e5) at ([yshift=-3pt]e4.south) {\langlabel{Candidate\\policy}{후보 정책}};
 \node[box,text width=\wR,minimum height=\hE] at (\xR,0 |- e5.north) {\langlabel{Each decision}{개별 결정}};
 \node[box,text width=\wS,minimum height=\hE] at (\xS,0 |- e5.north) {\langlabel{Whole rollout}{롤아웃 전체}};
-\node[rowlab] at (\xL,0 |- e5.center) {\langlabel{Credit\\assigned\\to}{신용 할당\\단위}};
+\node[rowlab] at (\xL,0 |- e5.center) {\langlabel{Unit of\\rank or\\ratio}{순위 또는\\확률비의\\적용 단위}};
 \end{scope}
 \end{tikzpicture}
