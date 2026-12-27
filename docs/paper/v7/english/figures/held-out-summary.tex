@@ -1,5 +1,5 @@
 % Seven held-out scenarios (Sec. 4.2 and 4.5). (a) Weighted cost change from SPT; dashed line and band:
-% mean of ES and paired-t 95% CI. (b) Break-even time weight (truck-minutes saved per added vessel-minute).
+% mean of ES and paired-t 95% CI. (b) Time weight threshold (truck-minutes saved per added vessel-minute).
 % Values: docs/paper/v7/es-manuscript-numbers.json (scenario_statistics.seven_capped_efg, months_efg, break_even).
 % For the Korean manuscript define \KoreanCharts before \input and compile with XeLaTeX.
 \begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{8}{9.6}\selectfont,
@@ -49,5 +49,5 @@
   \fill[gspo] ({\xa{\gs}},\yy+2.2+2.6)--({\xa{\gs}+2.6},\yy+2.2-1.6)--({\xa{\gs}-2.6},\yy+2.2-1.6)--cycle;
   \fill[grpo] ({\xa{\gr}},\yy-2.2+2.8)--({\xa{\gr}+2.6},\yy-2.2)--({\xa{\gr}},\yy-2.2-2.8)--({\xa{\gr}-2.6},\yy-2.2)--cycle;}
 \node[subcap] at ({\xa{-3.5}},-89) {\langlabel{(a) Cost change from SPT (\%)}{(a) SPT 대비 비용 변화율 (\%)}};
-\node[subcap] at ({\xb{300}},-89) {\langlabel{(b) Break-even\\time weight for ES\\(truck min/vessel min)}{(b) ES의 손익분기\\시간 가중치\\(트럭 분/본선 분)}};
+\node[subcap] at ({\xb{300}},-89) {\langlabel{(b) Time weight\\threshold\\(truck min/vessel min)}{(b) 시간 가중치의\\임계값\\(트럭 분/본선 분)}};
 \end{tikzpicture}
