@@ -73,6 +73,7 @@ paths:
 3. **결과와 비교** — 측정 지표, 비교 기준, 관측 결과의 순서로 서술한다. 어느 방법의 어떤 지표가 어느 조건에서 얼마나 달라졌는지 명시한다. 비율은 분모와 집계 단위를 처음 나올 때 정의한다. 대칭 후보 쌍의 순위 일치율은 두 일정에서 같은 후보의 비용이 더 낮은 비교의 비율이다.
 4. **해석과 한계** — “해석에 주의가 필요하다.”로 끝내지 말고 근거와 일반화할 수 있는 범위를 밝힌다. “일일 트럭 방문량이 15,000회인 조건의 관측 기간은 2일로, 해당 조건의 성능을 일반화하는 데 한계가 있다.”처럼 쓴다. 관측 결과와 추정한 원인, 향후 검증할 가설을 구분한다.
 5. **영문 표현** — 간결하게 쓰되 측정량, 대조군과 분석 단위를 명시한다. “ES reduced weighted cost by 8.63% relative to SPT.”처럼 지표와 기준을 함께 쓴다. 그림의 막대 위치 대신 “Vessel calls involving both discharge and loading were included in both groups.”처럼 집계 방법을 설명한다. 정해진 용어인 time weight는 학습 시점에도 그대로 쓴다.
+6. **정량 비교** — 국문과 영문에서 비교 대상, 실제 측정 지표와 변화 방향을 직접 쓴다. 구체적인 표현이 가능하면 ‘더 우수하다’, greater, better, superior 같은 포괄적인 평가 표현을 줄인다. 비용 수준을 비교할 때는 “ES yielded a lower weighted cost than SPT.”로, 절감률을 비교할 때는 “The percentage reduction in weighted cost increased with daily truck volume.”으로 쓴다. 기준값이 다른 두 집단의 절감 폭과 비용 수준을 구분한다. 시간 단위나 분모가 다른 지표는 각각 보고하고 총비용 해석은 가중치와 합산 기준에 맞춘다. [수정 목록 34](../docs/dashboard-task-specs/YR-332-cq-fix-list-34.md)
 
 ### 국문과 영문 예시
 
