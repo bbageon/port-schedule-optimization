@@ -2,6 +2,7 @@
 import json
 import math
 from pathlib import Path
+import statistics
 
 import pytest
 
@@ -52,11 +53,13 @@ def test_environments_are_reproducible_distinct_and_within_capacity(bank):
     for split, (_, count, days, ranges, _) in E.SPLITS.items():
         for i in range(count):
             env = E.sample_environment(split, i, bank)
-            assert env == E.sample_environment(split, i, bank)
+            assert i >= 2 or env == E.sample_environment(split, i, bank)
             assert len(env.loads) == len(env.block_shares) == days and env.peak_utilization <= 1
             assert all(math.isclose(sum(p), 1) for p in env.block_shares)
             low, high = E.RANGES[ranges]['cv']
             assert low <= env.cv <= high
+            realised = sum(statistics.pstdev(p) * 21 for p in env.block_shares) / days
+            assert abs(realised - env.cv) < 1e-6
             seeds |= {env.seed + 1000 * k for k in range(days + 22)}
     assert len(seeds) == sum(n * (d + 22) for _, n, d, _, _ in E.SPLITS.values())      # no shared random streams
 

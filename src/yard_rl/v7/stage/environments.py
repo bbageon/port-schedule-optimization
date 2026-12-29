@@ -11,6 +11,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass
 import math
 import random
+import statistics
 
 from .month import DAY_S, DayPlan, build_month, initial_stock_by_block, truck_net_by_block
 from ..demand_profile import SCHEMA as DEMAND_SCHEMA
@@ -55,14 +56,25 @@ class Environment:
 
 
 def day_shares(rng, cv, days, blocks):
-    """Log-normal block weights: a fixed part per environment and a daily part (persistence = fixed / total)."""
-    total = math.log(1 + cv * cv)
-    fixed = [rng.gauss(0, math.sqrt(DAY_PERSISTENCE * total)) for _ in range(blocks)]
-    out = []
-    for _ in range(days):
-        w = [math.exp(m + rng.gauss(0, math.sqrt((1 - DAY_PERSISTENCE) * total))) for m in fixed]
-        out.append(tuple(x / sum(w) for x in w))
-    return tuple(out)
+    """Log-normal block weights: a fixed part per environment and a daily part (persistence = fixed / total).
+
+    The log scale is solved so that the realised coefficient of variation, averaged over days, equals `cv`;
+    21 blocks drawn at the textbook scale come out clearly less skewed than asked.
+    """
+    a, b = math.sqrt(DAY_PERSISTENCE), math.sqrt(1 - DAY_PERSISTENCE)
+    fixed = [rng.gauss(0, 1) for _ in range(blocks)]
+    score = [[a * m + b * rng.gauss(0, 1) for m in fixed] for _ in range(days)]
+
+    def shares(scale):
+        rows = [[math.exp(scale * z) for z in row] for row in score]
+        return tuple(tuple(x / sum(w) for x in w) for w in rows)
+
+    low, high = 0., 5.
+    for _ in range(40):
+        middle = (low + high) / 2
+        realised = sum(statistics.pstdev(p) * blocks for p in shares(middle)) / days
+        low, high = (middle, high) if realised < cv else (low, middle)
+    return shares((low + high) / 2)
 
 
 def sample_environment(split, index, bank, *, blocks=21, max_tries=1000):
