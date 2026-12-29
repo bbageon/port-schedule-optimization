@@ -1,0 +1,493 @@
+{
+ "schema": "synthetic-fidelity-v1",
+ "real": {
+  "dates": [
+   "2026-10-28",
+   "2026-11-09"
+  ],
+  "orders": 33703,
+  "orders_by_date": {
+   "2026-10-28": 3638,
+   "2026-10-29": 3563,
+   "2026-10-30": 3181,
+   "2026-10-31": 1846,
+   "2026-11-01": 665,
+   "2026-11-02": 2385,
+   "2026-11-03": 2744,
+   "2026-11-04": 3070,
+   "2026-11-05": 2886,
+   "2026-11-06": 2897,
+   "2026-11-07": 2127,
+   "2026-11-08": 1321,
+   "2026-11-09": 3380
+  },
+  "hour_share": [
+   0.0182,
+   0.0171,
+   0.0192,
+   0.0183,
+   0.0149,
+   0.0198,
+   0.0227,
+   0.028,
+   0.0533,
+   0.0658,
+   0.0675,
+   0.0738,
+   0.0494,
+   0.0655,
+   0.0678,
+   0.0759,
+   0.0704,
+   0.057,
+   0.039,
+   0.0403,
+   0.0339,
+   0.0329,
+   0.0251,
+   0.0243
+  ],
+  "day_to_day_curve_gap": 0.0638,
+  "pickup_share": 0.537,
+  "multi_container_visits": 0.203,
+  "entry_minus_reservation_min": {
+   "GATE_IN": {
+    "p10": -15.7,
+    "p25": 29.2,
+    "p50": 100.9,
+    "p75": 393.2,
+    "p90": 3112.1,
+    "mean": 3850.5,
+    "n": 9785,
+    "over_60min": 0.65
+   },
+   "GATE_OUT": {
+    "p10": -11.0,
+    "p25": 15.1,
+    "p50": 67.1,
+    "p75": 370.5,
+    "p90": 2252.3,
+    "mean": 6096.1,
+    "n": 10807,
+    "over_60min": 0.537
+   }
+  },
+  "concentration": {
+   "busiest_over_mean": 3.88,
+   "top3_over_mean": 2.33,
+   "cv": 0.73,
+   "blocks": 33,
+   "orders_covered": 0.977,
+   "next_day_correlation": 0.85
+  },
+  "block_dispersion_10min": 1.293,
+  "ft40_share": 0.626,
+  "entry_to_done_min": {
+   "OUT": {
+    "p10": 6.0,
+    "p25": 11.2,
+    "p50": 20.1,
+    "p75": 34.8,
+    "p90": 53.7,
+    "mean": 26.1,
+    "n": 16491
+   },
+   "IN": {
+    "p10": 9.0,
+    "p25": 11.3,
+    "p50": 15.7,
+    "p75": 23.5,
+    "p90": 34.1,
+    "mean": 19.6,
+    "n": 10064
+   },
+   "all": {
+    "p10": 7.4,
+    "p25": 11.3,
+    "p50": 17.9,
+    "p75": 29.9,
+    "p90": 47.0,
+    "mean": 23.6,
+    "n": 26555
+   }
+  },
+  "entry_to_done_over_240min_share": 0.0003,
+  "entry_to_done_mean_capped_240": 23.4
+ },
+ "synthetic": {
+  "A": {
+   "orders_per_day": 6433,
+   "hour_share": [
+    0.0158,
+    0.0158,
+    0.0159,
+    0.0158,
+    0.0159,
+    0.0165,
+    0.0198,
+    0.03,
+    0.0498,
+    0.0702,
+    0.077,
+    0.0712,
+    0.0673,
+    0.0717,
+    0.0775,
+    0.0769,
+    0.0679,
+    0.0539,
+    0.0402,
+    0.0326,
+    0.0321,
+    0.0287,
+    0.0208,
+    0.0167
+   ],
+   "curve_gap_to_real": 0.0528,
+   "pickup_share": 0.599,
+   "ft40_share": 0.676,
+   "multi_container_visits": 0.0,
+   "max_reservation_gap_min": 20.0,
+   "concentration": {
+    "busiest_over_mean": 1.0,
+    "top3_over_mean": 1.0,
+    "cv": 0.0,
+    "blocks": 21
+   },
+   "at_3500_per_day": {
+    "dispersion_1min": 0.151,
+    "dispersion_10min": 0.151,
+    "block_dispersion_10min": 0.975
+   }
+  },
+  "B": {
+   "orders_per_day": 6050,
+   "hour_share": [
+    0.0158,
+    0.0159,
+    0.0158,
+    0.0158,
+    0.0159,
+    0.0166,
+    0.0197,
+    0.03,
+    0.0498,
+    0.0702,
+    0.0771,
+    0.0712,
+    0.0673,
+    0.0716,
+    0.0775,
+    0.0769,
+    0.0679,
+    0.0539,
+    0.0402,
+    0.0326,
+    0.0321,
+    0.0287,
+    0.0208,
+    0.0167
+   ],
+   "curve_gap_to_real": 0.0528,
+   "pickup_share": 0.602,
+   "ft40_share": 0.675,
+   "multi_container_visits": 0.0,
+   "max_reservation_gap_min": 20.0,
+   "concentration": {
+    "busiest_over_mean": 1.0,
+    "top3_over_mean": 1.0,
+    "cv": 0.0,
+    "blocks": 21
+   },
+   "at_3500_per_day": {
+    "dispersion_1min": 0.152,
+    "dispersion_10min": 0.149,
+    "block_dispersion_10min": 0.966
+   }
+  },
+  "C": {
+   "orders_per_day": 6950,
+   "hour_share": [
+    0.0158,
+    0.0158,
+    0.0159,
+    0.0158,
+    0.0159,
+    0.0165,
+    0.0198,
+    0.03,
+    0.0497,
+    0.0702,
+    0.0771,
+    0.0712,
+    0.0673,
+    0.0717,
+    0.0775,
+    0.0769,
+    0.0679,
+    0.0539,
+    0.0402,
+    0.0326,
+    0.0321,
+    0.0286,
+    0.0208,
+    0.0167
+   ],
+   "curve_gap_to_real": 0.0528,
+   "pickup_share": 0.601,
+   "ft40_share": 0.675,
+   "multi_container_visits": 0.0,
+   "max_reservation_gap_min": 20.0,
+   "concentration": {
+    "busiest_over_mean": 1.0,
+    "top3_over_mean": 1.0,
+    "cv": 0.0,
+    "blocks": 21
+   },
+   "at_3500_per_day": {
+    "dispersion_1min": 0.151,
+    "dispersion_10min": 0.157,
+    "block_dispersion_10min": 0.967
+   }
+  }
+ },
+ "weighted_cost_es_vs_rule_pct": {
+  "A": {
+   "full": -7.09,
+   "trucks_capped_240": 0.45
+  },
+  "B": {
+   "full": -4.86,
+   "trucks_capped_240": -0.42
+  },
+  "C": {
+   "full": -6.08,
+   "trucks_capped_240": 1.56
+  }
+ },
+ "rule_waits_over_240min_at_most_5000_per_day": {
+  "share_by_vessel_moves_in_block_today_and_yesterday": {
+   "0": 0.0322,
+   "1-400": 0.0307,
+   "401-600": 0.0534,
+   "over_600": 0.1117
+  },
+  "container_planned_to_arrive_after_the_truck": 0.214
+ },
+ "simulated_entry_to_done_min": {
+  "rule": {
+   "3500": {
+    "p10": 6.9,
+    "p25": 8.1,
+    "p50": 10.0,
+    "p75": 14.7,
+    "p90": 38.2,
+    "mean": 52.5,
+    "n": 73500,
+    "over_240min_share": 0.0473,
+    "over_240min_part_of_total_time": 0.7,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 3.7,
+    "service_min_rest": 3.7
+   },
+   "5000": {
+    "p10": 7.1,
+    "p25": 8.5,
+    "p50": 10.9,
+    "p75": 17.5,
+    "p90": 72.2,
+    "mean": 55.7,
+    "n": 145000,
+    "over_240min_share": 0.0558,
+    "over_240min_part_of_total_time": 0.672,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 4.1,
+    "service_min_rest": 3.8
+   },
+   "7500": {
+    "p10": 7.6,
+    "p25": 9.1,
+    "p50": 12.5,
+    "p75": 28.6,
+    "p90": 172.6,
+    "mean": 74.9,
+    "n": 165000,
+    "over_240min_share": 0.0803,
+    "over_240min_part_of_total_time": 0.683,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 4.8,
+    "service_min_rest": 3.7
+   },
+   "12500": {
+    "p10": 8.2,
+    "p25": 10.1,
+    "p50": 17.2,
+    "p75": 129.5,
+    "p90": 536.8,
+    "mean": 151.7,
+    "n": 125000,
+    "over_240min_share": 0.1928,
+    "over_240min_part_of_total_time": 0.82,
+    "over_240min_pickup_share": 0.994,
+    "service_min_tail": 5.4,
+    "service_min_rest": 3.3
+   },
+   "15000": {
+    "p10": 8.4,
+    "p25": 10.8,
+    "p50": 25.0,
+    "p75": 251.9,
+    "p90": 785.5,
+    "mean": 248.2,
+    "n": 30000,
+    "over_240min_share": 0.2547,
+    "over_240min_part_of_total_time": 0.888,
+    "over_240min_pickup_share": 0.984,
+    "service_min_tail": 4.9,
+    "service_min_rest": 3.2
+   },
+   "at_most_5000": {
+    "p10": 7.0,
+    "p25": 8.4,
+    "p50": 10.6,
+    "p75": 16.5,
+    "p90": 61.4,
+    "mean": 54.6,
+    "n": 218500,
+    "over_240min_share": 0.053,
+    "over_240min_part_of_total_time": 0.681,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 4.0,
+    "service_min_rest": 3.8
+   },
+   "all": {
+    "p10": 7.4,
+    "p25": 9.0,
+    "p50": 12.3,
+    "p75": 30.0,
+    "p90": 259.4,
+    "mean": 94.1,
+    "n": 538500,
+    "over_240min_share": 0.105,
+    "over_240min_part_of_total_time": 0.764,
+    "over_240min_pickup_share": 0.995,
+    "service_min_tail": 4.9,
+    "service_min_rest": 3.6
+   }
+  },
+  "es": {
+   "3500": {
+    "p10": 6.9,
+    "p25": 8.1,
+    "p50": 10.0,
+    "p75": 14.8,
+    "p90": 37.1,
+    "mean": 50.4,
+    "n": 73500,
+    "over_240min_share": 0.0416,
+    "over_240min_part_of_total_time": 0.683,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 3.2,
+    "service_min_rest": 3.8
+   },
+   "5000": {
+    "p10": 7.2,
+    "p25": 8.5,
+    "p50": 11.0,
+    "p75": 17.7,
+    "p90": 61.2,
+    "mean": 49.9,
+    "n": 145000,
+    "over_240min_share": 0.0431,
+    "over_240min_part_of_total_time": 0.619,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 3.8,
+    "service_min_rest": 3.8
+   },
+   "7500": {
+    "p10": 7.7,
+    "p25": 9.2,
+    "p50": 13.0,
+    "p75": 30.5,
+    "p90": 132.7,
+    "mean": 67.8,
+    "n": 165000,
+    "over_240min_share": 0.0635,
+    "over_240min_part_of_total_time": 0.621,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 4.6,
+    "service_min_rest": 3.8
+   },
+   "12500": {
+    "p10": 8.5,
+    "p25": 11.0,
+    "p50": 20.3,
+    "p75": 109.9,
+    "p90": 428.4,
+    "mean": 129.4,
+    "n": 125000,
+    "over_240min_share": 0.1578,
+    "over_240min_part_of_total_time": 0.745,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 5.1,
+    "service_min_rest": 3.4
+   },
+   "15000": {
+    "p10": 8.9,
+    "p25": 12.5,
+    "p50": 30.0,
+    "p75": 150.8,
+    "p90": 641.3,
+    "mean": 203.0,
+    "n": 30000,
+    "over_240min_share": 0.205,
+    "over_240min_part_of_total_time": 0.836,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 4.8,
+    "service_min_rest": 3.2
+   },
+   "at_most_5000": {
+    "p10": 7.0,
+    "p25": 8.4,
+    "p50": 10.6,
+    "p75": 16.6,
+    "p90": 53.7,
+    "mean": 50.0,
+    "n": 218500,
+    "over_240min_share": 0.0426,
+    "over_240min_part_of_total_time": 0.64,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 3.6,
+    "service_min_rest": 3.8
+   },
+   "all": {
+    "p10": 7.5,
+    "p25": 9.1,
+    "p50": 12.9,
+    "p75": 32.2,
+    "p90": 183.5,
+    "mean": 82.4,
+    "n": 538500,
+    "over_240min_share": 0.0848,
+    "over_240min_part_of_total_time": 0.701,
+    "over_240min_pickup_share": 1.0,
+    "service_min_tail": 4.6,
+    "service_min_rest": 3.7
+   }
+  }
+ },
+ "es_minus_rule_mean_min": {
+  "all": {
+   "rule_mean": 94.1,
+   "full": -11.69,
+   "rule_mean_capped_240": 47.4,
+   "capped_240": -2.4
+  },
+  "at_most_5000": {
+   "rule_mean": 54.6,
+   "full": -4.56,
+   "rule_mean_capped_240": 30.1,
+   "capped_240": -1.92
+  }
+ }
+}
