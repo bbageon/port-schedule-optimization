@@ -1,0 +1,90 @@
+{
+ "schema": "context-module-probe-v1",
+ "decisions": 1500,
+ "blocks": 21,
+ "tokens": 72,
+ "policy_parameters": 39521,
+ "rebuilt_forward_max_difference": 0.0,
+ "variants": {
+  "crane": {
+   "new_parameters": 4704,
+   "output_layer_parameters": 1056,
+   "same_choice_at_zero_init": 1.0,
+   "changed_choices_by_sigma": {
+    "0.5": [
+     0.01,
+     0.0,
+     0.0087
+    ],
+    "2.0": [
+     0.0167,
+     0.0087,
+     0.01
+    ],
+    "10.0": [
+     0.0133,
+     0.0073,
+     0.01
+    ]
+   }
+  },
+  "pair_scale": {
+   "new_parameters": 4704,
+   "output_layer_parameters": 1056,
+   "same_choice_at_zero_init": 1.0,
+   "changed_choices_by_sigma": {
+    "0.5": [
+     0.0713,
+     0.042,
+     0.0413
+    ],
+    "1.0": [
+     0.11,
+     0.0927,
+     0.0867
+    ],
+    "2.0": [
+     0.1407,
+     0.1287,
+     0.2227
+    ]
+   }
+  },
+  "input_weight": {
+   "new_parameters": 3978,
+   "output_layer_parameters": 330,
+   "same_choice_at_zero_init": 1.0,
+   "changed_choices_by_sigma": {
+    "2.0": [
+     0.0307,
+     0.022,
+     0.028
+    ],
+    "10.0": [
+     0.1893,
+     0.1993,
+     0.1553
+    ],
+    "30.0": [
+     0.3773,
+     0.4527,
+     0.2953
+    ]
+   }
+  }
+ },
+ "top_two_score_gap_quantiles": [
+  7.33,
+  31.36,
+  99.02,
+  123.51,
+  144.33
+ ],
+ "changed_choices_existing_weights_sigma_0.032": [
+  0.06,
+  0.056,
+  0.0707
+ ],
+ "milliseconds_per_decision_current": 0.76,
+ "milliseconds_per_decision_with_context": 0.68
+}
