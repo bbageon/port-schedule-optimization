@@ -8,6 +8,7 @@
 
 | ID | Epic | Title | Priority | 착수 | Note |
 |---|---|---|---|---|---|
+| YR-332-ec | Sim | **맥락 내 강화학습용 합성 환경 100개 생성 — 블록 쏠림·하루 물량·반출 비율이 서로 다르게** | 🔴 | 2026-12-29 | 사용자 결정(12/29) '합성데이터를 먼저 만들자'. 생성기 구현과 테스트 완료, 전체 생성과 규칙 재생 확인 중. [spec](../docs/dashboard-task-specs/YR-332-ec-icrl-synthetic-environments.md) |
 | YR-332-cq | Docs | **논문 보강 및 국영문 교정** | 🟠 | 2026-12-10 | ⏸ 외부 대기. 12/29 [578~584번 7건](../docs/dashboard-task-specs/YR-332-cq-fix-list-35.md) 국영문 반영. 모방학습 자료와 식 (5), 진화 전략 식 (6) 연결. 국문 13쪽, 영문 12쪽 및 투고용 원본 재조판 일치. 최종 원고 사용자 확인 대기. [수정 목록](../docs/dashboard-task-specs/YR-332-cq-fix-list.md) · [명세와 이력](../docs/dashboard-task-specs/YR-332-cq-paper-strengthening.md) · [이전 기록](https://github.com/bbageon/port-schedule-optimization/blob/98a08bf6/.claude/Dashboard/in-progress.md#L11) |
 | YR-332-bx | RL | **24분 승격 해제 후 본선은 6.5시간 단축, 반출 블록 대기는 14.9분 증가** | 🟠 | 2026-11-27 | 월 가중합은 기존 모델 대비 −3.86%, 고전 규칙 대비 +5.52%. 학습 전에도 같은 방향이었고, 트럭만 경쟁한 2,082개 혼합 상황에서 새 모델은 모두 반입을 골랐다. 장기 체류 가중치 보류. [결과](../../outputs/reports/yr332_gate_age_curve/flat/README.md) · [원인 대조](../../outputs/reports/yr332_gate_age_curve/flat/cause-audit.json) · [spec](../docs/dashboard-task-specs/YR-332-bx-gate-age-curve.md) |
 | YR-332-bh | Sim | **30일 비교 완료·규격별 빈자리 대기 분리 남음** | 🔴 | 2026-11-23 | 세 방식 각각 트럭 176,500건·본선 98척 완료. 월 총비용은 짧은 작업 261.10억·학습 314.35억·장기대기 349.39억원. 늦은 화물 반출 2,034건 모두 검산. [결과](../../outputs/reports/yr332_month_cranes/README.md) · [spec](../docs/dashboard-task-specs/YR-332-bh-month-cargo-replay.md) |

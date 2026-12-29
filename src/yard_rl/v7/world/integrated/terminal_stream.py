@@ -119,14 +119,24 @@ class TerminalStreamParams:
     exit_travel_mu_s: float = 300.0
     sts_move_interval_s: float = 144.0
     resid_travel_sigma_s: float = RESID_TRAVEL_SIGMA_S
+    #: Optional (block, weight) pairs; None keeps the uniform/hotspot rule (YR-332-ec).
+    block_shares: tuple[tuple[str, float], ...] | None = None
+    #: Optional (block, starting fill) pairs; None starts every block at `fill_ratio`.
+    block_fill: tuple[tuple[str, float], ...] | None = None
 
 
 # ------------------------------------------------------------------ 배분벡터
 def distribution_vector(layout: YardLayout, params: TerminalStreamParams
                         ) -> dict[str, float]:
     """`p` — 균등 또는 hotspot 가중. 합은 정확히 1."""
-    w = {b: (params.hotspot_weight if b in params.hotspot_blocks else 1.0)
-         for b in layout.ids}
+    if params.block_shares is not None:
+        w = dict(params.block_shares)
+        if set(w) != set(layout.ids) or params.hotspot_blocks:
+            raise ValueError('block_shares needs every layout block and no hotspot_blocks')
+        w = {b: w[b] for b in layout.ids}
+    else:
+        w = {b: (params.hotspot_weight if b in params.hotspot_blocks else 1.0)
+             for b in layout.ids}
     tot = sum(w.values())
     return {b: v / tot for b, v in w.items()}
 

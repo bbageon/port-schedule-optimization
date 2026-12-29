@@ -249,7 +249,8 @@ def ledger_load(mbt) -> dict:
 def build_month(seed: int, *, days=None, profile=None, layout=None,
                 lead_mode: str = "DGT", n_days: int = N_DAYS,
                 fill_ratio: float = MONTH_FILL_RATIO,
-                appointment_sigma_s: float | None = None) -> dict:
+                appointment_sigma_s: float | None = None,
+                demand_profiles: list | None = None) -> dict:
     """30일치 **도착 명단**을 이어 붙인다.
 
     ■ 어떻게 잇나
@@ -274,12 +275,15 @@ def build_month(seed: int, *, days=None, profile=None, layout=None,
     profile = profile or build_h21_profile()
     layout = layout or terminal_layout()
     days = days or plan_month(seed, n_days=n_days)
+    if demand_profiles is not None and len(demand_profiles) != len(days):
+        raise ValueError('demand_profiles needs one entry per day')
 
     day0, schedule = None, []
-    for d in days:
+    for i, d in enumerate(days):
         built = build_stage(load=d.load, seed=d.seed, profile=profile,
                             layout=layout, lead_mode=lead_mode,
-                            fill_ratio=fill_ratio, appointment_sigma_s=appointment_sigma_s)
+                            fill_ratio=fill_ratio, appointment_sigma_s=appointment_sigma_s,
+                            demand_profile=None if demand_profiles is None else demand_profiles[i])
         if day0 is None:
             day0 = built
         for e in built["schedule"]:

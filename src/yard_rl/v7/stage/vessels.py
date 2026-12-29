@@ -212,6 +212,8 @@ def build_diurnal_v3(profile, seed: int, *, load: int,
         p_b = params if r is None else dataclasses.replace(
             params, vessel_moves=int(r["moves"]),
             sts_move_interval_s=float(r["cadence_s"]))
+        if params.block_fill is not None:
+            p_b = dataclasses.replace(p_b, fill_ratio=dict(params.block_fill)[b])
         bg = _background(profile, bseed + 1000 * (i + 1), b, obs, p_b,
                          1 if r else 0,
                          vessel_type_offset=(r["type_offset"] if r else 0),

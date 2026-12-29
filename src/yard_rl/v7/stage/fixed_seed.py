@@ -31,6 +31,17 @@ RULES = {
 }
 
 
+def rules_for(min_yard_age_s=0.):
+    """v2 rules, or v3: incoming cargo leaves only after a planned stay in the yard (YR-332-ec)."""
+    if not min_yard_age_s:
+        return RULES
+    if not 0 < min_yard_age_s < float('inf'):
+        raise ContainerContractError('min_yard_age_s must be finite and nonnegative')
+    return RULES | {'name': 'fixed-cargo-v3', 'min_yard_age_s': float(min_yard_age_s),
+                    'selection': 'uniform unassigned initial source or source planned at least min_yard_age_s '
+                                 'earlier in block; otherwise earliest such source'}
+
+
 def canonical_bytes(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'),
                       allow_nan=False).encode('utf-8')
@@ -65,7 +76,8 @@ def as_audit_input(document):
 
 
 def fixed_seed_audit(document):
-    if document.get('schema') != SCHEMA or document.get('rules') != RULES:
+    if document.get('schema') != SCHEMA or document.get('rules') != rules_for(
+            (document.get('rules') or {}).get('min_yard_age_s', 0.)):
         raise ContainerContractError('Unsupported seed schema or generation rules')
     sources, demands = enumerate_inventory(document['initial_inventory'], document['schedule'],
                                            document['vessels_by_day'], document['seed'])
@@ -115,14 +127,19 @@ def fixed_seed_audit(document):
                 scope='fixed-identity input validity only; no policy performance or operational realism claim')
 
 
-def build_fixed_seed(built, vessels_by_day, *, seed):
+def build_fixed_seed(built, vessels_by_day, *, seed, min_yard_age_s=0.):
     """Input objects remain unchanged. Target assignment never inspects a live world."""
     initial = initial_inventory(built)
     schedule, vessels = copy.deepcopy(built['schedule']), copy.deepcopy(vessels_by_day)
     sources, demands = enumerate_inventory(initial, schedule, vessels, seed)
     by_block, wanted = defaultdict(list), Counter(d['block'] for d in demands)
+    ready = {s['container']: s['planned_source_s'] + (0. if s['source_kind'] == 'INITIAL' else min_yard_age_s)
+             for s in sources}
     for s in sources:
         by_block[s['block']].append(s)
+    if min_yard_age_s:
+        for rows in by_block.values():
+            rows.sort(key=lambda s: (ready[s['container']], s['container']))
     shortages = {b: dict(sources=len(by_block[b]), exits=n, missing=n-len(by_block[b]))
                  for b, n in wanted.items() if n > len(by_block[b])}
     if shortages:
@@ -137,7 +154,7 @@ def build_fixed_seed(built, vessels_by_day, *, seed):
         b, at = d['block'], d['planned_demand_s']
         future, pool = by_block[b], pools[b]
         p = pointers[b]
-        while p < len(future) and future[p]['planned_source_s'] <= at:
+        while p < len(future) and ready[future[p]['container']] <= at:
             pool.append(future[p])
             p += 1
         if pool:
@@ -157,7 +174,7 @@ def build_fixed_seed(built, vessels_by_day, *, seed):
         else:
             d['entry']['targets'][d['move']] = source['container']
     orders, _ = orders_from_schedule(dict(schedule=schedule))
-    document = dict(schema=SCHEMA, seed=seed, rules=copy.deepcopy(RULES),
+    document = dict(schema=SCHEMA, seed=seed, rules=copy.deepcopy(rules_for(min_yard_age_s)),
                     days=[d.as_dict() for d in built['days']],
                     month_end_s=built['month_end_s'], lead_mode=built['lead_mode'],
                     initial_inventory=initial, schedule=schedule,

@@ -45,7 +45,7 @@ EPOCH_S = 60.0
 
 
 def build_stage(*, load: int, seed: int, profile, layout=None, obs=None,
-                lead_mode: str = DEFAULT_LEAD_MODE, fill_ratio: float | None = None,
+                lead_mode: str = DEFAULT_LEAD_MODE, fill_ratio: float | dict | None = None,
                 appointment_sigma_s: float | None = None,
                 information_profile: dict | None = None,
                 demand_profile: dict | None = None,
@@ -75,12 +75,19 @@ def build_stage(*, load: int, seed: int, profile, layout=None, obs=None,
         validate_demand(demand_profile, day_s=obs.observe_s)
         if demand_profile.get('gate_out_share') is not None:
             prm = dataclasses.replace(prm, gate_out_share=demand_profile['gate_out_share'])
+        if demand_profile.get('block_shares') is not None:
+            prm = dataclasses.replace(prm, block_shares=tuple(sorted(demand_profile['block_shares'].items())))
     if fill_ratio is not None:
         # ★초기 장치율을 낮춘다 — 30일 무대 전용 ([[YR-239]]).
         #   하루 무대는 0.65(=블록당 936/1440)로 충분하다. 30일은 다르다:
         #   양하 스트림 하나가 블록에 **하루 386상자**를 쌓으므로 936 → 1,322(92%) 가
         #   되고, 그 블록이 이튿날도 양하면 **슬롯이 없어 양하가 멈춘다**(실측).
-        prm = dataclasses.replace(prm, fill_ratio=float(fill_ratio))
+        if isinstance(fill_ratio, dict):            # one starting fill per block (YR-332-ec)
+            if set(fill_ratio) != set(layout.ids):
+                raise ValueError('per-block fill_ratio needs every layout block')
+            prm = dataclasses.replace(prm, block_fill=tuple(sorted(fill_ratio.items())))
+        else:
+            prm = dataclasses.replace(prm, fill_ratio=float(fill_ratio))
     built = build_diurnal_v3(profile, seed, load=load, obs=obs, layout=layout,
                              params=prm, background_seed=seed,
                              initial_stock_mode=initial_stock_mode,
