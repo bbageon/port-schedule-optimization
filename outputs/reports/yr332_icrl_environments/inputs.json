@@ -1,0 +1,261 @@
+{
+ "schema": "icrl-environment-inputs-v1",
+ "measured": {
+  "busiest_over_mean": 3.88,
+  "cv": 0.73,
+  "next_day_correlation": 0.85,
+  "pickup_share": 0.537,
+  "multi_container_visits": 0.203,
+  "block_dispersion_10min": 1.293,
+  "day_to_day_curve_gap": 0.0638,
+  "history_information": {
+   "present": {
+    "r2": 0.373,
+    "mean_absolute_error": 9.16
+   },
+   "present_and_history": {
+    "r2": 0.538,
+    "mean_absolute_error": 8.33
+   },
+   "error_reduction": 0.091,
+   "test_rows": 1914,
+   "blocks": 33,
+   "days": 13
+  }
+ },
+ "splits": {
+  "test": {
+   "environments": 16,
+   "planned_waiting_exits": 0,
+   "curve_gap_to_measured": 0.0393,
+   "planned_fill": {
+    "mean": 0.544,
+    "minimum": 0.163,
+    "maximum": 0.903
+   },
+   "orders": {
+    "minimum": 52189,
+    "median": 60717.0,
+    "maximum": 94114
+   },
+   "busiest_over_mean": {
+    "minimum": 1.609,
+    "median": 2.462,
+    "maximum": 3.42
+   },
+   "cv": {
+    "minimum": 0.317,
+    "median": 0.583,
+    "maximum": 0.886
+   },
+   "next_day_correlation": {
+    "minimum": 0.684,
+    "median": 0.821,
+    "maximum": 0.917
+   },
+   "pickup_share": {
+    "minimum": 0.471,
+    "median": 0.568,
+    "maximum": 0.683
+   },
+   "multi_container_visits": {
+    "minimum": 0.178,
+    "median": 0.183,
+    "maximum": 0.188
+   },
+   "block_dispersion_10min": {
+    "minimum": 1.27,
+    "median": 1.286,
+    "maximum": 1.309
+   },
+   "peak_block_hour": {
+    "minimum": 25.0,
+    "median": 38.0,
+    "maximum": 53.0
+   },
+   "history_information": {
+    "present": {
+     "r2": 0.601,
+     "mean_absolute_error": 9.07
+    },
+    "present_and_history": {
+     "r2": 0.684,
+     "mean_absolute_error": 8.17
+    },
+    "error_reduction": 0.099
+   }
+  },
+  "test_out": {
+   "environments": 4,
+   "planned_waiting_exits": 0,
+   "curve_gap_to_measured": 0.0353,
+   "planned_fill": {
+    "mean": 0.554,
+    "minimum": 0.163,
+    "maximum": 0.879
+   },
+   "orders": {
+    "minimum": 50479,
+    "median": 51401.5,
+    "maximum": 54049
+   },
+   "busiest_over_mean": {
+    "minimum": 3.686,
+    "median": 4.128,
+    "maximum": 4.165
+   },
+   "cv": {
+    "minimum": 0.936,
+    "median": 1.014,
+    "maximum": 1.048
+   },
+   "next_day_correlation": {
+    "minimum": 0.781,
+    "median": 0.815,
+    "maximum": 0.869
+   },
+   "pickup_share": {
+    "minimum": 0.533,
+    "median": 0.56,
+    "maximum": 0.656
+   },
+   "multi_container_visits": {
+    "minimum": 0.18,
+    "median": 0.182,
+    "maximum": 0.186
+   },
+   "block_dispersion_10min": {
+    "minimum": 1.28,
+    "median": 1.289,
+    "maximum": 1.304
+   },
+   "peak_block_hour": {
+    "minimum": 44.0,
+    "median": 44.0,
+    "maximum": 53.0
+   }
+  },
+  "train": {
+   "environments": 64,
+   "planned_waiting_exits": 0,
+   "curve_gap_to_measured": 0.0292,
+   "planned_fill": {
+    "mean": 0.539,
+    "minimum": 0.143,
+    "maximum": 0.901
+   },
+   "orders": {
+    "minimum": 12067,
+    "median": 15828.0,
+    "maximum": 23641
+   },
+   "busiest_over_mean": {
+    "minimum": 1.662,
+    "median": 2.563,
+    "maximum": 3.756
+   },
+   "cv": {
+    "minimum": 0.318,
+    "median": 0.579,
+    "maximum": 0.895
+   },
+   "next_day_correlation": {
+    "minimum": 0.608,
+    "median": 0.854,
+    "maximum": 0.95
+   },
+   "pickup_share": {
+    "minimum": 0.458,
+    "median": 0.559,
+    "maximum": 0.694
+   },
+   "multi_container_visits": {
+    "minimum": 0.17,
+    "median": 0.183,
+    "maximum": 0.196
+   },
+   "block_dispersion_10min": {
+    "minimum": 1.236,
+    "median": 1.292,
+    "maximum": 1.39
+   },
+   "peak_block_hour": {
+    "minimum": 20.0,
+    "median": 37.0,
+    "maximum": 54.0
+   },
+   "history_information": {
+    "present": {
+     "r2": 0.583,
+     "mean_absolute_error": 11.06
+    },
+    "present_and_history": {
+     "r2": 0.643,
+     "mean_absolute_error": 10.32
+    },
+    "error_reduction": 0.067
+   }
+  },
+  "validation": {
+   "environments": 16,
+   "planned_waiting_exits": 0,
+   "curve_gap_to_measured": 0.0314,
+   "planned_fill": {
+    "mean": 0.54,
+    "minimum": 0.146,
+    "maximum": 0.86
+   },
+   "orders": {
+    "minimum": 11981,
+    "median": 15422.5,
+    "maximum": 22997
+   },
+   "busiest_over_mean": {
+    "minimum": 1.699,
+    "median": 2.279,
+    "maximum": 3.578
+   },
+   "cv": {
+    "minimum": 0.296,
+    "median": 0.539,
+    "maximum": 0.878
+   },
+   "next_day_correlation": {
+    "minimum": 0.699,
+    "median": 0.839,
+    "maximum": 0.933
+   },
+   "pickup_share": {
+    "minimum": 0.471,
+    "median": 0.545,
+    "maximum": 0.674
+   },
+   "multi_container_visits": {
+    "minimum": 0.172,
+    "median": 0.183,
+    "maximum": 0.199
+   },
+   "block_dispersion_10min": {
+    "minimum": 1.259,
+    "median": 1.292,
+    "maximum": 1.354
+   },
+   "peak_block_hour": {
+    "minimum": 24.0,
+    "median": 35.5,
+    "maximum": 45.0
+   },
+   "history_information": {
+    "present": {
+     "r2": 0.656,
+     "mean_absolute_error": 11.4
+    },
+    "present_and_history": {
+     "r2": 0.733,
+     "mean_absolute_error": 10.24
+    },
+    "error_reduction": 0.102
+   }
+  }
+ }
+}
