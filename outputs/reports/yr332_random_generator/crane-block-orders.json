@@ -1,0 +1,104 @@
+{
+ "schema": "crane-block-orders-v1",
+ "visits_with_block_entry": 23889,
+ "visits_elsewhere": 10205,
+ "crane_blocks": {
+  "blocks": 21,
+  "cv_per_day": 0.36,
+  "cv_13_days": 0.25,
+  "busiest_over_mean": 1.49,
+  "next_day_correlation": 0.81
+ },
+ "earlier_figure_with_other_areas": {
+  "blocks": 33,
+  "cv_per_day": 0.75,
+  "cv_13_days": 0.61,
+  "busiest_over_mean": 3.68,
+  "next_day_correlation": 0.75
+ },
+ "orders_per_day": 1838,
+ "orders_per_weekday": 2078,
+ "weekday_factor": [
+  0.91,
+  0.89,
+  1.02,
+  1.09,
+  1.03,
+  0.82,
+  0.43
+ ],
+ "pickup_share": 0.506,
+ "gate_in_to_job_done_min": {
+  "p50": 21.5,
+  "p90": 53.0,
+  "mean": 27.7,
+  "over_240": 0.0002,
+  "n": 18427
+ },
+ "arrival_detail": {
+  "crane_blocks": {
+   "clustering_10min": 1.161,
+   "ft40_share": 0.66
+  },
+  "elsewhere": {
+   "clustering_10min": 1.884,
+   "ft40_share": 0.545
+  }
+ },
+ "hour_share": [
+  0.0243,
+  0.0224,
+  0.0251,
+  0.0228,
+  0.0187,
+  0.0238,
+  0.0258,
+  0.0291,
+  0.0465,
+  0.0547,
+  0.0543,
+  0.0615,
+  0.0456,
+  0.057,
+  0.057,
+  0.0657,
+  0.0651,
+  0.0597,
+  0.0445,
+  0.0476,
+  0.0425,
+  0.0422,
+  0.0325,
+  0.0317
+ ],
+ "history_information": {
+  "crane_blocks": {
+   "present": {
+    "r2": 0.506,
+    "mean_absolute_error": 6.62
+   },
+   "present_and_history": {
+    "r2": 0.535,
+    "mean_absolute_error": 6.45
+   },
+   "error_reduction": 0.026,
+   "test_rows": 1218,
+   "blocks": 21,
+   "days": 13
+  },
+  "earlier": {
+   "present": {
+    "r2": 0.373,
+    "mean_absolute_error": 9.16
+   },
+   "present_and_history": {
+    "r2": 0.538,
+    "mean_absolute_error": 8.33
+   },
+   "error_reduction": 0.091,
+   "test_rows": 1914,
+   "blocks": 33,
+   "days": 13
+  }
+ }
+}

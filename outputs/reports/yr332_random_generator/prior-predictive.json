@@ -1,0 +1,132 @@
+{
+ "schema": "prior-predictive-v1",
+ "drawn": 300,
+ "feasible": 161,
+ "warmup_days": 60,
+ "days": 14,
+ "statistics": {
+  "orders_per_day": {
+   "p5": 777.5,
+   "p50": 1730.071,
+   "p95": 2824.214,
+   "measured": 1838,
+   "measured_percentile": 0.56
+  },
+  "pickup_share": {
+   "p5": 0.36,
+   "p50": 0.517,
+   "p95": 0.65,
+   "measured": 0.506,
+   "measured_percentile": 0.45
+  },
+  "block_cv": {
+   "p5": 0.122,
+   "p50": 0.219,
+   "p95": 0.394,
+   "measured": 0.36,
+   "measured_percentile": 0.91
+  },
+  "busiest_over_mean": {
+   "p5": 1.256,
+   "p50": 1.462,
+   "p95": 1.905,
+   "measured": 1.49,
+   "measured_percentile": 0.58
+  },
+  "next_day_corr": {
+   "p5": 0.005,
+   "p50": 0.438,
+   "p95": 0.864,
+   "measured": 0.81,
+   "measured_percentile": 0.91
+  },
+  "vessel_moves_per_day": {
+   "p5": 1196.571,
+   "p50": 2623.0,
+   "p95": 4530.0,
+   "measured": 2906.8,
+   "measured_percentile": 0.61
+  },
+  "history_information": {
+   "p5": -0.209,
+   "p50": 0.002,
+   "p95": 0.127,
+   "measured": 0.026,
+   "measured_percentile": 0.66
+  },
+  "mean_fill": {
+   "p5": 0.334,
+   "p50": 0.484,
+   "p95": 0.672,
+   "measured": null,
+   "measured_percentile": null
+  },
+  "max_fill": {
+   "p5": 0.512,
+   "p50": 0.758,
+   "p95": 0.917,
+   "measured": null,
+   "measured_percentile": null
+  },
+  "peak_crane_load": {
+   "p5": 0.35,
+   "p50": 0.65,
+   "p95": 0.975,
+   "measured": null,
+   "measured_percentile": null
+  },
+  "pickup_median": {
+   "p5": 1.415,
+   "p50": 3.776,
+   "p95": 8.701,
+   "measured": 6.4,
+   "measured_percentile": 0.81
+  },
+  "gatein_median": {
+   "p5": 1.039,
+   "p50": 2.78,
+   "p95": 7.85,
+   "measured": 4.0,
+   "measured_percentile": 0.74
+  },
+  "transship_median": {
+   "p5": 2.015,
+   "p50": 5.012,
+   "p95": 16.244,
+   "measured": 9.0,
+   "measured_percentile": 0.8
+  }
+ },
+ "one_predictor_across_environments": {
+  "weekday_known": {
+   "unseen_synthetic": {
+    "present_mae": 8.54,
+    "with_history_mae": 5.97,
+    "error_reduction": 0.301
+   },
+   "measured_crane_blocks": {
+    "present_mae": 6.04,
+    "with_history_mae": 5.43,
+    "error_reduction": 0.1
+   }
+  },
+  "weekday_ignored": {
+   "unseen_synthetic": {
+    "present_mae": 8.75,
+    "with_history_mae": 6.7,
+    "error_reduction": 0.234
+   },
+   "measured_crane_blocks": {
+    "present_mae": 6.72,
+    "with_history_mae": 7.25,
+    "error_reduction": -0.08
+   }
+  }
+ },
+ "rejected_by": {
+  "low_fill": 0,
+  "high_fill": 5,
+  "full_block": 89,
+  "crane": 109
+ }
+}
