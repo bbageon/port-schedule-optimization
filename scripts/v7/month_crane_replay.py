@@ -100,7 +100,9 @@ def run(arm, smoke, *, output_root=OUT, check_turnaround_targets=False, info_pat
         for row in rows:
             groups[row["ship"]].append(row)
     for ship, rows in groups.items():
-        if len({(r["gt"],r["start_s"],r["day"]) for r in rows}) != 1 or len(rows) != rows[0]["sts"]:
+        # One row per quay crane, or one per vessel, direction and block when `ship_rows` is given (YR-332-ed).
+        if (len({(r["gt"],r.get("ship_start_s",r["start_s"]),r["day"]) for r in rows}) != 1
+                or len(rows) != rows[0].get("ship_rows",rows[0]["sts"])):
             raise ValueError(f"Incomplete ship manifest for {ship}")
     for e in document["schedule"]:
         if e["job_id"] in trucks:
@@ -173,8 +175,9 @@ def run(arm, smoke, *, output_root=OUT, check_turnaround_targets=False, info_pat
         finishes = [streams[r["key"]].truth.actual_completion_s for r in rows]
         finish = max(finishes) if all(t is not None for t in finishes) else None
         r = rows[0]
-        seconds = (finish if finish is not None else end)-r["start_s"]
-        ships.append(dict(ship=ship, day=r["day"], start=r["start_s"], gt=r["gt"], finish=finish,
+        begin = r.get("ship_start_s",r["start_s"])
+        seconds = (finish if finish is not None else end)-begin
+        ships.append(dict(ship=ship, day=r["day"], start=begin, gt=r["gt"], finish=finish,
             stream_finishes=finishes,seconds=seconds,cost=seconds/3600*vessel_krw_per_hour(r["gt"])))
     write_lines(folder/"trucks.jsonl.gz",truck_rows)
     save(folder/"ships.json",ships)

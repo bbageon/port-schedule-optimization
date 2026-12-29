@@ -1,0 +1,511 @@
+{
+ "schema": "cargo-flow-outcomes-v1",
+ "environments": 16,
+ "measured": {
+  "at_block_by_hourly_orders": {
+   "1": {
+    "p10": 4.7,
+    "p50": 8.8,
+    "p90": 25.9,
+    "n": 987
+   },
+   "2-3": {
+    "p10": 5.1,
+    "p50": 12.4,
+    "p90": 34.9,
+    "n": 5077
+   },
+   "4-6": {
+    "p10": 5.7,
+    "p50": 16.3,
+    "p90": 46.1,
+    "n": 8189
+   },
+   "7-10": {
+    "p10": 6.2,
+    "p50": 19.8,
+    "p90": 49.9,
+    "n": 3896
+   },
+   "11+": {
+    "p10": 6.6,
+    "p50": 20.3,
+    "p90": 46.6,
+    "n": 278
+   }
+  },
+  "total": {
+   "p50": 21.5,
+   "p90": 53.0,
+   "mean": 27.7,
+   "over_240min_share": 0.0002,
+   "maximum": 1458.7,
+   "n": 18427
+  },
+  "travel": {
+   "p50": 4.7,
+   "p90": 12.1,
+   "mean": 7.1,
+   "over_240min_share": 0.0002,
+   "maximum": 1454.8,
+   "n": 18427
+  },
+  "at_block": {
+   "p50": 15.1,
+   "p90": 44.1,
+   "mean": 20.5,
+   "over_240min_share": 0.0,
+   "maximum": 184.0,
+   "n": 18427
+  }
+ },
+ "G0_limits": {
+  "median": [
+   15.0,
+   28.0
+  ],
+  "p90": 69.0,
+  "over_240min_share": 0.01
+ },
+ "rules": {
+  "fcfs": {
+   "total": {
+    "p50": 9.2,
+    "p90": 17.3,
+    "mean": 11.1,
+    "over_240min_share": 0.0,
+    "maximum": 324.1,
+    "n": 144730
+   },
+   "travel": {
+    "p50": 5.3,
+    "p90": 7.2,
+    "mean": 5.6,
+    "over_240min_share": 0.0,
+    "maximum": 87.3,
+    "n": 144730
+   },
+   "at_block": {
+    "p50": 3.4,
+    "p90": 10.7,
+    "mean": 5.5,
+    "over_240min_share": 0.0,
+    "maximum": 318.6,
+    "n": 144730
+   },
+   "service": {
+    "p50": 2.8,
+    "p90": 6.9,
+    "mean": 3.7,
+    "over_240min_share": 0.0,
+    "maximum": 14.6,
+    "n": 144730
+   },
+   "all_complete": true,
+   "quay_time_over_plan": {
+    "p50": 1.0,
+    "p90": 1.1,
+    "mean": 1.1,
+    "over_240min_share": 0.0,
+    "maximum": 2.1,
+    "n": 252
+   },
+   "at_block_by_hourly_orders": {
+    "1": {
+     "p10": 2.4,
+     "p50": 3.0,
+     "p90": 8.2,
+     "n": 9695
+    },
+    "2-3": {
+     "p10": 2.4,
+     "p50": 3.1,
+     "p90": 8.8,
+     "n": 35236
+    },
+    "4-6": {
+     "p10": 2.4,
+     "p50": 3.3,
+     "p90": 10.1,
+     "n": 48023
+    },
+    "7-10": {
+     "p10": 2.4,
+     "p50": 3.9,
+     "p90": 12.4,
+     "n": 36700
+    },
+    "11+": {
+     "p10": 2.5,
+     "p50": 4.9,
+     "p90": 15.3,
+     "n": 15076
+    }
+   },
+   "G0": {
+    "median": false,
+    "p90": true,
+    "over_240min": true,
+    "passed": false
+   },
+   "by_environment": {
+    "validation-0000": {
+     "p50": 8.9,
+     "p90": 15.3,
+     "mean": 10.0,
+     "over_240min_share": 0.0,
+     "maximum": 33.7,
+     "orders_per_day": 726
+    },
+    "validation-0001": {
+     "p50": 9.5,
+     "p90": 16.4,
+     "mean": 10.9,
+     "over_240min_share": 0.0,
+     "maximum": 41.0,
+     "orders_per_day": 796
+    },
+    "validation-0002": {
+     "p50": 9.3,
+     "p90": 15.5,
+     "mean": 10.4,
+     "over_240min_share": 0.0,
+     "maximum": 40.4,
+     "orders_per_day": 654
+    },
+    "validation-0003": {
+     "p50": 10.7,
+     "p90": 23.1,
+     "mean": 13.9,
+     "over_240min_share": 0.0002,
+     "maximum": 324.1,
+     "orders_per_day": 2412
+    },
+    "validation-0004": {
+     "p50": 9.1,
+     "p90": 16.1,
+     "mean": 10.4,
+     "over_240min_share": 0.0,
+     "maximum": 48.4,
+     "orders_per_day": 1616
+    },
+    "validation-0005": {
+     "p50": 9.2,
+     "p90": 15.6,
+     "mean": 10.4,
+     "over_240min_share": 0.0,
+     "maximum": 68.6,
+     "orders_per_day": 1344
+    },
+    "validation-0006": {
+     "p50": 9.0,
+     "p90": 15.2,
+     "mean": 10.3,
+     "over_240min_share": 0.0,
+     "maximum": 131.4,
+     "orders_per_day": 925
+    },
+    "validation-0007": {
+     "p50": 9.4,
+     "p90": 17.9,
+     "mean": 11.2,
+     "over_240min_share": 0.0,
+     "maximum": 73.2,
+     "orders_per_day": 1913
+    },
+    "validation-0008": {
+     "p50": 8.9,
+     "p90": 15.2,
+     "mean": 10.1,
+     "over_240min_share": 0.0,
+     "maximum": 57.5,
+     "orders_per_day": 1640
+    },
+    "validation-0009": {
+     "p50": 8.6,
+     "p90": 14.4,
+     "mean": 9.6,
+     "over_240min_share": 0.0,
+     "maximum": 56.0,
+     "orders_per_day": 1921
+    },
+    "validation-0010": {
+     "p50": 8.8,
+     "p90": 15.0,
+     "mean": 9.9,
+     "over_240min_share": 0.0,
+     "maximum": 57.3,
+     "orders_per_day": 1237
+    },
+    "validation-0011": {
+     "p50": 9.5,
+     "p90": 18.9,
+     "mean": 11.8,
+     "over_240min_share": 0.0,
+     "maximum": 95.3,
+     "orders_per_day": 2120
+    },
+    "validation-0012": {
+     "p50": 9.4,
+     "p90": 17.7,
+     "mean": 11.2,
+     "over_240min_share": 0.0,
+     "maximum": 66.9,
+     "orders_per_day": 1976
+    },
+    "validation-0013": {
+     "p50": 9.9,
+     "p90": 22.1,
+     "mean": 12.8,
+     "over_240min_share": 0.0,
+     "maximum": 144.4,
+     "orders_per_day": 2670
+    },
+    "validation-0014": {
+     "p50": 9.1,
+     "p90": 15.2,
+     "mean": 10.4,
+     "over_240min_share": 0.0,
+     "maximum": 62.1,
+     "orders_per_day": 953
+    },
+    "validation-0015": {
+     "p50": 8.8,
+     "p90": 14.6,
+     "mean": 9.8,
+     "over_240min_share": 0.0,
+     "maximum": 42.0,
+     "orders_per_day": 1222
+    }
+   }
+  },
+  "spt": {
+   "total": {
+    "p50": 9.1,
+    "p90": 16.0,
+    "mean": 10.7,
+    "over_240min_share": 0.0002,
+    "maximum": 954.7,
+    "n": 144730
+   },
+   "travel": {
+    "p50": 5.3,
+    "p90": 7.1,
+    "mean": 5.6,
+    "over_240min_share": 0.0,
+    "maximum": 363.0,
+    "n": 144730
+   },
+   "at_block": {
+    "p50": 3.2,
+    "p90": 9.5,
+    "mean": 5.2,
+    "over_240min_share": 0.0002,
+    "maximum": 927.2,
+    "n": 144730
+   },
+   "service": {
+    "p50": 2.7,
+    "p90": 6.6,
+    "mean": 3.6,
+    "over_240min_share": 0.0,
+    "maximum": 14.5,
+    "n": 144730
+   },
+   "all_complete": true,
+   "quay_time_over_plan": {
+    "p50": 1.0,
+    "p90": 1.1,
+    "mean": 1.1,
+    "over_240min_share": 0.0,
+    "maximum": 1.9,
+    "n": 252
+   },
+   "at_block_by_hourly_orders": {
+    "1": {
+     "p10": 2.3,
+     "p50": 2.9,
+     "p90": 7.9,
+     "n": 9700
+    },
+    "2-3": {
+     "p10": 2.4,
+     "p50": 3.0,
+     "p90": 8.3,
+     "n": 35260
+    },
+    "4-6": {
+     "p10": 2.4,
+     "p50": 3.1,
+     "p90": 9.1,
+     "n": 47961
+    },
+    "7-10": {
+     "p10": 2.4,
+     "p50": 3.4,
+     "p90": 10.5,
+     "n": 36580
+    },
+    "11+": {
+     "p10": 2.4,
+     "p50": 4.2,
+     "p90": 12.7,
+     "n": 15229
+    }
+   },
+   "G0": {
+    "median": false,
+    "p90": true,
+    "over_240min": true,
+    "passed": false
+   },
+   "by_environment": {
+    "validation-0000": {
+     "p50": 8.8,
+     "p90": 14.9,
+     "mean": 9.8,
+     "over_240min_share": 0.0,
+     "maximum": 38.0,
+     "orders_per_day": 726
+    },
+    "validation-0001": {
+     "p50": 9.3,
+     "p90": 15.8,
+     "mean": 10.6,
+     "over_240min_share": 0.0,
+     "maximum": 51.1,
+     "orders_per_day": 796
+    },
+    "validation-0002": {
+     "p50": 9.1,
+     "p90": 15.2,
+     "mean": 10.2,
+     "over_240min_share": 0.0,
+     "maximum": 54.4,
+     "orders_per_day": 654
+    },
+    "validation-0003": {
+     "p50": 9.9,
+     "p90": 19.0,
+     "mean": 13.6,
+     "over_240min_share": 0.002,
+     "maximum": 954.7,
+     "orders_per_day": 2412
+    },
+    "validation-0004": {
+     "p50": 8.9,
+     "p90": 15.5,
+     "mean": 10.2,
+     "over_240min_share": 0.0,
+     "maximum": 109.2,
+     "orders_per_day": 1616
+    },
+    "validation-0005": {
+     "p50": 9.0,
+     "p90": 14.9,
+     "mean": 10.1,
+     "over_240min_share": 0.0,
+     "maximum": 86.9,
+     "orders_per_day": 1344
+    },
+    "validation-0006": {
+     "p50": 8.9,
+     "p90": 14.4,
+     "mean": 9.9,
+     "over_240min_share": 0.0,
+     "maximum": 135.7,
+     "orders_per_day": 925
+    },
+    "validation-0007": {
+     "p50": 9.1,
+     "p90": 16.4,
+     "mean": 10.7,
+     "over_240min_share": 0.0,
+     "maximum": 117.2,
+     "orders_per_day": 1913
+    },
+    "validation-0008": {
+     "p50": 8.8,
+     "p90": 14.9,
+     "mean": 9.9,
+     "over_240min_share": 0.0,
+     "maximum": 61.5,
+     "orders_per_day": 1640
+    },
+    "validation-0009": {
+     "p50": 8.5,
+     "p90": 13.8,
+     "mean": 9.4,
+     "over_240min_share": 0.0,
+     "maximum": 51.5,
+     "orders_per_day": 1921
+    },
+    "validation-0010": {
+     "p50": 8.7,
+     "p90": 14.3,
+     "mean": 9.6,
+     "over_240min_share": 0.0,
+     "maximum": 52.2,
+     "orders_per_day": 1237
+    },
+    "validation-0011": {
+     "p50": 9.2,
+     "p90": 17.0,
+     "mean": 11.2,
+     "over_240min_share": 0.0002,
+     "maximum": 515.6,
+     "orders_per_day": 2120
+    },
+    "validation-0012": {
+     "p50": 9.2,
+     "p90": 16.3,
+     "mean": 10.7,
+     "over_240min_share": 0.0,
+     "maximum": 110.3,
+     "orders_per_day": 1976
+    },
+    "validation-0013": {
+     "p50": 9.5,
+     "p90": 18.3,
+     "mean": 12.0,
+     "over_240min_share": 0.0002,
+     "maximum": 419.3,
+     "orders_per_day": 2670
+    },
+    "validation-0014": {
+     "p50": 9.0,
+     "p90": 14.8,
+     "mean": 10.0,
+     "over_240min_share": 0.0,
+     "maximum": 79.6,
+     "orders_per_day": 953
+    },
+    "validation-0015": {
+     "p50": 8.6,
+     "p90": 14.2,
+     "mean": 9.6,
+     "over_240min_share": 0.0,
+     "maximum": 63.3,
+     "orders_per_day": 1222
+    }
+   }
+  }
+ },
+ "spt_against_fcfs_percent": {
+  "truck_time": {
+   "mean": -3.1,
+   "lowest": -6.87,
+   "highest": -1.49
+  },
+  "quay_time": {
+   "mean": -0.08,
+   "lowest": -5.53,
+   "highest": 2.72
+  },
+  "weighted_cost": {
+   "mean": -0.52,
+   "lowest": -5.17,
+   "highest": 1.18
+  }
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "schema": "cargo-flow-inputs-v1",
+ "environments": 16,
+ "measured": {
+  "orders_per_day": 1838,
+  "block_cv": 0.36,
+  "busiest_over_mean": 1.49,
+  "next_day_correlation": 0.81,
+  "pickup_share": 0.506,
+  "multi_container_visits": 0.19,
+  "clustering_10min": 1.161,
+  "quay_moves_per_day": 2907
+ },
+ "synthetic": {
+  "orders_per_day": {
+   "minimum": 655.857,
+   "median": 1414.643,
+   "maximum": 2459.857
+  },
+  "block_cv": {
+   "minimum": 0.164,
+   "median": 0.222,
+   "maximum": 0.486
+  },
+  "busiest_over_mean": {
+   "minimum": 1.31,
+   "median": 1.531,
+   "maximum": 2.18
+  },
+  "next_day_correlation": {
+   "minimum": -0.0,
+   "median": 0.417,
+   "maximum": 0.877
+  },
+  "pickup_share": {
+   "minimum": 0.238,
+   "median": 0.472,
+   "maximum": 0.673
+  },
+  "multi_container_visits": {
+   "minimum": 0.127,
+   "median": 0.159,
+   "maximum": 0.182
+  },
+  "clustering_10min": {
+   "minimum": 1.106,
+   "median": 1.304,
+   "maximum": 1.607
+  },
+  "quay_moves_per_day": {
+   "minimum": 735.714,
+   "median": 1832.857,
+   "maximum": 3756.143
+  },
+  "peak_crane_load": {
+   "minimum": 0.291,
+   "median": 0.608,
+   "maximum": 0.971
+  },
+  "mean_fill": {
+   "minimum": 0.33,
+   "median": 0.485,
+   "maximum": 0.638
+  },
+  "highest_fill": {
+   "minimum": 0.596,
+   "median": 0.754,
+   "maximum": 0.848
+  }
+ },
+ "blocks_per_call": {
+  "measured": [
+   18.0,
+   19.0
+  ],
+  "synthetic_median": 21.0
+ },
+ "busiest_block_of_call": {
+  "measured": [
+   0.101,
+   0.084
+  ],
+  "synthetic_median": 0.082
+ },
+ "conservation": {
+  "named_twice": 0,
+  "exit_without_entry": 0,
+  "exit_before_entry": 0,
+  "exit_from_other_block": 0,
+  "negative_stock": 0,
+  "boxes": 411091,
+  "exits": 186822,
+  "highest_stock_share": 0.815,
+  "passed": true
+ },
+ "rejected_draws": {
+  "full_block": 34
+ },
+ "G1": {
+  "fitted_on_all_environments": {
+   "present_mae": 6.31,
+   "with_history_mae": 5.33,
+   "error_reduction": 0.156
+  },
+  "half_split": {
+   "unseen_synthetic": {
+    "present_mae": 7.97,
+    "with_history_mae": 6.3,
+    "error_reduction": 0.209
+   },
+   "measured_crane_blocks": {
+    "present_mae": 6.89,
+    "with_history_mae": 5.51,
+    "error_reduction": 0.2
+   }
+  },
+  "passed": true
+ }
+}

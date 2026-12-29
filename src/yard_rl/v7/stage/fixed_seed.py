@@ -30,6 +30,15 @@ RULES = {
     'runtime_requirements': ['wait for actual ready cargo', 'follow actual relocated container block'],
 }
 
+#: YR-332-ed: every exit names its box because the flow created both; nothing is assigned afterwards.
+FLOW_RULES = {
+    'name': 'cargo-flow-v1', 'selection': 'each box carries its own exit from the vessel-yard-truck flow',
+    'rng': 'numpy [332, seed, attempt] for the flow, cargo-flow:<seed> for the document', 'max_exits_per_source': 1,
+    'source_time': 'planned lower bound, not actual readiness',
+    'quay_work': 'one row per vessel, direction and block; ship_rows and ship_start_s describe the whole call',
+    'runtime_requirements': RULES['runtime_requirements'],
+}
+
 
 def rules_for(min_yard_age_s=0.):
     """v2 rules, or v3: incoming cargo leaves only after a planned stay in the yard (YR-332-ec)."""
@@ -76,8 +85,9 @@ def as_audit_input(document):
 
 
 def fixed_seed_audit(document):
-    if document.get('schema') != SCHEMA or document.get('rules') != rules_for(
-            (document.get('rules') or {}).get('min_yard_age_s', 0.)):
+    rules = document.get('rules') or {}
+    if document.get('schema') != SCHEMA or rules != (FLOW_RULES if rules.get('name') == FLOW_RULES['name'] else
+                                                     rules_for(rules.get('min_yard_age_s', 0.))):
         raise ContainerContractError('Unsupported seed schema or generation rules')
     sources, demands = enumerate_inventory(document['initial_inventory'], document['schedule'],
                                            document['vessels_by_day'], document['seed'])

@@ -50,7 +50,9 @@ def month_supply_audit(document, by_id, demands):
         if int(day) not in start:
             raise ContainerContractError(f'{day}: no injection day for vessel plan')
         for row in rows:
-            if not start[int(day)] <= row['start_s'] <= end:
+            # A call spread over blocks loads after it discharges; its berthing time decides the window (YR-332-ed).
+            berth = row.get('ship_start_s', row['start_s'])
+            if not start[int(day)] <= berth <= min(end, row['start_s']):
                 raise ContainerContractError(f"{row['key']}: vessel start outside injection window")
     for entry in document['schedule']:
         arrival, travel, lead = (float(entry[k]) for k in ('arrival_s', 'travel_s', 'lead_s'))
